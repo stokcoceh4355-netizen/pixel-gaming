@@ -274,25 +274,7 @@ setInterval(() => {
 <div class="f-item"><b>🛡️</b>GARANSI<br>100% Uang Kembali</div>
 <div class="f-item"><b>💬</b>ADMIN<br>Fast Respon 24 Jam</div>
 </div>
-<div id="qrArea" style="display:none">
-<div class="qrbox" style="background:#2e333d;border:1px solid rgba(255,215,0,0.35);border-radius:16px;padding:16px;">
-<div style="font-size:11px;letter-spacing:3px;font-weight:900;background:linear-gradient(180deg,#FFF3A3 0%,#FFD700 45%,#B8860B 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:#FFD700">✦ PIXEL GAMING ✦</div>
-    <b style="font-size:17px;letter-spacing:1px">SCAN QRIS UNTUK BAYAR</b>
-    <p id="qrNominal" style="font-size:13px;opacity:.8;margin:10px 0"></p>
-    <!-- QR ORIGINAL, JANGAN DIPOTONG -->
-<img src="https://wsrv.nl/?url=i.ibb.co/67Z2Kn7H/gopayqris.png&w=640&output=png" alt="QRIS Pixel Gaming Store" style="width:100%; max-width:320px; height:auto; display:block; margin:0 auto; border-radius:12px; background:#fff; padding:8px;">
-<!-- INI YANG BARU, TULISAN DOWNLOAD BUKAN TOMBOL -->
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 4px 4px;border-top:1px solid #444;margin-top:12px">
-      <a href="#" onclick="downloadQR(event)" style="color:#fff;text-decoration:underline;font-size:18px">Download</a>
-      <div style="text-align:right">
-        <div style="color:#999;font-size:12px;letter-spacing:1px">NOMINAL</div>
-        <p id="qrTotal" style="font-weight:900;font-size:19px;color:#fff;margin:0"></p>
-      </div>
-    </div>
-     <p style="font-size:13px;font-weight:700;color:#fde047;text-align:center;margin-top:12px;margin-bottom:8px;">
-      Sudah bayar? Klik tombol di bawah agar pesanan diproses!
-    </p>
-</div>
+
 
 <script>
 function downloadQR(e){
@@ -307,24 +289,55 @@ function downloadQR(e){
   }).catch(()=>{ window.open(url, '_blank'); });
 }
 </script>
-<button id="btnKonfirmasiBayar" onclick="kirimEmail(); tampilDetail();" style="width:100%;padding:12px;background:#25D366;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:10px">KONFIRMASI SUDAH BAYAR</button>
-<div id="detail-pesanan" style="display:none; background:#fff; border:1px solid #ddd; padding:12px; border-radius:8px; margin-top:12px; font-size:13px; color:#333; line-height:1.8; text-align:left;">
-<div style="display:flex; justify-content:space-between; align-items:center; font-weight:bold; font-size:14px;"><span>✅ Detail Pesanan</span><button onclick="document.getElementById('detail-pesanan').style.display='none'" style="background:#eee; border:none; border-radius:20px; padding:4px 10px; font-size:12px; font-weight:bold; cursor:pointer;">✕ Tutup</button></div>
-<div id="isi-detail-pesanan"></div>
-</div>
-<div style="background:#fff3cd; border:1px solid #ffc107; padding:10px; border-radius:8px; margin-top:12px; font-size:13px; text-align:center; color:#333; line-height:1.5;">
-  ⚠️ <b>Pesanan akan dikirim sesuai antrian.</b>
-</div>
-<div style="width:100%;padding:15px 0 5px 0;text-align:center;background:transparent">
-<span onclick="resetKeBeranda(this)" style="color:#FFD700;font-size:15px;font-weight:bold;cursor:pointer;text-decoration:underline">Menu Utama ↩</span>
-</div>
-</div></div>
+
+<div id="checkoutBox">
 <div id="bottomBar">
-<div id="cartList"></div>
-<div id="cartEmpty" style="border:1px dashed #FF1E1E;border-radius:14px;padding:16px;text-align:center">Pilih 1 produk (1 order = 1 item).</div>
-<div style="display:flex;justify-content:space-between;margin-top:10px;font-weight:900"><span>Total:</span><span id="cartTotal" style="color:#FACC15">Rp 0</span></div>
-<button class="btn-pesan" onclick="tampilQR()" style="width:100%;margin-top:12px;padding:15px;border:none;border-radius:25px;background:linear-gradient(90deg,#FACC15,#EAB308);color:#000;font-size:18px;font-weight:900;cursor:pointer"><span style="background:#fff;border-radius:50%;padding:5px 7px;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.4)">🛒</span> &nbsp;Pesan Sekarang!</button>
-</div><script>function salin(teks){navigator.clipboard.writeText(teks).then(()=>{alert('Tersalin: '+teks)});}
+  <div id="cartList"></div>
+  <div id="cartEmpty" style="border:1px dashed #FF1E1E;border-radius:14px;padding:16px;text-align:center">Pilih 1 produk (1 order = 1 item).</div>
+  <div style="display:flex;justify-content:space-between;margin-top:10px;font-weight:900"><span>Total:</span><span id="cartTotal" style="color:#FACC15">Rp 0</span></div>
+  <button class="btn-pesan" onclick="tampilQR()" style="width:100%;margin-top:12px;padding:15px;border:none;border-radius:25px;background:linear-gradient(90deg,#FACC15,#EAB308);color:#000;font-size:18px;font-weight:900;cursor:pointer"><span style="background:#fff;border-radius:50%;padding:5px 7px;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.4)">🛒</span> &nbsp;Pesan Sekarang!</button>
+</div>
+
+<div id="qrArea" style="display:none">
+  <div class="qrbox" style="background:#2e333d;border:1px solid rgba(255,215,0,0.35);border-radius:16px;padding:16px;">
+    <div style="font-size:11px;letter-spacing:3px;font-weight:900;background:linear-gradient(180deg,#FFF3A3 0%,#FFD700 45%,#B8860B 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:#FFD700">✦ PIXEL GAMING ✦</div>
+    <b style="font-size:17px;letter-spacing:1px">SCAN QRIS UNTUK BAYAR</b>
+    <p id="qrNominal" style="font-size:13px;opacity:.8;margin:10px 0"></p>
+    <!-- QR ORIGINAL, JANGAN DIPOTONG -->
+    <img src="https://wsrv.nl/?url=i.ibb.co/67Z2Kn7H/gopayqris.png&w=640&output=png" alt="QRIS Pixel Gaming Store" style="width:100%; max-width:320px; height:auto; display:block; margin:0 auto; border-radius:12px; background:#fff; padding:8px;">
+    <!-- INI YANG BARU, TULISAN DOWNLOAD BUKAN TOMBOL -->
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 4px 4px;border-top:1px solid #444;margin-top:12px">
+      <a href="#" onclick="downloadQR(event)" style="color:#fff;text-decoration:underline;font-size:18px">Download</a>
+      <div style="text-align:right">
+        <div style="color:#999;font-size:12px;letter-spacing:1px">NOMINAL</div>
+        <p id="qrTotal" style="font-weight:900;font-size:19px;color:#fff;margin:0"></p>
+      </div>
+    </div>
+    <p style="font-size:13px;font-weight:700;color:#fde047;text-align:center;margin-top:12px;margin-bottom:8px;">
+      Sudah bayar? Klik tombol di bawah agar pesanan diproses!
+    </p>
+  </div>
+
+  <button id="btnKonfirmasiBayar" onclick="kirimEmail(); tampilDetail();" style="width:100%;padding:12px;background:#25D366;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:10px">KONFIRMASI SUDAH BAYAR</button>
+
+  <div id="detail-pesanan" style="display:none; background:#fff; border:1px solid #ddd; padding:12px; border-radius:8px; margin-top:12px; font-size:13px; color:#333; line-height:1.8; text-align:left;">
+    <div style="display:flex; justify-content:space-between; align-items:center; font-weight:bold; font-size:14px;">
+      <span>✅ Detail Pesanan</span>
+      <button onclick="document.getElementById('detail-pesanan').style.display='none'" style="background:#eee; border:none; border-radius:20px; padding:4px 10px; font-size:12px; font-weight:bold; cursor:pointer;">✕ Tutup</button>
+    </div>
+    <div id="isi-detail-pesanan"></div>
+  </div>
+
+  <div style="background:#fff3cd; border:1px solid #ffc107; padding:10px; border-radius:8px; margin-top:12px; font-size:13px; text-align:center; color:#333; line-height:1.5;">
+    ⚠️ <b>Pesanan akan dikirim sesuai antrian.</b>
+  </div>
+
+  <div style="width:100%;padding:15px 0 5px 0;text-align:center;background:transparent">
+    <span onclick="resetKeBeranda(this)" style="color:#FFD700;font-size:15px;font-weight:bold;cursor:pointer;text-decoration:underline">Menu Utama ↩</span>
+  </div>
+</div></div>
+
+<script>function salin(teks){navigator.clipboard.writeText(teks).then(()=>{alert('Tersalin: '+teks)});}
 function toggleSearch(){let s=document.getElementById('searchBar');s.style.display=s.style.display==='block'?'none':'block';if(s.style.display==='block'){document.getElementById('searchInput').focus()}}
 function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('drawerOverlay').style.display=open?'block':'none'}
 function goTopup(){toggleDrawer(false);if(typeof tutup==='function'){tutup()}if(typeof curCat!=='undefined'){curCat='all'}if(typeof keyword!=='undefined'){keyword=''}if(typeof renderGrid==='function'){renderGrid()}window.scrollTo({top:0,behavior:'smooth'})}
@@ -1696,7 +1709,7 @@ renderGrid();renderCart();
 .lb-point small{display:block;color:#666;font-size:9px;font-weight:700}
 .lb-close{background:#dc2626;color:#fff;border:0;width:calc(100% - 28px);margin:4px 14px 14px;padding:12px;border-radius:12px;font-weight:900;font-size:15px}
   
- /* === MULAI FIX DESKTOP RAPI === */
+/* === MULAI FIX DESKTOP RAPI === */
 @media (min-width: 768px) {
   body, header, .search-bar, .slider, .dots, .populer, .tabs, .grid, .grid-all, .footer {
     max-width: 1100px !important;
@@ -1749,7 +1762,7 @@ renderGrid();renderCart();
     grid-template-columns: repeat(5, 1fr) !important;
     gap: 16px !important;
   }
-  /* 3. HALAMAN ORDER SPLIT 2 KOLOM (KIRI: FORM & PRODUK, KANAN: KERANJANG) */
+  /* 3. HALAMAN ORDER SPLIT 2 KOLOM (KIRI: FORM & PRODUK, KANAN: KERANJANG & QRIS) */
   #detail {
     padding: 24px calc((100vw - 1100px) / 2) !important;
   }
@@ -1769,8 +1782,8 @@ renderGrid();renderCart();
     margin: 0 !important;
     height: 100% !important;
   }
-  /* Pindahkan kotak keranjang (#bottomBar) dari bawah ke samping kanan */
-  #bottomBar {
+  /* Pindahkan wadah checkout (#checkoutBox) ke samping kanan */
+  #checkoutBox {
     position: fixed !important;
     top: 24px !important;
     bottom: auto !important;
@@ -1787,8 +1800,18 @@ renderGrid();renderCart();
     box-shadow: 0 10px 30px rgba(0,0,0,0.8) !important;
     z-index: 999 !important;
   }
+  #bottomBar {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
 }
 /* === SELESAI FIX DESKTOP RAPI === */
+
 </style>
 <script>
 function tampilDetail() {
