@@ -321,7 +321,7 @@ function downloadQR(e){
 </div></div>
 <div id="bottomBar">
 <div id="cartList"></div>
-<div id="cartEmpty" style="border:1px dashed #FF1E1E;border-radius:14px;padding:16px;text-align:center">Belum ada item produk yang dipilih.</div>
+<div id="cartEmpty" style="border:1px dashed #FF1E1E;border-radius:14px;padding:16px;text-align:center">Pilih 1 produk (1 order = 1 item).</div>
 <div style="display:flex;justify-content:space-between;margin-top:10px;font-weight:900"><span>Total:</span><span id="cartTotal" style="color:#FACC15">Rp 0</span></div>
 <button class="btn-pesan" onclick="tampilQR()" style="width:100%;margin-top:12px;padding:15px;border:none;border-radius:25px;background:linear-gradient(90deg,#FACC15,#EAB308);color:#000;font-size:18px;font-weight:900;cursor:pointer"><span style="background:#fff;border-radius:50%;padding:5px 7px;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.4)">🛒</span> &nbsp;Pesan Sekarang!</button>
 </div><script>function salin(teks){navigator.clipboard.writeText(teks).then(()=>{alert('Tersalin: '+teks)});}
@@ -1292,20 +1292,36 @@ function tampilProduk(list) {
     `;
   });
 }
-
 function tambahKeranjang(pi) {
   let p = curItem.p[pi];
   let key = curItem.n + '|' + p[0];
-  let ada = cart.find(c => c.key === key);
-  if (ada) ada.qty += 1;
-  else cart.push({ key: key, nama: curItem.n + ' - ' + p[0], harga: toNum(p[1]), qty: 1 });
+  cart = [{ key: key, nama: curItem.n + ' - ' + p[0], harga: toNum(p[1]), qty: 1 }];
   renderCart();
 }
 
-function renderCart(){let cl=document.getElementById('cartList');cl.innerHTML='';let total=0;cart.forEach((c,i)=>{total+=c.harga*c.qty;cl.innerHTML+=`<div class="cart-item"><div>${c.nama}<br><b>${fmt(c.harga*c.qty)}</b></div><div class="cart-qty"><button onclick="cartQty(${i},-1)">-</button><b>${c.qty}</b><button onclick="cartQty(${i},1)">+</button><button onclick="hapusCart(${i})" style="background:#333">✕</button></div></div>`});document.getElementById('cartEmpty').style.display=cart.length?'none':'block';document.getElementById('cartTotal').innerText=fmt(total)}
-function cartQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderCart()}
-function hapusCart(i){cart.splice(i,1);renderCart()}
-function tutup(){document.getElementById('detail').style.display='none';document.getElementById('bottomBar').style.display='none'}
+function renderCart(){
+  let cl = document.getElementById('cartList');
+  cl.innerHTML = '';
+  let total = 0;
+  cart.forEach((c, i) => {
+    c.qty = 1;
+    total += c.harga;
+    cl.innerHTML += `<div class="cart-item"><div>${c.nama}<br><b>${fmt(c.harga)}</b></div><div class="cart-qty"><button onclick="hapusCart(${i})" style="background:#333">✕</button></div></div>`;
+  });
+  document.getElementById('cartEmpty').style.display = cart.length ? 'none' : 'block';
+  document.getElementById('cartTotal').innerText = fmt(total);
+}
+function cartQty(i,d){
+  if(cart[i]){ cart[i].qty = 1; renderCart(); }
+}
+function hapusCart(i){
+  cart.splice(i, 1);
+  renderCart();
+}
+function tutup(){
+  document.getElementById('detail').style.display = 'none';
+  document.getElementById('bottomBar').style.display = 'none';
+}
 
 function resetKeBeranda(el) {
   if (typeof cart !== 'undefined') {
