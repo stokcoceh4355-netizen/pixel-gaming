@@ -1796,6 +1796,23 @@ function tampilDetail() {
   document.getElementById('isi-detail-pesanan').innerHTML=html;
   document.getElementById('detail-pesanan').style.display='block';
 }
+(function(){
+  const slides = document.getElementById("slides");
+  const total = slides ? slides.querySelectorAll(".slide").length : 0;
+  const dots = document.querySelectorAll("#dots span");
+  let i = 0;
+  if (!slides || total <= 1) return;
+  function keSlide(n){
+    i = (n + total) % total;
+    slides.style.transform = "translateX(-" + (i * 100) + "%)";
+    dots.forEach((d, idx) => d.classList.toggle("on", idx === i));
+  }
+  dots.forEach((d, idx) => {
+    d.style.cursor = "pointer";
+    d.onclick = () => keSlide(idx);
+  });
+  setInterval(() => keSlide(i + 1), 3500);
+})();
 </script>
 </body>
 </html>
