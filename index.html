@@ -1249,39 +1249,41 @@ function tampilProduk(list) {
   let lp = document.getElementById('listProduk');
   lp.innerHTML = '';
   let sekatAktif = "";
-  
+
   list.forEach((p, pi) => {
     let namaSekat = Array.isArray(p) ? (p[3] || "") : (p.sekat || p.grup || "");
-  if (namaSekat && namaSekat !== sekatAktif) {
-    sekatAktif = namaSekat;
-    lp.innerHTML += `<div class="sekat-nominal">${namaSekat}</div>`;
-  }
-  
-    let hargaJual = parseInt(p[1].replace(/\D/g, '')) || 0;
+    if (namaSekat && namaSekat !== sekatAktif) {
+      sekatAktif = namaSekat;
+      lp.innerHTML += `<div class="sekat-nominal">${namaSekat}</div>`;
+    }
+
+    let hargaJual = parseInt(String(p[1] || '').replace(/\D/g, '')) || 0;
 
     // Jika p[2] diisi pakai p[2], jika kosong otomatis +10% dari hargaJual
     let hargaAsli = p[2]
-      ? parseInt(p[2].replace(/\D/g, ''))
+      ? parseInt(String(p[2]).replace(/\D/g, ''))
       : Math.ceil((hargaJual * 1.1) / 100) * 100;
 
     let hemat = hargaAsli - hargaJual;
     let teksCoret = p[2] ? p[2] : `Rp ${hargaAsli.toLocaleString('id-ID')}`;
 
-    // Ikon otomatis per kategori & jenis item pass/pack
-    let isPass = /pass|pack|twilight/i.test(p[0]);
-    let ikon = curItem.c === 'pulsa' ? '📱' : (isPass ? '🎟️' : '💎');
+    // Pisahkan [KODE] atau KODE - Nama agar tidak menumpuk di judul utama
+    let rawNama = String(p[0] || '').trim();
+    let matchBracket = rawNama.match(/^\[([^\]]+)\]\s*(.+)$/);
+    let matchDash = !matchBracket ? rawNama.match(/^([A-Za-z0-9_-]{2,20})\s*-\s+(.+)$/) : null;
+    let kodeSku = matchBracket ? matchBracket[1].trim() : (matchDash ? matchDash[1].trim() : '');
+    let namaBersih = matchBracket ? matchBracket[2].trim() : (matchDash ? matchDash[2].trim() : rawNama);
 
-    // Pisahkan [KODE] agar tidak menumpuk di judul utama
-    let matchKode = p[0].match(/^\[([^\]]+)\]\s*(.+)$/);
-    let kodeSku = matchKode ? matchKode[1].trim() : '';
-    let namaBersih = matchKode ? matchKode[2].trim() : p[0];
+    // Ikon otomatis per kategori & jenis item pass/pack
+    let isPass = /pass|pack|twilight/i.test(rawNama);
+    let ikon = curItem.c === 'pulsa' ? '📱' : (isPass ? '🎟️' : '💎');
 
     // Opsional: tandai item populer dari index atau kode SKU
     let populerSkus = ['MLBBWP1', 'MLBB28', 'MLBB88', 'MLBB284'];
     let isPopuler = populerSkus.includes(kodeSku);
 
     let htmlPopuler = isPopuler ? `<span class="p-badge">POPULER</span>` : '';
-    let htmlSku = kodeSku ? `<div class="p-sku">${kodeSku}</div>` : '';
+    let htmlSku = '';
     let htmlCoret = hemat > 0 ? `<span class="p-coret">${teksCoret}</span>` : '';
     let htmlHemat = hemat > 0 ? `<div class="p-hemat">🔥 Hemat Rp ${hemat.toLocaleString('id-ID')}</div>` : '';
 
@@ -1301,10 +1303,21 @@ function tampilProduk(list) {
     `;
   });
 }
+
 function tambahKeranjang(pi) {
   let p = curItem.p[pi];
+  let parsed = typeof pisahKodeItem === 'function' ? pisahKodeItem(p[0]) : { code: '', label: p[0] };
+  let kodeBersih = parsed.code ? parsed.code.replace(/^\[|\]$/g, '') : '';
   let key = curItem.n + '|' + p[0];
-  cart = [{ key: key, nama: curItem.n + ' - ' + p[0], harga: toNum(p[1]), qty: 1 }];
+  cart = [{
+    key: key,
+    kode: kodeBersih,
+    kodeRaw: parsed.code,
+    nama: curItem.n + ' - ' + parsed.label,
+    namaRaw: curItem.n + ' - ' + p[0],
+    harga: toNum(p[1]),
+    qty: 1
+  }];
   renderCart();
 }
 
@@ -1454,34 +1467,79 @@ function formatItemTelegram(c) {
   let teks = String(c.nama ?? '').trim();
   const qty = escHtml(c.qty);
   const hargaFmt = escHtml(fmt(c.harga * c.qty));
+
+  function pecahBaris(teksItem, kodeOverride = '') {
+    let kode = kodeOverride ? String(kodeOverride).trim() : '';
+    let sisa = String(teksItem || '').trim();
+
+    if (!kode) {
+      const matchBracket = sisa.match(/^\[([A-Za-z0-9_-]+)\]\s*(.*)$/);
+      if (matchBracket) {
+        kode = matchBracket[1].trim();
+        sisa = matchBracket[2].trim();
+      }
+    }
+
+    const parts = sisa.split(' - ');
+    let baris1 = '';
+    let baris2 = '';
+    let baris3 = '';
+
+    if (parts.length >= 2) {
+      baris1 = parts[0].trim();
+      baris2 = parts.slice(1).join(' - ').trim();
+      baris3 = `${baris2} x${qty} = ${hargaFmt}`;
+    } else {
+      baris2 = sisa;
+      baris3 = `${baris2} x${qty} = ${hargaFmt}`;
+    }
+
+    const hasil = [];
+    if (kode) hasil.push(`<code>${escHtml(kode)}</code>`);
+    if (baris1) hasil.push(escHtml(baris1));
+    hasil.push(escHtml(baris3));
+
+    return hasil.join('\n');
+  }
+
   if (c.kode) {
     const kodeClean = String(c.kode).trim();
     const escapedKode = kodeClean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const regexKode = new RegExp(`\\b${escapedKode}\\b`);
+    const regexKode = new RegExp(`^${escapedKode}\\s*-\\s*|\\s*-\\s*${escapedKode}\\s*-\\s*|\\b${escapedKode}\\b`);
     if (regexKode.test(teks)) {
-      teks = teks.replace(regexKode, `<code>${escHtml(kodeClean)}</code>`);
-      return `${escHtml(teks).replace(`&lt;code&gt;${escHtml(kodeClean)}&lt;/code&gt;`, `<code>${escHtml(kodeClean)}</code>`)} x${qty} = ${hargaFmt}`;
+      teks = teks.replace(regexKode, '').trim();
     }
-    return `<code>${escHtml(kodeClean)}</code> - ${escHtml(teks)} x${qty} = ${hargaFmt}`;
+    return pecahBaris(teks, kodeClean);
   }
+
   const matchBracket = teks.match(/\[([A-Za-z0-9_-]+)\]/);
   if (matchBracket) {
     const kodeInside = matchBracket[1];
-    const parts = teks.split(`[${kodeInside}]`);
-    return `${escHtml(parts[0])}[<code>${escHtml(kodeInside)}</code>]${escHtml(parts.slice(1).join(`[${kodeInside}]`))} x${qty} = ${hargaFmt}`;
+    const bersih = teks.replace(`[${kodeInside}]`, '').trim();
+    return pecahBaris(bersih, kodeInside);
   }
+
   const segments = teks.split(' - ');
   if (segments.length >= 3) {
-    const kategori = escHtml(segments[0].trim());
-    const kodeTengah = escHtml(segments[1].trim());
-    const sisaNama = escHtml(segments.slice(2).join(' - ').trim());
-    return `${kategori} - <code>${kodeTengah}</code> - ${sisaNama} x${qty} = ${hargaFmt}`;
+    const kategori = segments[0].trim();
+    const kodeTengah = segments[1].trim();
+    const sisaNama = segments.slice(2).join(' - ').trim();
+    return [
+      `<code>${escHtml(kodeTengah)}</code>`,
+      escHtml(kategori),
+      `${escHtml(sisaNama)} x${qty} = ${hargaFmt}`
+    ].join('\n');
   }
+
   if (segments.length === 2) {
-    const kodeDepan = escHtml(segments[0].trim());
-    const namaItem = escHtml(segments[1].trim());
-    return `<code>${kodeDepan}</code> - ${namaItem} x${qty} = ${hargaFmt}`;
+    const kodeDepan = segments[0].trim();
+    const namaItem = segments[1].trim();
+    return [
+      `<code>${escHtml(kodeDepan)}</code>`,
+      `${escHtml(namaItem)} x${qty} = ${hargaFmt}`
+    ].join('\n');
   }
+
   return `${escHtml(teks)} x${qty} = ${hargaFmt}`;
 }
 
@@ -1846,6 +1904,31 @@ function tampilDetail() {
   });
   setInterval(() => keSlide(i + 1), 3500);
 })();
+
+function pisahKodeItem(rawText) {
+  const str = String(rawText || '').trim();
+  // 1. Cek format kurung siku di awal, misal: "[MLBB5] 5 (5+0) Diamond"
+  const matchBracket = str.match(/^(\[[^\]]+\])\s*(.*)$/);
+  if (matchBracket) {
+    return {
+      code: matchBracket[1],
+      label: matchBracket[2].trim()
+    };
+  }
+  // 2. Cek format KODE - Nama Produk di awal, misal: "TDA40 - Three Data AON 40 GB"
+  const matchDash = str.match(/^([A-Za-z0-9_-]{2,20})\s*-\s+(.+)$/);
+  if (matchDash) {
+    return {
+      code: `[${matchDash[1]}]`,
+      label: matchDash[2].trim()
+    };
+  }
+  return {
+    code: '',
+    label: str
+  };
+}
+
 </script>
 </body>
 </html>
