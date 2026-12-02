@@ -1545,6 +1545,42 @@ function formatItemTelegram(c) {
 
 let sedangKirimOrder = false;
 
+function ringkasSatuItemDiproses(c) {
+  const qty = Number(c.qty || 1);
+  const hargaNum = Number(String(c.harga || 0).replace(/\D/g, '')) || 0;
+  const hargaFmt = typeof fmt === 'function' ? fmt(hargaNum * qty) : `Rp ${(hargaNum * qty).toLocaleString('id-ID')}`;
+  const rawNama = String(c.nama ?? c.namaRaw ?? '').trim();
+
+  let kode = c.kode ? String(c.kode).trim() : '';
+  let sisa = rawNama;
+
+  if (!kode) {
+    const mBracket = sisa.match(/^\[([^\]]+)\]\s*(.+)$/);
+    const mDash = !mBracket ? sisa.match(/^([A-Za-z0-9_-]{2,20})\s*-\s+(.+)$/) : null;
+    if (mBracket) {
+      kode = mBracket[1].trim();
+      sisa = mBracket[2].trim();
+    } else if (mDash) {
+      kode = mDash[1].trim();
+      sisa = mDash[2].trim();
+    }
+  } else {
+    const esc = kode.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    sisa = sisa.replace(new RegExp(`^\\[${esc}\\]\\s*|^${esc}\\s*-\\s*`, 'i'), '').trim();
+  }
+
+  // Ambil nama item-nya aja (jika ada "Game - Item", ambil bagian setelah " - " terakhir atau bagian item)
+  const parts = sisa.split(' - ');
+  const namaItem = parts.length >= 2 ? parts.slice(1).join(' - ').trim() : sisa;
+
+  const bagian = [];
+  if (kode) bagian.push(kode);
+  bagian.push(`${namaItem || 'Item'}x${qty}`);
+  bagian.push(hargaFmt);
+
+  return bagian.join(' - ');
+}
+
 async function kirimEmail() {
   if (sedangKirimOrder) return;
   if (!Array.isArray(cart) || cart.length === 0) {
@@ -1586,6 +1622,8 @@ async function kirimEmail() {
       .map((c) => `${c.kode || c.id || c.nama || 'ITEM'}x${c.qty || 1}`)
       .join(',');
 
+    const rincianDiproses = cart.map(ringkasSatuItemDiproses).join('\n');
+
     const baseUrl = 'https://stokcoceh4355-netizen.github.io/pixel-gaming/';
     const buatSimUrl = (msgId = '') =>
       `${baseUrl}?sim=1` +
@@ -1594,7 +1632,8 @@ async function kirimEmail() {
       `&id=${encodeURIComponent(id)}` +
       `&zone=${encodeURIComponent(zone)}` +
       `&total=${encodeURIComponent(total)}` +
-      `&items=${encodeURIComponent(ringkasItems)}`;
+      `&items=${encodeURIComponent(ringkasItems)}` +
+      `&rincian=${encodeURIComponent(rincianDiproses)}`;
 
     const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: 'POST',
@@ -1649,6 +1688,7 @@ async function kirimEmail() {
       zone,
       total,
       items: ringkasItems,
+      rincian: rincianDiproses,
       status: 'Belum Diproses',
       updatedAt: new Date().toISOString()
     });
@@ -1685,12 +1725,14 @@ async function prosesOrderDariUrl() {
   const zoneTujuan = params.get('zone') || '';
   const totalParam = params.get('total');
   const itemsParam = params.get('items');
+  const rincianParam = params.get('rincian');
 
   const tersimpan = bacaOrdersStorage().find((o) => o.order === orderKode) || {};
   const idFinal = idTujuan || tersimpan.id || '';
   const zoneFinal = zoneTujuan || tersimpan.zone || '';
   const totalFinal = totalParam !== null ? Number(totalParam || 0) : Number(tersimpan.total || 0);
   const itemsFinal = itemsParam || tersimpan.items || '-';
+  const rincianFinal = rincianParam || tersimpan.rincian || '';
   const msgIdFinal = msgId || tersimpan.msg_id || '';
 
   const statusText = 'Pesanan sudah di proses';
@@ -1702,6 +1744,7 @@ async function prosesOrderDariUrl() {
     zone: zoneFinal,
     total: totalFinal,
     items: itemsFinal,
+    rincian: rincianFinal,
     status: statusText,
     processedAt: new Date().toISOString()
   });
@@ -1711,9 +1754,13 @@ async function prosesOrderDariUrl() {
     detailUpdate += `${detailUpdate ? '\n' : ''}Zone ID: <code>${escHtml(zoneFinal)}</code>`;
   }
 
+  const blokItemDiproses = rincianFinal
+    ? `Item: <code>${escHtml(rincianFinal)}</code>`
+    : `Item: <code>${escHtml(itemsFinal)}</code>`;
+
   const teksDiproses =
     `<b>Order ${escHtml(orderKode)}</b>\n` +
-    `Item: <code>${escHtml(itemsFinal)}</code>\n` +
+    `${blokItemDiproses}\n` +
     `Total: <b>${escHtml(typeof fmt === 'function' ? fmt(totalFinal) : totalFinal)}</b>\n` +
     `${detailUpdate ? detailUpdate + '\n' : ''}` +
     `Status: ✅ ${statusText}`;
