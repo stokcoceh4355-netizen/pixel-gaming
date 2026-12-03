@@ -401,8 +401,14 @@ function cariOrderCek() {
   );
 
   if (!data) {
-    hasilEl.style.color = '#f87171';
-    hasilEl.innerHTML = 'Kode <b>' + escHtml(kodeCari) + '</b> tidak ditemukan di perangkat ini.';
+    hasilEl.style.color = '#f3f4f6';
+    hasilEl.innerHTML =
+      '<div style="background:#222228;border:1px solid #4b5563;border-radius:8px;padding:10px;line-height:1.5;text-align:left">' +
+        '<div style="color:#f87171;font-weight:600;margin-bottom:4px">Kode ' + escHtml(kodeCari) + ' tidak ditemukan di perangkat ini.</div>' +
+        '<div style="font-size:12px;color:#cbd5e1">' +
+          'Riwayat pesanan hanya tersimpan di browser/perangkat yang digunakan saat melakukan order. Jika Anda memesan lewat perangkat atau browser lain, atau riwayat browser sudah dibersihkan, simpan kode order Anda dan konfirmasi ke admin.' +
+        '</div>' +
+      '</div>';
     return;
   }
 
@@ -427,6 +433,7 @@ function cariOrderCek() {
         : '') +
     '</div>';
 }
+
 function goLeader() {
   toggleDrawer(false);
   let p = document.getElementById('lbPopup');
