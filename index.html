@@ -301,7 +301,7 @@ function downloadQR(e){
   <div id="cartList"></div>
   <div id="cartEmpty" style="border:1px dashed #FF1E1E;border-radius:14px;padding:16px;text-align:center">Pilih 1 produk (1 order = 1 item).</div>
   <div style="display:flex;justify-content:space-between;margin-top:10px;font-weight:900"><span>Total:</span><span id="cartTotal" style="color:#FACC15">Rp 0</span></div>
-<button class="btn-pesan" onclick="tampilQR()" style="width:100%;margin-top:12px;padding:15px;border:none;border-radius:25px;background:linear-gradient(90deg,#FACC15,#EAB308);color:#2e333d;font-size:18px;font-weight:900;cursor:pointer"><span style="background:#fff;border-radius:50%;padding:5px 7px;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.4)">🛒</span> &nbsp;Pesan Sekarang!</button>
+  <button class="btn-pesan" onclick="tampilQR()" style="width:100%;margin-top:12px;padding:15px;border:none;border-radius:25px;background:linear-gradient(90deg,#FACC15,#EAB308);color:#000;font-size:18px;font-weight:900;cursor:pointer"><span style="background:#fff;border-radius:50%;padding:5px 7px;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.4)">🛒</span> &nbsp;Pesan Sekarang!</button>
 </div>
 
 <div id="qrArea" style="display:none">
@@ -347,6 +347,23 @@ function downloadQR(e){
 function toggleSearch(){let s=document.getElementById('searchBar');s.style.display=s.style.display==='block'?'none':'block';if(s.style.display==='block'){document.getElementById('searchInput').focus()}}
 function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('drawerOverlay').style.display=open?'block':'none'}
 function goTopup(){toggleDrawer(false);if(typeof tutup==='function'){tutup()}if(typeof curCat!=='undefined'){curCat='all'}if(typeof keyword!=='undefined'){keyword=''}if(typeof renderGrid==='function'){renderGrid()}window.scrollTo({top:0,behavior:'smooth'})}
+function simpanDetailOrder(kode, data) {
+  if (!kode || !data) return;
+  try {
+    const key = 'pixelGamingOrders';
+    const list = JSON.parse(localStorage.getItem(key) || '{}');
+    list[String(kode).trim().toUpperCase()] = {
+      kode: String(kode).trim().toUpperCase(),
+      game: data.game || '-',
+      nominal: data.nominal || '-',
+      tujuan: data.tujuan || '-',
+      harga: data.harga || '-',
+      waktu: data.waktu || new Date().toLocaleString('id-ID')
+    };
+    localStorage.setItem(key, JSON.stringify(list));
+  } catch (e) {}
+}
+
 function goCek(){
   toggleDrawer(false);
   let p=document.getElementById('cekPopup');
@@ -358,13 +375,45 @@ function goCek(){
     document.body.appendChild(p)
   }else{
     let o=document.getElementById('hasilCekOrder');
-    if(o)o.textContent='Silakan masukkan kode order anda';
+    if(o){o.style.color='#aaa';o.innerHTML='Silakan masukkan kode order anda'}
     let i=document.getElementById('inputKodeCek');
     if(i)i.value=''
   }
   p.style.display='flex'
 }
-function cariOrderCek(){let i=document.getElementById('inputKodeCek'),o=document.getElementById('hasilCekOrder'),k=(i?i.value:'').trim().toUpperCase();if(!o)return;if(!k){o.textContent='Silakan masukkan kode order anda';return}o.textContent='Mengecek kode '+k+'...'}
+
+function cariOrderCek(){
+  let i=document.getElementById('inputKodeCek'),
+      o=document.getElementById('hasilCekOrder'),
+      k=(i?i.value:'').trim().toUpperCase();
+  if(!o)return;
+  if(!k){
+    o.style.color='#aaa';
+    o.innerHTML='Silakan masukkan kode order anda';
+    return
+  }
+  try{
+    const list=JSON.parse(localStorage.getItem('pixelGamingOrders')||'{}');
+    const d=list[k];
+    if(!d){
+      o.style.color='#f87171';
+      o.innerHTML='Kode <b>'+k+'</b> tidak ditemukan di perangkat ini.';
+      return
+    }
+    o.style.color='#f3f4f6';
+    o.innerHTML='<div style="background:#222228;border:1px solid #3b424e;border-radius:8px;padding:10px;line-height:1.55;text-align:left">'
+      +'<div><b>Kode:</b> '+d.kode+'</div>'
+      +'<div><b>Produk:</b> '+d.game+'</div>'
+      +'<div><b>Item:</b> '+d.nominal+'</div>'
+      +'<div><b>Tujuan/ID:</b> '+d.tujuan+'</div>'
+      +'<div><b>Total:</b> '+d.harga+'</div>'
+      +'<div style="font-size:11px;color:#9ca3af;margin-top:4px">'+d.waktu+'</div>'
+      +'</div>';
+  }catch(e){
+    o.style.color='#f87171';
+    o.innerHTML='Gagal membaca data pesanan.';
+  }
+}
 function goLeader() {
   toggleDrawer(false);
   let p = document.getElementById('lbPopup');
@@ -1402,18 +1451,41 @@ function resetKeBeranda(el) {
   }
 }
 
+function ambilKodeOrder() {
+  if (typeof kodeOrder !== 'undefined' && kodeOrder) return String(kodeOrder).trim().toUpperCase();
+  if (window._kodeOrderAktif) return window._kodeOrderAktif;
+  const acak = 'PS-' + Math.floor(1000 + Math.random() * 9000);
+  window._kodeOrderAktif = acak;
+  return acak;
+}
+
 function tampilQR() {
   if (!cart.length) {
     alert('Keranjang masih kosong bre! Klik card produk dulu');
     return;
   }
-  if (!document.getElementById('inID').value) {
+  const elID = document.getElementById('inID');
+  if (!elID || !elID.value.trim()) {
     alert(curItem.c === 'voucher' ? 'Isi No WA dulu!' : curItem.c === 'pulsa' ? 'Isi Nomor Tujuan dulu!' : 'Isi ID Game dulu!');
     return;
   }
 
   let total = cart.reduce((a, c) => a + c.harga * c.qty, 0);
-  document.getElementById('qrNominal').innerText = cart.map(c => c.nama + ' x' + c.qty).join(', ');
+  let kode = ambilKodeOrder();
+  let namaGame = (typeof curItem !== 'undefined' && (curItem.nama || curItem.title || curItem.game)) ? (curItem.nama || curItem.title || curItem.game) : 'Produk';
+  let itemList = cart.map(c => c.nama + ' x' + c.qty).join(', ');
+  let tujuanID = elID.value.trim();
+
+  if (typeof simpanDetailOrder === 'function') {
+    simpanDetailOrder(kode, {
+      game: namaGame,
+      nominal: itemList,
+      tujuan: tujuanID,
+      harga: fmt(total)
+    });
+  }
+
+  document.getElementById('qrNominal').innerText = itemList;
   document.getElementById('qrTotal').innerText = 'Total Bayar: ' + fmt(total);
   document.getElementById('bottomBar').style.display = 'none';
 
