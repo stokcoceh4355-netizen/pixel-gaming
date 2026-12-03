@@ -382,37 +382,50 @@ function goCek(){
   p.style.display='flex'
 }
 
-function cariOrderCek(){
-  let i=document.getElementById('inputKodeCek'),
-      o=document.getElementById('hasilCekOrder'),
-      k=(i?i.value:'').trim().toUpperCase();
-  if(!o)return;
-  if(!k){
-    o.style.color='#aaa';
-    o.innerHTML='Silakan masukkan kode order anda';
-    return
+function cariOrderCek() {
+  const inputEl = document.getElementById('inputKodeCek');
+  const hasilEl = document.getElementById('hasilCekOrder');
+  const kodeCari = (inputEl ? inputEl.value : '').trim().toUpperCase();
+
+  if (!hasilEl) return;
+
+  if (!kodeCari) {
+    hasilEl.style.color = '#aaa';
+    hasilEl.innerHTML = 'Silakan masukkan kode order anda';
+    return;
   }
-  try{
-    const list=JSON.parse(localStorage.getItem('pixelGamingOrders')||'{}');
-    const d=list[k];
-    if(!d){
-      o.style.color='#f87171';
-      o.innerHTML='Kode <b>'+k+'</b> tidak ditemukan di perangkat ini.';
-      return
-    }
-    o.style.color='#f3f4f6';
-    o.innerHTML='<div style="background:#222228;border:1px solid #3b424e;border-radius:8px;padding:10px;line-height:1.55;text-align:left">'
-      +'<div><b>Kode:</b> '+d.kode+'</div>'
-      +'<div><b>Produk:</b> '+d.game+'</div>'
-      +'<div><b>Item:</b> '+d.nominal+'</div>'
-      +'<div><b>Tujuan/ID:</b> '+d.tujuan+'</div>'
-      +'<div><b>Total:</b> '+d.harga+'</div>'
-      +'<div style="font-size:11px;color:#9ca3af;margin-top:4px">'+d.waktu+'</div>'
-      +'</div>';
-  }catch(e){
-    o.style.color='#f87171';
-    o.innerHTML='Gagal membaca data pesanan.';
+
+  const daftarOrder = typeof bacaOrdersStorage === 'function' ? bacaOrdersStorage() : [];
+  const data = daftarOrder.find(
+    (item) => String(item.order || '').trim().toUpperCase() === kodeCari
+  );
+
+  if (!data) {
+    hasilEl.style.color = '#f87171';
+    hasilEl.innerHTML = 'Kode <b>' + escHtml(kodeCari) + '</b> tidak ditemukan di perangkat ini.';
+    return;
   }
+
+  const itemTampil = data.rincian || data.items || '-';
+  const totalTampil =
+    typeof fmt === 'function' && !isNaN(Number(data.total))
+      ? fmt(Number(data.total))
+      : (data.total || '-');
+  const tujuanTampil = data.zone
+    ? `${data.id || '-'} (${data.zone})`
+    : (data.id || '-');
+
+  hasilEl.style.color = '#f3f4f6';
+  hasilEl.innerHTML =
+    '<div style="background:#222228;border:1px solid #3b424e;border-radius:8px;padding:10px;line-height:1.55;text-align:left">' +
+      '<div><b>Kode:</b> ' + escHtml(data.order || kodeCari) + '</div>' +
+      '<div><b>Item:</b> ' + escHtml(itemTampil) + '</div>' +
+      '<div><b>Tujuan/ID:</b> ' + escHtml(tujuanTampil) + '</div>' +
+      '<div><b>Total:</b> ' + escHtml(totalTampil) + '</div>' +
+      (data.waktu
+        ? '<div style="font-size:11px;color:#9ca3af;margin-top:4px">' + escHtml(data.waktu) + '</div>'
+        : '') +
+    '</div>';
 }
 function goLeader() {
   toggleDrawer(false);
