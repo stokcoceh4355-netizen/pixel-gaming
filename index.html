@@ -90,12 +90,13 @@ header .logo .logo-text span{font-size:18px !important;letter-spacing:1.5px}
 .p-coret{font-size:12px !important;color:#9ca3af !important;text-decoration:line-through !important;-webkit-text-decoration:line-through !important;display:block !important;margin-top:6px !important;margin-bottom:2px !important}
 .p-hemat{background:linear-gradient(90deg,#f5b915,#ffd54f) !important;color:#111111 !important;font-size:11px !important;font-weight:700 !important;text-align:center !important;padding:6px 8px !important;margin-top:6px !important;border-radius:8px !important;box-sizing:border-box !important;width:100% !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
 
-.game-hero{margin:-16px -16px 4px -16px;overflow:hidden;border-radius:16px 16px 0 0;background:#1a1a1a}
-.game-hero-banner-wrap{position:relative;width:100%;height:130px;background:#111;overflow:hidden}
-.game-hero-banner{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.78);display:block}
-.game-hero-info{display:flex;align-items:flex-end;gap:12px;padding:0 16px;margin-top:-68px;margin-bottom:4px;position:relative;z-index:2}
+.game-hero{margin:-18px -18px 4px -18px !important;overflow:hidden;border-radius:0 !important;background:#1a1a1a;width:calc(100% + 36px) !important;max-width:none !important}
+.game-hero-banner-wrap{position:relative;width:100% !important;height:auto !important;background:#111;overflow:hidden}
+.game-hero-banner{content:url('https://wsrv.nl/?url=i.ibb.co/pj8pgzbk/IMG-20261203-WA1988.jpg') !important;width:100% !important;height:auto !important;aspect-ratio:16 / 9;object-fit:cover !important;filter:brightness(.82);display:block;vertical-align:bottom}
+.game-hero-info{display:flex;align-items:flex-end;gap:12px;padding:0 16px;margin-top:-54px;margin-bottom:4px;position:relative;z-index:2}
 .game-hero-thumb{width:68px;height:68px;border-radius:14px;object-fit:cover;background:#1a1a1a;border:2px solid #facc15;box-shadow:0 4px 12px rgba(0,0,0,.5);flex-shrink:0}
-@media(min-width:768px){.game-hero-banner-wrap{height:155px}.game-hero-info{margin-top:-76px}.game-hero-thumb{width:76px;height:76px;border-radius:16px}}
+@media(min-width:768px){.game-hero-banner{max-height:240px}.game-hero-info{margin-top:-64px}.game-hero-thumb{width:76px;height:76px;border-radius:16px}}
+@media(min-width:1024px){.game-hero{border-radius:20px 20px 0 0}}
 
 </style></head><style>
 .footer{margin:14px;background:#2E333D;border:1px solid #262626;border-radius:16px;overflow:hidden}
@@ -115,7 +116,7 @@ header .logo .logo-text span{font-size:18px !important;letter-spacing:1.5px}
 .footer-links h4{font-size:12px;color:#FACC15;margin-bottom:10px}
 .footer-links a{display:block;font-size:12px;color:#fff;opacity:.85;text-decoration:none;margin-bottom:8px;line-height:1.4}.footer-bottom{border-top:1px solid #262626;padding:14px 18px;font-size:11px;opacity:.6;display:flex;justify-content:space-between;align-items:center}
 #detail{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;overflow:auto;z-index:200;padding-bottom:170px}
-.box{background:#111111;margin:20px;border-radius:20px;padding:18px;padding-bottom:180px}
+.box{background:#111111;margin:0;border-radius:0;padding:18px;padding-bottom:180px;min-height:100vh}
 input{width:100%;padding:12px;border-radius:10px;border:1px solid #525B6E;background:#2E333D;color:#fff;margin:8px 0}
 label{font-size:13px;font-weight:700;display:block;margin-top:10px}
 .qrbox{background:linear-gradient(160deg,#1A1A1A,#0A0A0A);color:#fff;border:1px solid #FACC15;border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15);position:relative;overflow:hidden}
@@ -300,7 +301,7 @@ function downloadQR(e){
   <div id="cartList"></div>
   <div id="cartEmpty" style="border:1px dashed #FF1E1E;border-radius:14px;padding:16px;text-align:center">Pilih 1 produk (1 order = 1 item).</div>
   <div style="display:flex;justify-content:space-between;margin-top:10px;font-weight:900"><span>Total:</span><span id="cartTotal" style="color:#FACC15">Rp 0</span></div>
-  <button class="btn-pesan" onclick="tampilQR()" style="width:100%;margin-top:12px;padding:15px;border:none;border-radius:25px;background:linear-gradient(90deg,#FACC15,#EAB308);color:#000;font-size:18px;font-weight:900;cursor:pointer"><span style="background:#fff;border-radius:50%;padding:5px 7px;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.4)">🛒</span> &nbsp;Pesan Sekarang!</button>
+<button class="btn-pesan" onclick="tampilQR()" style="width:100%;margin-top:12px;padding:15px;border:none;border-radius:25px;background:linear-gradient(90deg,#FACC15,#EAB308);color:#2e333d;font-size:18px;font-weight:900;cursor:pointer"><span style="background:#fff;border-radius:50%;padding:5px 7px;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.4)">🛒</span> &nbsp;Pesan Sekarang!</button>
 </div>
 
 <div id="qrArea" style="display:none">
