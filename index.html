@@ -1515,15 +1515,31 @@ function tampilQR() {
 
   const qrArea = document.getElementById('qrArea');
   const detail = document.getElementById('detail');
+  const checkoutBox = document.getElementById('checkoutBox');
+  const bottomBar = document.getElementById('bottomBar');
 
-  qrArea.style.display = 'block';
+  const diDesktop = checkoutBox && window.innerWidth >= 600;
 
-  // Reset scroll kontainer ke atas, lalu arahkan tepat ke #qrArea
-  if (detail) detail.scrollTop = 0;
-  setTimeout(() => {
-    qrArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (diDesktop) {
+    if (bottomBar) {
+      bottomBar.style.display = 'none';
+    }
+    if (qrArea && checkoutBox) {
+      checkoutBox.appendChild(qrArea);
+      qrArea.style.display = 'block';
+    }
+  } else {
+    if (bottomBar) {
+      bottomBar.style.display = 'none';
+    }
+    if (qrArea) {
+      qrArea.style.display = 'block';
+    }
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, 50);
+    if (detail && qrArea) {
+      detail.scrollTop = qrArea.offsetTop - 12;
+    }
+  }
 }
 
 const BOT_TOKEN = "9244710616:AAHODhHuu0i8hFkdyxkKje2leKzQpt2IPfI";
@@ -2011,6 +2027,9 @@ renderGrid();renderCart();
     border: none !important;
     background: transparent !important;
     box-shadow: none !important;
+  }
+  #qrArea {
+    margin-top: 14px !important;
   }
 }
 /* === SELESAI FIX DESKTOP RAPI === */
