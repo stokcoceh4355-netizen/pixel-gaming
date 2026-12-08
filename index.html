@@ -1355,9 +1355,14 @@ function tampilProduk(list) {
     let kodeSku = matchBracket ? matchBracket[1].trim() : (matchDash ? matchDash[1].trim() : '');
     let namaBersih = matchBracket ? matchBracket[2].trim() : (matchDash ? matchDash[2].trim() : rawNama);
 
-    // Ikon otomatis per kategori & jenis item pass/pack
-    let isPass = /pass|pack|twilight/i.test(rawNama);
-    let ikon = curItem.c === 'pulsa' ? '📱' : (isPass ? '🎟️' : '💎');
+   // Ikon otomatis per kategori & jenis item pass/pack
+let isPass = /pass|pack|twilight/i.test(rawNama);
+let isGameTopup = curItem.c === 'topup.game' || curItem.c === 'game';
+
+let ikon = '';
+if (isGameTopup) {
+  ikon = isPass ? '🎟️' : '💎';
+}
 
     // Opsional: tandai item populer dari index atau kode SKU
     let populerSkus = ['MLBBWP1', 'MLBB28', 'MLBB88', 'MLBB284'];
