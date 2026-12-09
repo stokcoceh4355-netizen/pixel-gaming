@@ -203,7 +203,37 @@ footer *{mix-blend-mode:normal!important}
 
 </style><body>
 <header style="display:flex !important;align-items:center !important;line-height:0 !important;overflow:hidden !important">
-<div class="logo" style="display:flex !important;align-items:center !important;line-height:0 !important;background:transparent !important;border:none !important;padding:0 !important;margin:0 !important;float:none !important;flex-shrink:1 !important;min-width:0 !important"><img src="https://wsrv.nl/?url=i.ibb.co/1JZq0dY6/header.png" style="height:48px !important;width:auto !important;max-width:165px !important;display:block !important;margin:0 !important;padding:0 !important;float:none !important;vertical-align:middle !important;background:transparent !important;object-fit:contain !important"></div>
+
+<style>
+.pg-intro{ display:flex; align-items:center; position:relative; height:48px; width:175px; background:transparent; overflow:hidden; }
+.pg-diamond-wrap{ width:34px; height:34px; flex-shrink:0; animation:spinDiamond 4s ease-in-out infinite; }
+.pg-diamond-wrap svg{ width:100%; height:100%; display:block; filter:none; }
+.pg-logo-anim{ position:absolute; left:0; top:0; opacity:0; animation:showPG 4s ease-in-out infinite; }
+@keyframes spinDiamond{
+  0%{transform:rotate(0deg) scale(1); opacity:1}
+  25%{transform:rotate(360deg) scale(1); opacity:1}
+  30%{transform:rotate(360deg) scale(0); opacity:0}
+  85%{transform:rotate(360deg) scale(0); opacity:0}
+  90%{transform:rotate(360deg) scale(1); opacity:1}
+  100%{transform:rotate(360deg) scale(1); opacity:1}
+}
+@keyframes showPG{
+  0%{opacity:0; transform:scale(0.5)}
+  30%{opacity:0; transform:scale(0.5)}
+  40%{opacity:1; transform:scale(1)}
+  85%{opacity:1; transform:scale(1)}
+  100%{opacity:0; transform:scale(0.5)}
+}
+</style>
+<div class="pg-intro">
+  <div class="pg-diamond-wrap">
+    <svg viewBox="0 0 100 100"><polygon points="50,5 95,35 50,95 5,35" fill="#7DD3FC"/><polygon points="50,5 80,35 50,95 20,35" fill="#BAE6FD"/><polygon points="50,5 65,35 50,95 35,35" fill="#E0F2FE"/><polygon points="5,35 95,35 50,95" fill="#38BDF8"/><polygon points="50,5 95,35 50,35" fill="#FFFFFF" opacity="0.65"/><polygon points="5,35 50,35 50,95" fill="#0EA5E9" opacity="0.35"/></svg>
+  </div>
+  <div class="pg-logo-anim">
+    <div class="logo" style="display:flex !important;align-items:center !important;line-height:0 !important;background:transparent !important;border:none !important;padding:0 !important;margin:0 !important;float:none !important;flex-shrink:1 !important;min-width:0 !important"><img src="https://wsrv.nl/?url=i.ibb.co/1JZq0dY6/header.png" style="height:48px !important;width:auto !important;max-width:165px !important;display:block !important;margin:0 !important;padding:0 !important;float:none !important;vertical-align:middle !important;background:transparent !important;object-fit:contain !important"></div>
+  </div>
+</div>
+
 <button class="icon-btn" onclick="toggleSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
 <div class="lang-pill"><span class="flag">🇮🇩</span> ID</div>
 <button class="icon-btn" onclick="toggleDrawer(true)"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
