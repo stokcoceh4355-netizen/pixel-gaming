@@ -1386,8 +1386,11 @@ function tampilProduk(list) {
     let namaBersih = matchBracket ? matchBracket[2].trim() : (matchDash ? matchDash[2].trim() : rawNama);
 
     // Ikon otomatis per kategori & jenis item pass/pack
-    let isPass = /pass|pack|twilight/i.test(rawNama);
-    let ikon = curItem.c === 'pulsa' ? '📱' : (isPass ? '🎟️' : '💎');
+let isPass = /pass|pack|twilight/i.test(rawNama);
+let ikon = '';
+if (curItem.c !== 'pulsa' && curItem.c !== 'voucher' && curItem.c !== 'vocer') {
+  ikon = isPass ? '🎟️' : '💎';
+}
 
     // Opsional: tandai item populer dari index atau kode SKU
     let populerSkus = ['MLBBWP1', 'MLBB28', 'MLBB88', 'MLBB284'];
