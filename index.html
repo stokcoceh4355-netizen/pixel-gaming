@@ -202,7 +202,7 @@ footer *{mix-blend-mode:normal!important}
 }
 
 </style><body>
-<header style="display:flex !important;align-items:center !important;line-height:0 !important;overflow:hidden !important">
+<header style="display:flex !important;align-items:center !important;justify-content:space-between !important;gap:6px !important;line-height:0 !important;overflow:hidden !important">
 
 <style>
 .pg-intro{ display:flex; align-items:center; position:relative; height:48px; width:175px; background:transparent; overflow:hidden; }
@@ -224,6 +224,11 @@ footer *{mix-blend-mode:normal!important}
   85%{opacity:1; transform:scale(1)}
   100%{opacity:0; transform:scale(0.5)}
 }
+header > style{display:none !important;}
+header > .icon-btn, header > .lang-pill{margin:0 !important;flex-shrink:0 !important;}
+header > .icon-btn:first-of-type{margin-left:auto !important;}
+header > .lang-pill{margin-left:4px !important;}
+header > .icon-btn:last-of-type{margin-left:4px !important;}
 </style>
 <div class="pg-intro">
   <div class="pg-diamond-wrap">
@@ -239,6 +244,7 @@ footer *{mix-blend-mode:normal!important}
 <button class="icon-btn" onclick="toggleDrawer(true)"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </header>
 <style>
+
 .wrap-kotak{display:flex;justify-content:center;padding:8px 12px 2px;min-height:32px}
 .kotak-notif{background:#FFFFFF;border:none;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:800;letter-spacing:.2px;max-width:94%;text-align:center;line-height:1.4;box-shadow:0 2px 10px rgba(0,0,0,.4);animation:munculSebentar 10s ease-in-out infinite;color:#1A1A1A;text-shadow:1px 1px 0 #FFFFFF}
 @keyframes munculSebentar{0%{opacity:0;transform:translateY(8px)}5%{opacity:1;transform:translateY(0)}28%{opacity:1;transform:translateY(0)}35%{opacity:0;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-6px)}}
