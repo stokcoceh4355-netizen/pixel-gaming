@@ -304,8 +304,131 @@ setInterval(() => {
   <a href="#" style="all:unset;color:#7C3AED;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">🏠 Beranda</a>
   <a href="https://t.me/+6285211414527" target="_blank" style="all:unset;color:#7C3AED;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">✈️ Telegram</a>
   <a href="https://wa.me/6285211414527" target="_blank" style="all:unset;color:#7C3AED;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">🟢 Whatsapp</a>
-  <a href="harga.html" style="all:unset;color:#7C3AED;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">💰 Daftar Harga</a>
+<a href="javascript:void(0)" onclick="toggleTx()" style="all:unset;color:#7C3AED;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">⭐ Ulasan Transaksi</a>
 </div>
+
+<!-- Wadah Ulasan Transaksi (muncul/sembunyi saat tombol diklik) -->
+<div id="txReviewBox" style="display:none; margin-top:14px; padding-top:14px; border-top:1px solid #e5e7eb; text-align:left;">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+    <div>
+      <span style="font-size:13px; font-weight:700; color:#4c1d95;">⭐ Ulasan Transaksi Terbaru</span>
+      <span style="font-size:11px; color:#6b7280; margin-left:6px;">• Terverifikasi</span>
+    </div>
+    <button type="button" onclick="closeTx()" title="Tutup Ulasan" style="all:unset; background:#f3f4f6; color:#374151; border:1px solid #d1d5db; border-radius:6px; padding:3px 9px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;">✕ Tutup</button>
+  </div>
+
+  <div id="txReviewList" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+  <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; font-size:11px;">
+    <a href="#" onclick="closeTx()" style="color:#7C3AED; font-weight:700; text-decoration:none;">↑ Kembali ke Beranda</a>
+    <button type="button" onclick="closeTx()" style="all:unset; color:#6b7280; font-weight:700; cursor:pointer;">✕ Tutup</button>
+  </div>
+</div>
+
+<script>
+  const txReviews = [
+    {
+      kode: "PS-2352",
+      tujuan: "ID 6655****",
+      produk: "Free Fire • 220 Diamond",
+      nominal: "Rp 29.100",
+      ulasan: "Proses cepat, diamond langsung masuk ke akun."
+    },
+    {
+      kode: "PS-5253",
+      tujuan: "0838-5192-****",
+      produk: "Google Play • Voucher 150.000",
+      nominal: "Rp 155.000",
+      ulasan: "Kode aman dan langsung bisa dipakai."
+    },
+    {
+      kode: "PS-6062",
+      tujuan: "0838-5192-****",
+      produk: "Pulsa All Operator • 100.000",
+      nominal: "Rp 103.000",
+      ulasan: "Pulsa masuk lancar tanpa kendala."
+    },
+    {
+      kode: "PS-5434",
+      tujuan: "0852-1141-****",
+      produk: "Data Telkomsel • OMG 7GB-23GB",
+      nominal: "Rp 80.425",
+      ulasan: "Kuota aktif sesuai paket, harga pas."
+    },
+    {
+      kode: "PS-6108",
+      tujuan: "ID 9821****",
+      produk: "Mobile Legends • 86 Diamond",
+      nominal: "Rp 22.500",
+      ulasan: "Top up malam hari tetap cepat diproses, aman."
+    },
+    {
+      kode: "PS-6149",
+      tujuan: "0813-8840-****",
+      produk: "Data Indosat • Freedom 15GB",
+      nominal: "Rp 48.000",
+      ulasan: "Paket langsung aktif setelah pembayaran, mantap."
+    },
+    {
+      kode: "PS-6190",
+      tujuan: "ID 4419****",
+      produk: "Honor of Kings • 80 Tokens",
+      nominal: "Rp 18.700",
+      ulasan: "Harga bersahabat dan tokens langsung masuk akun."
+    },
+    {
+      kode: "PS-6234",
+      tujuan: "0878-2219-****",
+      produk: "Data XL • Xtra Combo 10GB",
+      nominal: "Rp 55.000",
+      ulasan: "Praktis banget, nggak perlu nunggu lama."
+    }
+  ];
+
+  function renderTxReviews() {
+    const listEl = document.getElementById("txReviewList");
+    if (!listEl) return;
+
+    listEl.innerHTML = txReviews.map(item => `
+      <div style="background:#f9fafb; border:1px solid #ede9fe; border-radius:8px; padding:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+          <strong style="font-size:12px; color:#111827;">${item.produk}</strong>
+          <span style="font-size:11px; font-weight:700; color:#7C3AED; white-space:nowrap;">#${item.kode}</span>
+        </div>
+        <div style="font-size:11px; color:#4b5563; margin-bottom:4px;">
+          Tujuan: <b>${item.tujuan}</b> • ${item.nominal} • ⭐⭐⭐⭐⭐
+        </div>
+        <div style="font-size:12px; color:#1f2937;">"${item.ulasan}"</div>
+      </div>
+    `).join("");
+  }
+
+  function openTx() {
+    const box = document.getElementById("txReviewBox");
+    if (!box) return;
+    renderTxReviews();
+    box.style.display = "block";
+  }
+
+  function closeTx() {
+    const box = document.getElementById("txReviewBox");
+    if (!box) return;
+    box.style.display = "none";
+  }
+
+  function toggleTx() {
+    const box = document.getElementById("txReviewBox");
+    if (!box) return;
+
+    const isHidden = box.style.display === "none" || box.style.display === "";
+    if (isHidden) {
+      openTx();
+    } else {
+      closeTx();
+    }
+  }
+</script>
+
 </div></div><div class="footer-bottom"><span>© 2026 PIXEL GAMING. All rights reserved.</span><span>🌙</span></div>
 </div><br><div id="detail"><div class="box"><span class="close" onclick="tutup()">✕</span><h2 id="dJudul"></h2><p id="dSub"></p>
 <label id="lblNama">Nama</label><input id="inNama" placeholder="Nama">
