@@ -293,7 +293,7 @@ setInterval(() => {
 </div></div><div class="dots" id="dots"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
 <div class="populer" id="populerWrap"><h3>🔥 Populer</h3><p>Game paling sering dibeli minggu ini</p></div>
 <div class="grid" id="gridPopuler"></div>
-<div class="tabs"><button class="on" onclick="filterCat('all',this)">Semua</button><button onclick="filterCat('game',this)">Game</button><button onclick="filterCat('voucher',this)">Voucher</button><button onclick="filterCat('pulsa',this)">Pulsa dan Data</button></div>
+<div class="tabs"><button class="on" onclick="filterCat('game',this)">Game</button><button onclick="filterCat('voucher',this)">Voucher</button><button onclick="filterCat('pulsa',this)">Pulsa dan Data</button></div>
 <div class="grid-all" id="grid"></div><div class="footer"><div class="footer-banner">
 <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80">
 <div class="footer-banner-text"><b>TOP UP FREE FIRE NO.1<br>DI INDONESIAAA !</b>
@@ -1499,10 +1499,21 @@ const WA="6285211414527";let D=[
 ["TDA40 - Three Data AON 40 GB","Rp 118.457", "", "Data AON"]
 ]}];
 
-let curCat='all',curItem=null,keyword='',cart=[],tmpQty={},slideIdx=0;
+let curCat='game',curItem=null,keyword='',cart=[],tmpQty={},slideIdx=0;
+const ITEM_LIMIT=12;
+let limitCat=ITEM_LIMIT;
 function toNum(s){return parseInt(s.replace(/[^0-9]/g,''))}
 function fmt(n){return 'Rp '+n.toLocaleString('id-ID')}
+function loadMoreItems(){limitCat+=ITEM_LIMIT;renderGrid();}
+function ensureLainnyaStyle(){
+  if(document.getElementById('lainnyaStyle'))return;
+  let st=document.createElement('style');
+  st.id='lainnyaStyle';
+  st.textContent=`.lainnya-wrap{display:flex;justify-content:center;margin:16px 0 10px}.btn-lainnya{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;border:1px solid #C4B5FD;background:#EDE9FE;color:#4C1D95;font-weight:700;font-size:13px;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .12s ease}.btn-lainnya:hover,.btn-lainnya:active{background:#4C1D95;border-color:#4C1D95;color:#fff}.btn-lainnya:active{transform:scale(.97)}.btn-lainnya .sisa-pill{background:#DDD6FE;color:#4C1D95;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;transition:background .15s ease,color .15s ease}.btn-lainnya:hover .sisa-pill,.btn-lainnya:active .sisa-pill{background:#FACC15;color:#2E1065}`;
+  document.head.appendChild(st);
+}
 function renderGrid(){
+  ensureLainnyaStyle();
   let gp=document.getElementById('gridPopuler');
   let showPop=!keyword;
   document.getElementById('populerWrap').style.display=showPop?'block':'none';
@@ -1511,25 +1522,50 @@ function renderGrid(){
   if(showPop){
     D.forEach((d,idx)=>{
       if(!d.pop)return;
-      let imgHtml=d.emoji?`<div class="img-emoji">${d.emoji}</div>`:`<img src="${d.i}" loading="lazy" alt="">`;
+      let imgHtml=d.emoji?`<div class="img-emoji">${d.emoji}</div>`:`<img src="${d.i}" alt="">`;
       htmlPop+=`<div class="card" onclick="buka(${idx})"><div class="img">${imgHtml}</div><div><b>${d.n}</b><small>${d.b}</small></div></div>`;
     });
   }
   gp.innerHTML=htmlPop;
 
   let g=document.getElementById('grid');
-  let htmlGrid='';
+  let matches=[];
   D.forEach((d,idx)=>{
     if(curCat!=='all'&&d.c!==curCat)return;
     if(keyword&&!d.n.toLowerCase().includes(keyword.toLowerCase()))return;
-    let imgBig=d.emoji?`<div class="img-big-emoji">${d.emoji}</div>`:`<img src="${d.i}" loading="lazy" alt="">`;
-    htmlGrid+=`<div class="card-big" onclick="buka(${idx})"><div class="img-big">${imgBig}</div><b>${d.n}</b><small>${d.b}</small></div>`;
+    matches.push({d,idx});
+  });
+
+  let isPaged=!keyword;
+  let htmlGrid='';
+  matches.forEach(({d,idx},urut)=>{
+    let hidden=(isPaged&&urut>=limitCat);
+    let imgBig=d.emoji?`<div class="img-big-emoji">${d.emoji}</div>`:`<img src="${d.i}" alt="">`;
+    htmlGrid+=`<div class="card-big" style="${hidden?'display:none':''}" onclick="buka(${idx})"><div class="img-big">${imgBig}</div><b>${d.n}</b><small>${d.b}</small></div>`;
   });
   g.innerHTML=htmlGrid;
+
+  let btnWrap=document.getElementById('loadMoreWrap');
+  if(!btnWrap){
+    btnWrap=document.createElement('div');
+    btnWrap.id='loadMoreWrap';
+    g.insertAdjacentElement('afterend',btnWrap);
+  }
+  btnWrap.className='lainnya-wrap';
+  if(isPaged&&matches.length>limitCat){
+    let sisa=matches.length-limitCat;
+    btnWrap.style.display='flex';
+    btnWrap.innerHTML=`<button type="button" class="btn-lainnya" onclick="loadMoreItems()"><span>Lainnya</span><span class="sisa-pill">+${sisa}</span></button>`;
+  }else{
+    btnWrap.style.display='none';
+    btnWrap.innerHTML='';
+  }
 }
 
-function filterCat(c,el){curCat=c;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on');renderGrid()}
-function cari(v){keyword=v;renderGrid()}function buka(idx){curItem=D[idx];tmpQty={};document.getElementById('dJudul').innerText=curItem.n;document.getElementById('dSub').innerText=curItem.b;let hero=document.getElementById('gameHeroInject');if(!hero){hero=document.createElement('div');hero.id='gameHeroInject';hero.className='game-hero';document.getElementById('dJudul').parentNode.insertBefore(hero,document.getElementById('dJudul'));}if(curItem.c==='game'){const srcBanner=curItem.banner||curItem.i,isBlur=!curItem.banner;hero.innerHTML=`<div class="game-hero-banner-wrap"><img class="game-hero-banner ${isBlur?'is-blur':''}" src="${srcBanner}" alt=""></div><div class="game-hero-info"><img class="game-hero-thumb" src="${curItem.i}" alt=""></div>`;hero.style.display='block';}else{hero.style.display='none';}document.getElementById('qrArea').style.display='none';document.getElementById('bottomBar').style.display='block';tampilProduk(curItem.p);document.getElementById('detail').style.display='block';document.getElementById('lblNama').style.display='none';document.getElementById('inNama').style.display='none';document.getElementById('lblHP').style.display='none';document.getElementById('inHP').style.display='none';document.getElementById('inHP').value='';const kv=document.getElementById('ketVoucher');if(curItem.c==='voucher'){document.getElementById('lblID').innerText='No WA';document.getElementById('inID').placeholder='0812xxxx';kv.innerHTML='Kode voucher akan dikirim ke WA tersebut, harap masukkan nomor yang terhubung ke WhatsApp';kv.style.display='block';kv.style.background='rgba(124,58,237,0.12)';kv.style.border='1px dashed #A78BFA';kv.style.color='#4C1D95';}else if(curItem.c==='pulsa'){document.getElementById('lblID').innerText='Nomor Tujuan';document.getElementById('inID').placeholder='0812xxxx';kv.innerHTML='Orderanmu akan dikirim ke nomor tujuan ini. Pastikan nomor sudah benar & aktif (Telkomsel / Indosat / XL / Axis / Tri / Smartfren).';kv.style.display='block';kv.style.background='rgba(124,58,237,0.12)';kv.style.border='1px dashed #A78BFA';kv.style.color='#4C1D95';}else{document.getElementById('lblID').innerText='ID Game';document.getElementById('inID').placeholder='12345678';const z=/mobile legends|mlbb|magic chess|life after|genshin/i.test(curItem.n);if(z){document.getElementById('lblHP').innerText='Zone / Server ID';document.getElementById('inHP').placeholder='1234 atau Asia';document.getElementById('lblHP').style.display='block';document.getElementById('inHP').style.display='block';}kv.innerHTML=z?'Cek kembali ID Game - Zone ID / Server Area kamu. Kesalahan penulisan bukan tanggung jawab kami.':'Cek kembali ID Game kamu. Kesalahan penulisan bukan tanggung jawab kami.';kv.style.display='block';kv.style.background='rgba(124,58,237,0.12)';kv.style.border='1px dashed #A78BFA';kv.style.color='#4C1D95';}}
+function filterCat(c,el){curCat=c;limitCat=ITEM_LIMIT;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on');renderGrid()}
+function cari(v){keyword=v;limitCat=ITEM_LIMIT;renderGrid()}
+
+function buka(idx){curItem=D[idx];tmpQty={};document.getElementById('dJudul').innerText=curItem.n;document.getElementById('dSub').innerText=curItem.b;let hero=document.getElementById('gameHeroInject');if(!hero){hero=document.createElement('div');hero.id='gameHeroInject';hero.className='game-hero';document.getElementById('dJudul').parentNode.insertBefore(hero,document.getElementById('dJudul'));}if(curItem.c==='game'){const srcBanner=curItem.banner||curItem.i,isBlur=!curItem.banner;hero.innerHTML=`<div class="game-hero-banner-wrap"><img class="game-hero-banner ${isBlur?'is-blur':''}" src="${srcBanner}" alt=""></div><div class="game-hero-info"><img class="game-hero-thumb" src="${curItem.i}" alt=""></div>`;hero.style.display='block';}else{hero.style.display='none';}document.getElementById('qrArea').style.display='none';document.getElementById('bottomBar').style.display='block';tampilProduk(curItem.p);document.getElementById('detail').style.display='block';document.getElementById('lblNama').style.display='none';document.getElementById('inNama').style.display='none';document.getElementById('lblHP').style.display='none';document.getElementById('inHP').style.display='none';document.getElementById('inHP').value='';const kv=document.getElementById('ketVoucher');if(curItem.c==='voucher'){document.getElementById('lblID').innerText='No WA';document.getElementById('inID').placeholder='0812xxxx';kv.innerHTML='Kode voucher akan dikirim ke WA tersebut, harap masukkan nomor yang terhubung ke WhatsApp';kv.style.display='block';kv.style.background='rgba(124,58,237,0.12)';kv.style.border='1px dashed #A78BFA';kv.style.color='#4C1D95';}else if(curItem.c==='pulsa'){document.getElementById('lblID').innerText='Nomor Tujuan';document.getElementById('inID').placeholder='0812xxxx';kv.innerHTML='Orderanmu akan dikirim ke nomor tujuan ini. Pastikan nomor sudah benar & aktif (Telkomsel / Indosat / XL / Axis / Tri / Smartfren).';kv.style.display='block';kv.style.background='rgba(124,58,237,0.12)';kv.style.border='1px dashed #A78BFA';kv.style.color='#4C1D95';}else{document.getElementById('lblID').innerText='ID Game';document.getElementById('inID').placeholder='12345678';const z=/mobile legends|mlbb|magic chess|life after|genshin/i.test(curItem.n);if(z){document.getElementById('lblHP').innerText='Zone / Server ID';document.getElementById('inHP').placeholder='1234 atau Asia';document.getElementById('lblHP').style.display='block';document.getElementById('inHP').style.display='block';}kv.innerHTML=z?'Cek kembali ID Game - Zone ID / Server Area kamu. Kesalahan penulisan bukan tanggung jawab kami.':'Cek kembali ID Game kamu. Kesalahan penulisan bukan tanggung jawab kami.';kv.style.display='block';kv.style.background='rgba(124,58,237,0.12)';kv.style.border='1px dashed #A78BFA';kv.style.color='#4C1D95';}}
 function tampilProduk(list) {
   let lp = document.getElementById('listProduk');
   lp.innerHTML = '';
