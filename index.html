@@ -1201,22 +1201,22 @@ const WA="6285211414527";let D=[
 ["[ROB100] Roblox 100 USD","Rp 1.988.700", "", "USD"]]},
 
 {c:"game",i:"https://wsrv.nl/?url=https://i.ibb.co/LDWDbJ15/8-Genshin-Impact-3133d2d491cc72b91ad03dce6b2ec369.png",n:"Genshin Impact",b:"HoYoverse",p:[
-["[GIR60] [Genesis Crystals] - 60","Rp 14.700", "", "Genesis Crystals"],
-["[GIR120] [Genesis Crystals] - 120","Rp 29.400", "", "Genesis Crystals"],
-["[GIR180] [Genesis Crystals] - 180","Rp 44.000", "", "Genesis Crystals"],
-["[GIR240] [Genesis Crystals] - 240","Rp 58.700", "", "Genesis Crystals"],
-["[GIR330] [Genesis Crystals] - 330 (300+30)","Rp 72.000", "", "Genesis Crystals"],
-["[GIR1090] [Genesis Crystals] - 1090 (980+110)","Rp 226.500", "", "Genesis Crystals"],
-["[GIR2240] [Genesis Crystals] - 2240 (1980+260)","Rp 434.300", "", "Genesis Crystals"],
-["[GIR3880] [Genesis Crystals] - 3880 (3280+600)","Rp 723.800", "", "Genesis Crystals"],
-["[GIR8080] [Genesis Crystals] - 8080 (6480+1600)","Rp 1.446.600", "", "Genesis Crystals"],
-["[GIRAP] [Genesis Crystals] - All Pack","Rp 2.917.600", "", "Genesis Crystals"],
-["[GIR60CN] [Chronal Nexus] - 60","Rp 14.700", "", "Chronal Nexus"],
-["[GIR330CN] [Chronal Nexus] - 330 (300+30)","Rp 72.000", "", "Chronal Nexus"],
-["[GIR1090CN] [Chronal Nexus] - 1090 (980+110)","Rp 226.500", "", "Chronal Nexus"],
-["[GIR2240CN] [Chronal Nexus] - 2240 (1980+260)","Rp 434.300", "", "Chronal Nexus"],
-["[GIR3880CN] [Chronal Nexus] - 3880 (3280+600)","Rp 723.800", "", "Chronal Nexus"],
-["[GIR8080CN] [Chronal Nexus] - 8080 (6480+1600)","Rp 1.446.600", "", "Chronal Nexus"],
+["[GIR60] Genesis Crystals - 60","Rp 14.700", "", "Genesis Crystals"],
+["[GIR120] Genesis Crystals - 120","Rp 29.400", "", "Genesis Crystals"],
+["[GIR180] Genesis Crystals - 180","Rp 44.000", "", "Genesis Crystals"],
+["[GIR240] Genesis Crystals - 240","Rp 58.700", "", "Genesis Crystals"],
+["[GIR330] Genesis Crystals - 330 (300+30)","Rp 72.000", "", "Genesis Crystals"],
+["[GIR1090] Genesis Crystals - 1090 (980+110)","Rp 226.500", "", "Genesis Crystals"],
+["[GIR2240] Genesis Crystals - 2240 (1980+260)","Rp 434.300", "", "Genesis Crystals"],
+["[GIR3880] Genesis Crystals - 3880 (3280+600)","Rp 723.800", "", "Genesis Crystals"],
+["[GIR8080] Genesis Crystals - 8080 (6480+1600)","Rp 1.446.600", "", "Genesis Crystals"],
+["[GIRAP] Genesis Crystals - All Pack","Rp 2.917.600", "", "Genesis Crystals"],
+["[GIR60CN] Chronal Nexus - 60","Rp 14.700", "", "Chronal Nexus"],
+["[GIR330CN] Chronal Nexus - 330 (300+30)","Rp 72.000", "", "Chronal Nexus"],
+["[GIR1090CN] Chronal Nexus - 1090 (980+110)","Rp 226.500", "", "Chronal Nexus"],
+["[GIR2240CN] Chronal Nexus - 2240 (1980+260)","Rp 434.300", "", "Chronal Nexus"],
+["[GIR3880CN] Chronal Nexus - 3880 (3280+600)","Rp 723.800", "", "Chronal Nexus"],
+["[GIR8080CN] Chronal Nexus - 8080 (6480+1600)","Rp 1.446.600", "", "Chronal Nexus"],
 ["[GPBWM] Blessing of the Welkin Moon","Rp 72.000", "", "Blessing"]]},
 
 {c:"game",i:"https://wsrv.nl/?url=https://i.ibb.co/SwDWgbdS/5-Blood-Strike-ca1583de9be7b8696de62bdc8d7ed960.png",n:"Blood Strike",b:"NetEase",p:[
@@ -1566,16 +1566,43 @@ function filterCat(c,el){curCat=c;limitCat=ITEM_LIMIT;document.querySelectorAll(
 function cari(v){keyword=v;limitCat=ITEM_LIMIT;renderGrid()}
 
 function buka(idx){curItem=D[idx];tmpQty={};document.getElementById('dJudul').innerText=curItem.n;document.getElementById('dSub').innerText=curItem.b;let hero=document.getElementById('gameHeroInject');if(!hero){hero=document.createElement('div');hero.id='gameHeroInject';hero.className='game-hero';document.getElementById('dJudul').parentNode.insertBefore(hero,document.getElementById('dJudul'));}if(curItem.c==='game'){const srcBanner=curItem.banner||curItem.i,isBlur=!curItem.banner;hero.innerHTML=`<div class="game-hero-banner-wrap"><img class="game-hero-banner ${isBlur?'is-blur':''}" src="${srcBanner}" alt=""></div><div class="game-hero-info"><img class="game-hero-thumb" src="${curItem.i}" alt=""></div>`;hero.style.display='block';}else{hero.style.display='none';}document.getElementById('qrArea').style.display='none';document.getElementById('bottomBar').style.display='block';tampilProduk(curItem.p);document.getElementById('detail').style.display='block';document.getElementById('lblNama').style.display='none';document.getElementById('inNama').style.display='none';document.getElementById('lblHP').style.display='none';document.getElementById('inHP').style.display='none';document.getElementById('inHP').value='';const kv=document.getElementById('ketVoucher');if(curItem.c==='voucher'){document.getElementById('lblID').innerText='No WA';document.getElementById('inID').placeholder='0812xxxx';kv.innerHTML='Kode voucher akan dikirim ke WA tersebut, harap masukkan nomor yang terhubung ke WhatsApp';kv.style.display='block';kv.style.background='rgba(124,58,237,0.12)';kv.style.border='1px dashed #A78BFA';kv.style.color='#4C1D95';}else if(curItem.c==='pulsa'){document.getElementById('lblID').innerText='Nomor Tujuan';document.getElementById('inID').placeholder='0812xxxx';kv.innerHTML='Orderanmu akan dikirim ke nomor tujuan ini. Pastikan nomor sudah benar & aktif (Telkomsel / Indosat / XL / Axis / Tri / Smartfren).';kv.style.display='block';kv.style.background='rgba(124,58,237,0.12)';kv.style.border='1px dashed #A78BFA';kv.style.color='#4C1D95';}else{document.getElementById('lblID').innerText='ID Game';document.getElementById('inID').placeholder='12345678';const z=/mobile legends|mlbb|magic chess|life after|genshin/i.test(curItem.n);if(z){document.getElementById('lblHP').innerText='Zone / Server ID';document.getElementById('inHP').placeholder='1234 atau Asia';document.getElementById('lblHP').style.display='block';document.getElementById('inHP').style.display='block';}kv.innerHTML=z?'Cek kembali ID Game - Zone ID / Server Area kamu. Kesalahan penulisan bukan tanggung jawab kami.':'Cek kembali ID Game kamu. Kesalahan penulisan bukan tanggung jawab kami.';kv.style.display='block';kv.style.background='rgba(124,58,237,0.12)';kv.style.border='1px dashed #A78BFA';kv.style.color='#4C1D95';}}
+function ensureSekatKapsulStyle() {
+  if (document.getElementById('sekatKapsulStyle')) return;
+  let st = document.createElement('style');
+  st.id = 'sekatKapsulStyle';
+  st.textContent = `
+    .sekat-kapsul-bar{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin:0 0 8px;scrollbar-width:none;-ms-overflow-style:none}
+    .sekat-kapsul-bar::-webkit-scrollbar{display:none}
+    .sekat-kapsul-btn{flex:0 0 auto;padding:6px 13px;border-radius:999px;border:1px solid #C4B5FD;background:#EDE9FE;color:#4C1D95;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease,border-color .15s ease}
+    .sekat-kapsul-btn:hover{background:#DDD6FE}
+    .sekat-kapsul-btn.on{background:#4C1D95;border-color:#4C1D95;color:#FACC15}
+  `;
+  document.head.appendChild(st);
+}
+
 function tampilProduk(list) {
+  ensureSekatKapsulStyle();
   let lp = document.getElementById('listProduk');
   lp.innerHTML = '';
+
+  let bar = document.getElementById('sekatKapsulBar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'sekatKapsulBar';
+    bar.className = 'sekat-kapsul-bar';
+    lp.insertAdjacentElement('beforebegin', bar);
+  }
+  bar.innerHTML = '';
+
   let sekatAktif = "";
+  let daftarSekat = [];
 
   list.forEach((p, pi) => {
     let namaSekat = Array.isArray(p) ? (p[3] || "") : (p.sekat || p.grup || "");
     if (namaSekat && namaSekat !== sekatAktif) {
       sekatAktif = namaSekat;
-      lp.innerHTML += `<div class="sekat-nominal">${namaSekat}</div>`;
+      daftarSekat.push(namaSekat);
+      lp.innerHTML += `<div class="sekat-nominal" data-sekat-idx="${daftarSekat.length - 1}">${namaSekat}</div>`;
     }
 
     let hargaJual = parseInt(String(p[1] || '').replace(/\D/g, '')) || 0;
@@ -1596,11 +1623,11 @@ function tampilProduk(list) {
     let namaBersih = matchBracket ? matchBracket[2].trim() : (matchDash ? matchDash[2].trim() : rawNama);
 
     // Ikon otomatis per kategori & jenis item pass/pack
-let isPass = /pass|pack|twilight/i.test(rawNama);
-let ikon = '';
-if (curItem.c !== 'pulsa' && curItem.c !== 'voucher' && curItem.c !== 'vocer') {
-  ikon = isPass ? '🎟️' : '💎';
-}
+    let isPass = /pass|pack|twilight/i.test(rawNama);
+    let ikon = '';
+    if (curItem.c !== 'pulsa' && curItem.c !== 'voucher' && curItem.c !== 'vocer') {
+      ikon = isPass ? '🎟️' : '💎';
+    }
 
     // Opsional: tandai item populer dari index atau kode SKU
     let populerSkus = ['MLBBWP1', 'MLBB28', 'MLBB88', 'MLBB284'];
@@ -1626,6 +1653,25 @@ if (curItem.c !== 'pulsa' && curItem.c !== 'voucher' && curItem.c !== 'vocer') {
       </div>
     `;
   });
+
+  if (daftarSekat.length > 1) {
+    bar.style.display = 'flex';
+    daftarSekat.forEach((nama, idx) => {
+      let btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sekat-kapsul-btn' + (idx === 0 ? ' on' : '');
+      btn.textContent = nama;
+      btn.onclick = () => {
+        bar.querySelectorAll('.sekat-kapsul-btn').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        let target = lp.querySelector(`.sekat-nominal[data-sekat-idx="${idx}"]`);
+        if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      };
+      bar.appendChild(btn);
+    });
+  } else {
+    bar.style.display = 'none';
+  }
 }
 
 function tambahKeranjang(pi) {
