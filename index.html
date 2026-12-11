@@ -1552,6 +1552,23 @@ function ensureLainnyaStyle(){
   st.textContent=`.lainnya-wrap{display:flex;justify-content:center;margin:16px 0 10px}.btn-lainnya{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;border:1px solid #C4B5FD;background:#EDE9FE;color:#4C1D95;font-weight:700;font-size:13px;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .12s ease}.btn-lainnya:hover,.btn-lainnya:active{background:#4C1D95;border-color:#4C1D95;color:#fff}.btn-lainnya:active{transform:scale(.97)}.btn-lainnya .sisa-pill{background:#DDD6FE;color:#4C1D95;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;transition:background .15s ease,color .15s ease}.btn-lainnya:hover .sisa-pill,.btn-lainnya:active .sisa-pill{background:#FACC15;color:#2E1065}`;
   document.head.appendChild(st);
 }
+
+function getFilteredMatches(){
+  let matches=[];
+  D.forEach((d,idx)=>{
+    if(curCat!=='all'&&d.c!==curCat)return;
+    if(keyword&&!d.n.toLowerCase().includes(keyword.toLowerCase()))return;
+    matches.push({d,idx});
+  });
+  return matches;
+}
+
+function loadMoreItems(){
+  let total=getFilteredMatches().length;
+  limitCat=total;
+  renderGrid();
+}
+
 function renderGrid(){
   ensureLainnyaStyle();
   let gp=document.getElementById('gridPopuler');
@@ -1569,12 +1586,7 @@ function renderGrid(){
   gp.innerHTML=htmlPop;
 
   let g=document.getElementById('grid');
-  let matches=[];
-  D.forEach((d,idx)=>{
-    if(curCat!=='all'&&d.c!==curCat)return;
-    if(keyword&&!d.n.toLowerCase().includes(keyword.toLowerCase()))return;
-    matches.push({d,idx});
-  });
+  let matches=getFilteredMatches();
 
   let isPaged=!keyword;
   let htmlGrid='';
@@ -1595,7 +1607,7 @@ function renderGrid(){
   if(isPaged&&matches.length>limitCat){
     let sisa=matches.length-limitCat;
     btnWrap.style.display='flex';
-    btnWrap.innerHTML=`<button type="button" class="btn-lainnya" onclick="loadMoreItems()"><span>Lainnya</span><span class="sisa-pill">+${sisa}</span></button>`;
+    btnWrap.innerHTML=`<button type="button" class="btn-lainnya" onclick="loadMoreItems()"><span>Tampilkan Semua Game</span><span class="sisa-pill">${sisa}+</span></button>`;
   }else{
     btnWrap.style.display='none';
     btnWrap.innerHTML='';
