@@ -1820,17 +1820,45 @@ function tampilProduk(list) {
     let kodeSku = matchBracket ? matchBracket[1].trim() : (matchDash ? matchDash[1].trim() : '');
     let namaBersih = matchBracket ? matchBracket[2].trim() : (matchDash ? matchDash[2].trim() : rawNama);
 
-// Ikon otomatis per kategori & jenis item pass/pack
-let isPass = /pass|pack|twilight/i.test(rawNama);
-let ikon = '';
-if (
-  curItem.c !== 'pulsa' &&
-  curItem.c !== 'voucher' &&
-  curItem.c !== 'vocer' &&
-  curItem.c !== 'tv'
-) {
-  ikon = isPass ? '🎟️' : '💎';
-}
+    // Logika lama tetap dipakai sebagai default untuk game yang tidak terdaftar
+    let isPass = /pass|pack|twilight/i.test(rawNama);
+    let ikon = '';
+
+    const ikonGameKhusus = {
+      'arena of valor': 'https://wsrv.nl/?url=i.ibb.co/Hp9b3W22/aov.png&output=webp',
+      'pubg mobile': 'https://wsrv.nl/?url=i.ibb.co/dHRnK51/pubg.png&output=webp',
+      'call of duty mobile': 'https://wsrv.nl/?url=i.ibb.co/R4BKs7rb/calduty.png&output=webp',
+      'genshin impact': 'https://wsrv.nl/?url=i.ibb.co/Y4t9THvQ/ganshin.png&output=webp',
+      'point blank': 'https://wsrv.nl/?url=i.ibb.co/B54bgFpJ/pbcash.png&output=webp',
+      'roblox': 'https://wsrv.nl/?url=i.ibb.co/Dg7fSXbr/robux.png&output=webp',
+      'blood strike': 'https://wsrv.nl/?url=i.ibb.co/dwJJgWz5/bloddanlife.png&output=webp',
+      'life after': 'https://wsrv.nl/?url=i.ibb.co/dwJJgWz5/bloddanlife.png&output=webp',
+      'lifeafter': 'https://wsrv.nl/?url=i.ibb.co/dwJJgWz5/bloddanlife.png&output=webp',
+      'honor of kings': 'https://wsrv.nl/?url=i.ibb.co/gZVghhc0/hok.png&output=webp',
+      'hok': 'https://wsrv.nl/?url=i.ibb.co/gZVghhc0/hok.png&output=webp',
+    };
+
+    if (
+      curItem.c !== 'pulsa' &&
+      curItem.c !== 'voucher' &&
+      curItem.c !== 'vocer' &&
+      curItem.c !== 'tv'
+    ) {
+      const namaGameAktif = String(
+        (curItem && (curItem.n || curItem.game || curItem.g)) || ''
+      )
+        .trim()
+        .toLowerCase();
+
+      const urlIkonKhusus = ikonGameKhusus[namaGameAktif];
+
+      if (urlIkonKhusus) {
+        ikon = `<img src="${urlIkonKhusus}" alt="" style="width:18px;height:18px;object-fit:contain;vertical-align:middle;display:inline-block;">`;
+      } else {
+        // Fungsi lama yang tidak diubah
+        ikon = isPass ? '🎟️' : '💎';
+      }
+    }
 
     // Opsional: tandai item populer dari index atau kode SKU
     let populerSkus = ['MLBBWP1', 'MLBB28', 'MLBB88', 'MLBB284'];
