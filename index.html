@@ -1853,13 +1853,13 @@ function tampilProduk(list) {
       const urlIkonKhusus = ikonGameKhusus[namaGameAktif];
 
       if (urlIkonKhusus) {
-        ikon = `<img src="${urlIkonKhusus}" alt="" style="width:18px;height:18px;object-fit:contain;vertical-align:middle;display:inline-block;">`;
+        ikon = `<img src="${urlIkonKhusus}" alt="" style="width:28px;height:28px;object-fit:contain;vertical-align:middle;display:inline-block;">`;
       } else {
         // Fungsi lama yang tidak diubah
         ikon = isPass ? '🎟️' : '💎';
       }
     }
-
+    
     // Opsional: tandai item populer dari index atau kode SKU
     let populerSkus = ['MLBBWP1', 'MLBB28', 'MLBB88', 'MLBB284'];
     let isPopuler = populerSkus.includes(kodeSku);
