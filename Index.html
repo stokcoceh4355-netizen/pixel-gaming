@@ -1,0 +1,2590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXEL GAMING</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+body{background:#ECEFF4;color:#111827;padding-bottom:84px;-webkit-tap-highlight-color:transparent}
+
+/* HEADER UNGU GRADASI */
+header{position:sticky;top:0;background:linear-gradient(135deg,#4C1D95 0%,#7C3AED 52%,#A855F7 100%);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:99;box-shadow:0 3px 12px rgba(124,58,237,0.28)}
+.hdr-btn{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.16);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s ease}
+.hdr-btn:active{background:rgba(255,255,255,0.24)}
+.hdr-btn svg{width:19px;height:19px;stroke:#FFFFFF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.pg-intro{display:flex;align-items:center;justify-content:center;position:relative;height:42px;flex:1;max-width:190px;background:transparent;overflow:hidden}
+.pg-diamond-wrap{width:30px;height:30px;flex-shrink:0;animation:spinDiamond 4s ease-in-out infinite}
+.pg-diamond-wrap svg{width:100%;height:100%;display:block}
+.pg-logo-anim{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;animation:showPG 4s ease-in-out infinite}
+@keyframes spinDiamond{
+  0%{transform:rotate(0deg) scale(1);opacity:1}
+  25%{transform:rotate(360deg) scale(1);opacity:1}
+  30%{transform:rotate(360deg) scale(0);opacity:0}
+  85%{transform:rotate(360deg) scale(0);opacity:0}
+  90%{transform:rotate(360deg) scale(1);opacity:1}
+  100%{transform:rotate(360deg) scale(1);opacity:1}
+}
+@keyframes showPG{
+  0%{opacity:0;transform:scale(0.6)}
+  30%{opacity:0;transform:scale(0.6)}
+  40%{opacity:1;transform:scale(1)}
+  85%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(0.6)}
+}
+
+/* DRAWER MENU */
+.drawer-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.55);backdrop-filter:blur(2px);display:none;z-index:400}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:78%;max-width:300px;background:#FFFFFF;color:#111827;z-index:401;transform:translateX(-100%);transition:transform .28s ease;box-shadow:4px 0 24px rgba(0,0,0,0.18)}
+.drawer.open{transform:translateX(0)}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:linear-gradient(135deg,#4C1D95 0%,#7C3AED 55%,#A855F7 100%);color:#FFFFFF}
+.drawer a{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-bottom:1px solid #F1F3F6;color:#111827;text-decoration:none;font-size:14px;font-weight:600;cursor:pointer}
+.drawer a:active{background:#F8FAFC}
+.drawer a span{color:#9CA3AF;font-size:18px}
+
+/* CONTAINER UTAMA */
+.main-wrap{max-width:1100px;margin:0 auto;padding:14px 14px 10px}
+
+/* SLIDER FULL TANPA CARD PUTIH, DOTS DI DALAM */
+.slider{border-radius:16px;overflow:hidden;position:relative;width:100%;max-width:100%;margin:0 0 12px;aspect-ratio:16/9;height:auto;background:#000;box-sizing:border-box}
+.slides{display:flex;transition:transform .45s ease;height:100%;width:100%;will-change:transform}
+.slide{flex:0 0 100%;min-width:100%;max-width:100%;height:100%;position:relative;overflow:hidden;flex-shrink:0;box-sizing:border-box}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.dots{position:absolute;bottom:10px;left:0;right:0;text-align:center;line-height:1;z-index:2}
+.dots span{display:inline-block;width:6px;height:6px;background:rgba(255,255,255,.65);border-radius:50%;margin:0 3px;transition:all .25s ease;cursor:pointer}
+.dots span.on{background:#7C3AED;width:18px;border-radius:999px}
+
+/* TOP SPENDER / LIVE NOTIF BAR */
+.spender-card{background:#FFFFFF;border-radius:14px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 8px rgba(15,23,42,0.04);margin-bottom:14px;cursor:pointer}
+.spender-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.spender-badge{font-size:11px;font-weight:800;color:#7C3AED;letter-spacing:.4px;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.spender-text{font-size:12px;font-weight:600;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spender-link{font-size:12px;font-weight:700;color:#7C3AED;white-space:nowrap;flex-shrink:0}
+
+/* KATEGORI TABS PILL */
+.tabs-wrap{position:relative;margin-bottom:12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none;-ms-overflow-style:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:none;background:#FFFFFF;color:#334155;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(15,23,42,0.04);transition:all .15s ease}
+.tabs button.on{background:#7C3AED;color:#FDE047;font-weight:700;box-shadow:0 4px 10px rgba(124,58,237,0.24)}
+
+/* SEARCH BAR SELAMANYA TAMPIL DI BERANDA */
+.search-box{background:#FFFFFF;border-radius:14px;padding:4px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(15,23,42,0.04);margin-bottom:14px;border:1px solid transparent;transition:border-color .15s ease}
+.search-box:focus-within{border-color:#7C3AED}
+.search-box svg{width:18px;height:18px;stroke:#9CA3AF;fill:none;stroke-width:2;flex-shrink:0}
+.search-box input{width:100%;border:none;outline:none;background:transparent;padding:10px 0;font-size:13.5px;color:#111827;margin:0}
+.search-box input::placeholder{color:#9CA3AF}
+
+/* GRID 3 KOLOM KARTU MENU / GAME PUTIH */
+.grid-all{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.card-big{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;padding:8px 8px 11px;cursor:pointer;text-align:center;box-shadow:0 2px 8px rgba(15,23,42,0.04);transition:transform .15s ease,box-shadow .15s ease;display:flex;flex-direction:column;align-items:center}
+.card-big:active{transform:scale(0.97)}
+.card-big .img-big{width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#F8FAFC}
+.card-big .img-big img{width:100%;height:100%;object-fit:cover;display:block}
+.card-big b{font-size:12px;font-weight:600;color:#1E293B;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;padding:0 2px}
+.img-big-emoji{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,#7F1D1D,#DC2626);color:#FFFFFF}
+
+/* TOMBOL LIHAT SEMUA & CARI */
+.lainnya-wrap{display:flex;justify-content:center;margin:6px 0 18px}
+.btn-lainnya{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border-radius:14px;border:1.5px solid #7C3AED;background:#FFFFFF;color:#7C3AED;font-weight:700;font-size:13.5px;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,0.04);transition:all .15s ease}
+.btn-lainnya:active{background:#7C3AED;color:#FFFFFF}
+.btn-lainnya svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2}
+
+/* SEKSI PROMO & NEWS (ULASAN TRANSAKSI) */
+.section-card{background:#FFFFFF;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(15,23,42,0.04);margin-bottom:14px}
+.section-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.section-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#111827}
+.section-icon{width:32px;height:32px;border-radius:9px;background:#EDE9FE;color:#7C3AED;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.section-icon.green{background:#DCFCE7;color:#16A34A}
+.section-more{font-size:12.5px;font-weight:600;color:#475569;cursor:pointer;display:flex;align-items:center;gap:3px}
+
+/* SLIDER KARTU PROMO / ULASAN */
+.news-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.news-scroll::-webkit-scrollbar{display:none}
+.news-item{min-width:250px;max-width:265px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between}
+.news-banner{height:105px;position:relative;overflow:hidden;background:linear-gradient(135deg,#4C1D95,#A855F7)}
+.news-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.news-body{padding:11px 12px}
+.news-body b{font-size:13px;color:#111827;display:block;line-height:1.35;margin-bottom:4px}
+.news-body p{font-size:11.5px;color:#475569;line-height:1.4;margin-bottom:6px}
+.news-meta{font-size:11px;color:#64748B;display:flex;align-items:center;justify-content:space-between}
+
+/* KARTU KEUNGGULAN 2x2 */
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feature-box{background:#F8FAFC;border-radius:14px;padding:16px 12px;text-align:center}
+.feature-circle{width:42px;height:42px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.fc-green{background:#DCFCE7;color:#16A34A}
+.fc-purple{background:#F3E8FF;color:#7E22CE}
+.fc-amber{background:#FEF3C7;color:#D97706}
+.fc-blue{background:#DBEAFE;color:#2563EB}
+.feature-box b{font-size:13.5px;color:#111827;display:block;margin-bottom:4px}
+.feature-box span{font-size:11.5px;color:#64748B;line-height:1.35;display:block}
+
+/* KARTU KEUNGGULAN 2x2 */
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feature-box{background:#F1F5F9;border-radius:14px;padding:16px 12px;text-align:center}
+.feature-circle{width:42px;height:42px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.fc-green{background:#DCFCE7;color:#16A34A}
+.fc-purple{background:#F3E8FF;color:#7E22CE}
+.fc-amber{background:#FEF3C7;color:#D97706}
+.fc-blue{background:#DBEAFE;color:#2563EB}
+.feature-box b{font-size:13.5px;color:#111827;display:block;margin-bottom:4px}
+.feature-box span{font-size:11.5px;color:#64748B;line-height:1.35;display:block}
+
+/* METODE PEMBAYARAN GRID 4x2 */
+.pay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pay-box{background:#F1F5F9;border:1px solid #E2E8F0;border-radius:12px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.pay-logo{height:24px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;letter-spacing:-0.3px}
+.pay-box span{font-size:10.5px;color:#64748B;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pay-more{text-align:center;font-size:12px;color:#64748B;margin-top:12px;font-weight:500}
+
+/* FOOTER PUTIH */
+.footer-navy{background:#FFFFFF;border-radius:18px;padding:24px 18px;text-align:center;color:#111827;margin-bottom:14px;box-shadow:0 2px 12px rgba(15,23,42,0.06);border:1px solid #E2E8F0}
+.footer-navy img{height:42px;width:auto;margin:0 auto 10px;display:block;object-fit:contain}
+.footer-navy p{font-size:12.5px;color:#64748B;line-height:1.5;max-width:520px;margin:0 auto 14px}
+.footer-nav-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.footer-nav-links a{color:#4C1D95;background:#F5F3FF;padding:10px 0;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.footer-copy{font-size:11px;color:#94A3B8;border-top:1px solid #E2E8F0;padding-top:12px}
+
+/* FLOATING BANTUAN PILL */
+.fab-bantuan{position:fixed;right:14px;bottom:78px;z-index:95;background:linear-gradient(135deg,#4C1D95 0%,#A855F7 100%);color:#FFFFFF;border:none;border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(124,58,237,0.34);cursor:pointer;text-decoration:none}
+.fab-bantuan svg{width:18px;height:18px;stroke:#FFFFFF;fill:none;stroke-width:2}
+
+/* BOTTOM NAVIGATION BAR */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#FFFFFF;border-top-left-radius:18px;border-top-right-radius:18px;box-shadow:0 -4px 16px rgba(15,23,42,0.08);display:flex;align-items:center;justify-content:space-around;z-index:98;padding:0 8px}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#64748B;font-size:11px;font-weight:600;cursor:pointer;border:none;background:transparent;padding:6px 0}
+.bnav-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bnav-item.on{color:#7C3AED;font-weight:700}
+
+/* =========================================================
+   HALAMAN DETAIL ORDER (BACKGROUND PRODUK ABU MUDA & CARD ABU PUTIH)
+   ========================================================= */
+#detail{position:fixed;inset:0;background:rgba(15,23,42,0.75);display:none;overflow:auto;z-index:200;padding-bottom:170px}
+.box{background:#ECEFF4;margin:0;border-radius:0;padding:18px;padding-bottom:180px;min-height:100vh}
+.close{float:right;cursor:pointer;font-size:18px;width:32px;height:32px;border-radius:50%;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.12);color:#7C3AED;font-weight:700}
+#dJudul{font-size:20px;font-weight:800;color:#4C1D95;margin-top:6px}
+#dSub{font-size:12.5px;color:#64748B;margin-top:2px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #CBD5E1;background:#FFFFFF;color:#111827;margin:6px 0 8px;font-size:14px;outline:none}
+input:focus{border-color:#7C3AED}
+label{font-size:13px;font-weight:700;color:#1E293B;display:block;margin-top:12px}
+
+/* GAME HERO - DETAIL GAME */
+.game-hero{margin:-18px -18px 10px -18px;overflow:hidden;background:linear-gradient(135deg,#4C1D95 0%,#7C3AED 55%,#A855F7 100%);width:calc(100% + 36px)}
+.game-hero-banner-wrap{position:relative;width:100%;background:#4C1D95;overflow:hidden}
+.game-hero-banner{content:url('https://wsrv.nl/?url=i.ibb.co/C51XsbXj/IMG-20261212-WA4987.jpg&w=1600&q=90&output=webp');width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.game-hero-info{display:flex;align-items:flex-end;gap:12px;padding:0 16px;margin-top:-44px;margin-bottom:8px;position:relative;z-index:2}
+.game-hero-thumb{width:68px;height:68px;border-radius:16px;object-fit:cover;background:#FFFFFF;border:3px solid #FFFFFF;box-shadow:0 4px 12px rgba(0,0,0,0.22);flex-shrink:0}
+.game-hero-text{padding-bottom:4px}
+.game-hero-title{font-size:22px;font-weight:800;color:#4C1D95;line-height:1.1;margin:0}
+.game-hero-sub{font-size:13px;color:#64748B;margin-top:2px}
+
+#listProduk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;background:#ECEFF4;padding:10px;border-radius:16px;border:1px solid #DCE1E8}
+.sekat-nominal{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:12px;margin-bottom:4px;padding-bottom:6px;border-bottom:1px solid #D5DCE6;color:#4C1D95;font-size:12.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+.sekat-nominal:first-child{margin-top:0}
+.produk{position:relative;background:#F8F9FB;border:1.5px solid #E2E6EC;border-radius:16px;padding:13px 12px;display:flex;flex-direction:column;justify-content:space-between;min-height:138px;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,0.04);transition:all .14s ease}
+.produk:active,.produk.active,.produk.selected{transform:translateY(1px);border-color:#7C3AED;background:#FFFFFF;box-shadow:0 4px 12px rgba(124,58,237,0.16)}
+.p-badge{position:absolute;top:-8px;right:10px;background:linear-gradient(135deg,#4C1D95,#A855F7);color:#FFFFFF;font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:.4px}
+.produk .p-nama{font-size:13.5px;font-weight:700;color:#111827;line-height:1.3}
+.produk .p-harga{display:flex;gap:6px;align-items:center;margin-top:8px}
+.produk .p-harga b{color:#6D28D9;font-size:16px;font-weight:800}
+.p-coret{font-size:11.5px;color:#94A3B8;text-decoration:line-through;display:block;margin-top:4px}
+.p-hemat{background:#FEF08A;color:#854D0E;border:1px solid #FDE047;border-top:1px solid #FDE047;font-size:11px;font-weight:800;text-align:center;padding:5px 8px;margin-top:8px;margin-left:-12px;margin-right:-12px;margin-bottom:-13px;border-radius:0 0 14px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:calc(100% + 24px);max-width:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:4px}
+
+#bottomBar{position:fixed;left:0;right:0;bottom:0;background:#FFFFFF;border-top-left-radius:20px;border-top-right-radius:20px;padding:14px 16px 18px;z-index:300;display:none;max-height:55vh;overflow:auto;box-shadow:0 -6px 24px rgba(15,23,42,0.14);border-top:1px solid #E2E8F0}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #E2E8F0;font-size:13px;color:#111827}
+.cart-qty button{width:28px;height:28px;border:none;border-radius:8px;background:#7C3AED;color:#FFFFFF;font-weight:800;cursor:pointer}
+#qrArea{margin-top:14px}
+.qrbox{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:20px 16px;text-align:center;box-shadow:0 4px 16px rgba(15,23,42,0.08)}
+.detail-footer{margin-top:18px;background:#FFFFFF;border-radius:16px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(15,23,42,0.04)}
+.detail-footer .f-star{color:#EAB308;font-size:12.5px;font-weight:700;margin:6px 0 3px}
+.detail-footer .f-tag{font-size:12px;color:#64748B}
+.detail-footer .f-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.detail-footer .f-item{background:#F8F9FB;border:1px solid #E5E7EB;border-radius:12px;padding:10px 4px;font-size:11px;color:#334155;line-height:1.4}
+.detail-footer .f-item b{display:block;font-size:15px;margin-bottom:2px}
+
+/* RESPONSIVE DESKTOP */
+@media (min-width:768px){
+  .slider{width:100%;margin:0 0 12px;height:auto;aspect-ratio:16/9;max-width:100%;border-radius:16px}
+  .grid-all{grid-template-columns:repeat(5,1fr);gap:14px}
+  .feature-grid{grid-template-columns:repeat(4,1fr)}
+  .pay-grid{grid-template-columns:repeat(8,1fr)}
+  .bottom-nav{max-width:600px;left:50%;transform:translateX(-50%);border-radius:18px;bottom:10px;border:1px solid #E2E8F0}
+  .fab-bantuan{bottom:84px;right:24px}
+
+  #detail{padding:24px calc((100vw - 1100px)/2)}
+  #detail .box{width:63%;max-width:690px;margin:0;border-radius:18px;padding-bottom:30px}
+  #checkoutBox{position:fixed;top:24px;right:max(16px,calc((100vw - 1100px)/2));width:34%;max-width:380px;max-height:calc(100vh - 48px);overflow-y:auto;border-radius:18px;background:#FFFFFF;padding:18px;box-shadow:0 12px 32px rgba(15,23,42,0.22);z-index:999}
+  #bottomBar{position:static;width:100%;padding:0;border:none;box-shadow:none}
+}
+.pay-logo-img{
+  width:100%;
+  height:38px;
+  object-fit:contain;
+  display:block;
+  background:#fff;
+}
+.pay-box{
+  height:88px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:8px 6px;
+  overflow:hidden;
+}
+.pay-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER UNGU GRADASI -->
+<header>
+  <button class="hdr-btn" onclick="toggleDrawer(true)" aria-label="Menu">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+
+  <div class="pg-intro" onclick="goTopup()" style="cursor:pointer">
+    <div class="pg-diamond-wrap">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,35 50,95 5,35" fill="#38BDF8"/><polygon points="50,5 80,35 50,95 20,35" fill="#60A5FA"/><polygon points="50,5 65,35 50,95 35,35" fill="#BFDBFE"/><polygon points="5,35 95,35 50,95" fill="#2563EB"/><polygon points="50,5 95,35 50,35" fill="#FFFFFF" opacity="0.65"/><polygon points="5,35 50,35 50,95" fill="#1D4ED8" opacity="0.35"/></svg>
+    </div>
+    <div class="pg-logo-anim">
+      <img src="https://wsrv.nl/?url=i.ibb.co/1JZq0dY6/header.png" alt="PIXEL GAMING" style="height:40px;width:auto;max-width:165px;object-fit:contain;display:block">
+    </div>
+  </div>
+
+  <button class="hdr-btn" onclick="fokusCari()" aria-label="Cari">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+  </button>
+</header>
+
+<!-- DRAWER MENU SAMPING -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-top">
+    <b style="font-size:15px;letter-spacing:.5px">PIXEL GAMING</b>
+    <span onclick="toggleDrawer(false)" style="cursor:pointer;font-size:20px">✕</span>
+  </div>
+  <a onclick="goTopup()">Top Up <span>›</span></a>
+  <a onclick="goCek()">Cek Transaksi <span>›</span></a>
+  <a onclick="goLeader()">Top Spender / Leaderboard <span>›</span></a>
+  <a onclick="goMasuk()">Masuk / Saldo Akun <span>›</span></a>
+</div>
+
+<div class="main-wrap">
+
+  <!-- 1. BANNER SLIDER FULL -->
+  <div class="slider">
+    <div class="slides" id="slides">
+      <div class="slide"><img src="https://wsrv.nl/?url=files.catbox.moe/9i35nr.jpg&w=1600&q=90&output=webp" alt="Banner 1"></div>
+      <div class="slide"><img src="https://wsrv.nl/?url=i.ibb.co/h1fzvF85/IMG-20261212-WA7995.jpg&w=1600&q=90&output=webp" alt="Banner 2"></div>
+      <div class="slide"><img src="https://wsrv.nl/?url=i.ibb.co/k275LqHN/IMG-20261212-WA3107.jpg&w=1600&q=90&output=webp" alt="Banner 3"></div>
+      <div class="slide"><img src="https://wsrv.nl/?url=i.ibb.co/fVGK7MBF/IMG-20261212-WA8272.jpg&w=1600&q=90&output=webp" alt="Banner 4"></div>
+      <div class="slide"><img src="https://wsrv.nl/?url=i.ibb.co/ksh7yZ67/IMG-20261212-WA2816.jpg&w=1600&q=90&output=webp" alt="Banner 5"></div>
+      <div class="slide"><img src="https://wsrv.nl/?url=i.ibb.co/pjqQ3cnn/IMG-20261212-WA7384.jpg&w=1600&q=90&output=webp" alt="Banner 6"></div>
+    </div>
+    <div class="dots" id="dots"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+
+<!-- 2. BAR TOP SPENDER / TRANSAKSI LIVE -->
+  <div class="spender-card" onclick="goLeader()">
+    <div class="spender-left">
+      <span class="spender-badge">🏆 TOP SPENDER</span>
+      <span class="spender-text" id="kotak-teks">🥇 An***i • ML 86 Diamond</span>
+    </div>
+    <span class="spender-link">Lihat →</span>
+  </div>
+
+  <!-- 3. TABS KATEGORI PILL -->
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <button class="on" onclick="filterCat('game',this)">Topup</button>
+      <button onclick="filterCat('voucher',this)">Voucher</button>
+      <button onclick="filterCat('pulsa',this)">Pulsa &amp; Data</button>
+      <button onclick="filterCat('tv',this)">TV</button>
+      <button onclick="filterCat('all',this)">Semua</button>
+    </div>
+  </div>
+
+  <!-- 4. SEARCH INPUT -->
+  <div class="search-box">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="searchInput" placeholder="Cari game di semua kategori..." oninput="cari(this.value)">
+  </div>
+
+  <!-- 5. GRID GAME 3 KOLOM -->
+  <div class="grid-all" id="grid"></div>
+  <div id="loadMoreWrap" class="lainnya-wrap"></div>
+
+  <!-- 6. ULASAN TRANSAKSI (GAYA PROMO & NEWS) -->
+  <div class="section-card" id="promoNewsSection">
+    <div class="section-hdr">
+      <div class="section-title">
+        <div class="section-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
+        </div>
+        <span>Ulasan &amp; Transaksi Terbaru</span>
+      </div>
+      <span class="section-more" onclick="bukaSemuaUlasan()">Lihat Semua ›</span>
+    </div>
+    <div class="news-scroll" id="txReviewList"></div>
+  </div>
+
+  <!-- 7. KEUNGGULAN LAYANAN 2x2 -->
+  <div class="section-card">
+    <div class="feature-grid">
+      <div class="feature-box">
+        <div class="feature-circle fc-green">🛡️</div>
+        <b>100% Resmi</b>
+        <span>Produk original &amp; terpercaya</span>
+      </div>
+      <div class="feature-box">
+        <div class="feature-circle fc-purple">💳</div>
+        <b>Pembayaran Mudah</b>
+        <span>QRIS instan semua e-wallet &amp; bank</span>
+      </div>
+      <div class="feature-box">
+        <div class="feature-circle fc-amber">⚡</div>
+        <b>Pengiriman Instan</b>
+        <span>Proses otomatis cepat 24 jam</span>
+      </div>
+      <div class="feature-box">
+        <div class="feature-circle fc-blue">🛟</div>
+        <b>Support 24/7</b>
+        <span>Bantuan cepat &amp; responsif</span>
+      </div>
+    </div>
+  </div>
+
+<!-- 8. METODE PEMBAYARAN -->
+<div class="section-card">
+  <div class="section-hdr">
+    <div class="section-title">
+      <div class="section-icon green">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      </div>
+      <span>Metode Pembayaran</span>
+    </div>
+  </div>
+  <div class="pay-grid">
+    <div class="pay-box"><img class="pay-logo-img" src="https://wsrv.nl/?url=i.ibb.co/bjXtvFXP/qris.png" alt="QRIS"><span>QRIS All Pay</span></div>
+    <div class="pay-box"><img class="pay-logo-img" src="https://wsrv.nl/?url=i.ibb.co/TqNZzygm/gopya.png" alt="GOPAY"><span>GOPAY</span></div>
+<div class="pay-box"><img class="pay-logo-img" src="https://wsrv.nl/?url=i.ibb.co/d41XqHpM/images.png" alt="DANA"><span>DANA</span></div>
+    <div class="pay-box"><img class="pay-logo-img" src="https://wsrv.nl/?url=i.ibb.co/Qvj5xDPG/ovo.png" alt="OVO"><span>OVO</span></div>
+<div class="pay-box"><img class="pay-logo-img" src="https://wsrv.nl/?url=i.ibb.co/F4h9W56r/images-1.png" alt="ShopeePay"><span>ShopeePay</span></div>
+    <div class="pay-box"><img class="pay-logo-img" src="https://wsrv.nl/?url=i.ibb.co/v64r2tm2/linkaja.jpg" alt="LINKAJA"><span>LINKAJA</span></div>
+    <div class="pay-box"><img class="pay-logo-img" src="https://wsrv.nl/?url=i.ibb.co/JwDczHvS/bri.jpg" alt="BRI VA"><span>BRI VA</span></div>
+    <div class="pay-box"><img class="pay-logo-img" src="https://wsrv.nl/?url=i.ibb.co/KpKLVn36/bca.png" alt="BCA VA"><span>BCA VA</span></div>
+  </div>
+  <div class="pay-more">Mendukung semua pembayaran via QRIS instan</div>
+</div>
+
+<!-- 9. FOOTER UNGU GRADASI -->
+  <div class="footer-navy">
+    <img src="https://wsrv.nl/?url=i.ibb.co/FqDYrNtc/footer.png" alt="PIXEL GAMING">
+    <p>Topup Game Terlengkap &amp; Termurah di Indonesia. Legalitas 100%, keamanan terpercaya, dan layanan 24 jam.</p>
+    <div class="footer-nav-links">
+      <a onclick="goTopup()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg> Beranda</a>
+      <a href="https://t.me/+6285211414527" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Telegram</a>
+      <a href="https://wa.me/6285211414527" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2 1c-.5 1.5-2 2-3 1.5-3-1-5.5-3.5-6.5-6.5-.5-1 0-2.5 1.5-3l1 2-1.5 1.5z"/></svg> WhatsApp</a>
+      <a onclick="bukaSemuaUlasan()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg> Ulasan</a>
+    </div>
+    <div class="footer-copy">© 2026 PIXEL GAMING. All rights reserved.</div>
+  </div>
+
+</div>
+
+<!-- TOMBOL FLOATING BANTUAN -->
+<a class="fab-bantuan" href="https://wa.me/6285211414527" target="_blank">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M18.4 5.6l-3.5 3.5M9.1 14.9l-3.5 3.5"/></svg>
+  <span>Bantuan</span>
+</a>
+
+<!-- BOTTOM NAVIGATION BAR -->
+<nav class="bottom-nav">
+  <button class="bnav-item on" id="navHome" onclick="setNav('navHome');goTopup()">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+    <span>Home</span>
+  </button>
+  <button class="bnav-item" id="navRiwayat" onclick="setNav('navRiwayat');goCek()">
+    <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+    <span>Riwayat</span>
+  </button>
+  <button class="bnav-item" id="navDeposit" onclick="setNav('navDeposit');goLeader()">
+    <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+    <span>Top Spender</span>
+  </button>
+  <button class="bnav-item" id="navProfil" onclick="setNav('navProfil');goMasuk()">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    <span>Profil</span>
+  </button>
+</nav>
+
+<!-- MODAL DETAIL ORDER & PEMBAYARAN -->
+<div id="detail">
+  <div class="box">
+    <span class="close" onclick="tutup()">✕</span>
+    <h2 id="dJudul"></h2>
+    <p id="dSub"></p>
+
+    <label id="lblNama">Nama</label><input id="inNama" placeholder="Nama">
+    <label id="lblHP">No HP</label><input id="inHP" placeholder="0812xxxx">
+    <label id="lblID">ID Game</label><input id="inID" placeholder="12345678">
+    <div id="ketVoucher" style="display:none;font-size:12px;line-height:1.5;color:#4C1D95;background:#F5F3FF;border:1px dashed #C4B5FD;border-radius:10px;padding:9px 11px;margin-top:6px">Kode voucher akan dikirim ke WA tersebut, harap masukkan nomor yang terhubung ke WhatsApp</div>
+
+    <label>Pilih Nominal / Item</label>
+    <div id="listProduk"></div>
+
+    <div class="detail-footer">
+      <img src="https://wsrv.nl/?url=i.ibb.co/FqDYrNtc/footer.png" alt="PIXEL GAMING" style="height:40px;width:auto;max-width:200px;object-fit:contain;display:block;margin:0 auto">
+      <div class="f-star">⭐⭐⭐⭐⭐ 4.9 | 10.000+ Transaksi Sukses</div>
+      <div class="f-tag">Top Up Aman, Cepat &amp; Terpercaya</div>
+      <div class="f-grid">
+        <div class="f-item"><b>⚡</b>INSTAN<br>1-5 Menit</div>
+        <div class="f-item"><b>🛡️</b>GARANSI<br>100% Aman</div>
+        <div class="f-item"><b>💬</b>ADMIN<br>Fast Respon 24 Jam</div>
+      </div>
+    </div>
+
+    <div id="checkoutBox" style="background:#FFFFFF;border-top:1px solid #E2E8F0">
+      <div id="bottomBar">
+        <div id="cartList" style="display:flex;flex-direction:column;gap:6px"></div>
+        <div id="cartEmpty" style="background:#F8F9FB;border:1px dashed #CBD5E1;border-radius:12px;padding:10px 12px;text-align:center;color:#475569;font-size:13px;font-weight:600">Pilih 1 produk (1 order = 1 item).</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:9px 12px;border-radius:12px;background:#F8F9FB;border:1px solid #E2E8F0;font-size:13.5px;font-weight:800;color:#111827">
+          <span>Total Bayar:</span>
+ <span id="cartTotal" style="color:#111827;font-size:15px">Rp 0</span>
+        </div>
+<button class="btn-pesan" onclick="tampilQR()" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#4C1D95 0%,#A855F7 100%);color:#FFFFFF;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(124,58,237,0.28)">
+  <span style="display:flex;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
+  <span>Pesan Sekarang</span>
+</button>
+
+    <div id="qrArea" style="display:none">
+      <div class="qrbox">
+        <div style="font-size:11px;letter-spacing:2.5px;font-weight:800;color:#7C3AED">✦ PIXEL GAMING ✦</div>
+        <b style="font-size:17px;color:#111827;display:block;margin-top:2px">SCAN QRIS UNTUK BAYAR</b>
+        <p id="qrNominal" style="font-size:13px;color:#475569;margin:8px 0"></p>
+        <img src="https://wsrv.nl/?url=i.ibb.co/67Z2Kn7H/gopayqris.png&w=640&output=png" alt="QRIS Pixel Gaming Store" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto;border-radius:12px;background:#fff;padding:8px;border:1px solid #E2E8F0">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 4px 4px;border-top:1px solid #E2E8F0;margin-top:12px">
+          <a href="#" onclick="downloadQR(event)" style="color:#7C3AED;text-decoration:underline;font-size:14px;font-weight:700">⬇ Download QRIS</a>
+          <div style="text-align:right">
+            <div style="color:#64748B;font-size:11px;letter-spacing:.8px">NOMINAL</div>
+            <p id="qrTotal" style="font-weight:800;font-size:16px;color:#7C3AED;margin:0"></p>
+          </div>
+        </div>
+        <p style="font-size:12.5px;font-weight:600;color:#4C1D95;text-align:center;margin-top:12px;margin-bottom:4px">
+          Sudah bayar? Klik tombol di bawah agar pesanan diproses!
+        </p>
+      </div>
+
+      <button id="btnKonfirmasiBayar" onclick="kirimEmail(); tampilDetail();" style="width:100%;padding:13px;background:#16A34A;color:#fff;border:none;border-radius:12px;font-weight:800;font-size:14px;margin-top:10px;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,0.28)">KONFIRMASI SUDAH BAYAR</button>
+
+      <div id="detail-pesanan" style="display:none;background:#fff;border:1px solid #E2E8F0;padding:14px;border-radius:12px;margin-top:12px;font-size:13px;color:#1E293B;line-height:1.7;text-align:left">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;color:#4C1D95;margin-bottom:6px">
+          <span>✅ Detail Pesanan</span>
+          <button onclick="document.getElementById('detail-pesanan').style.display='none'" style="background:#F1F5F9;border:none;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer">✕ Tutup</button>
+        </div>
+        <div id="isi-detail-pesanan"></div>
+      </div>
+
+      <div style="background:#FEF9C3;border:1px solid #FDE047;padding:10px;border-radius:10px;margin-top:12px;font-size:12.5px;text-align:center;color:#713F12;line-height:1.5">
+        ⚠️ <b>Pesanan akan dikirim sesuai antrian.</b>
+      </div>
+
+      <div style="width:100%;padding:15px 0 5px 0;text-align:center">
+        <span onclick="resetKeBeranda(this)" style="color:#7C3AED;font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline">Menu Utama ↩</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const listKotak = [
+  "🥇 0823*****570 • 151.800 Poin",
+  "🔥 An***i baru top up ML 86 Diamond",
+  "🔥 Bu***o baru beli Google Play 50.000",
+  "🔥 Sa***a baru isi pulsa 25.000",
+  "🔥 xX_D4rk*** baru top up FF 140 Diamond",
+  "🔥 Ri***i baru beli Unipin 100.000",
+  "🔥 De***a baru isi kuota 10GB",
+  "🔥 Pr0_Sn1p*** baru top up PUBG 60 UC",
+  "🔥 Fa***r baru beli Google Play 100.000",
+  "🔥 Pu***i baru top up Valorant 475 VP",
+  "🔥 Ka***a baru beli Token PLN 50.000",
+  "🔥 Zz_Kill*** baru top up HOK 80 Token"
+];
+let idxNotif = 0;
+setInterval(() => {
+  idxNotif = (idxNotif + 1) % listKotak.length;
+  const el = document.getElementById('kotak-teks');
+  if (el) el.textContent = listKotak[idxNotif];
+}, 5000);
+
+const txReviews = [
+  {
+    kode: "PS-2352",
+    tujuan: "ID 6655****",
+    produk: "Free Fire • 220 Diamond",
+    nominal: "Rp 29.100",
+    ulasan: "Proses cepat, diamond langsung masuk ke akun."
+  },
+  {
+    kode: "PS-5253",
+    tujuan: "0838-5192-****",
+    produk: "Google Play • Voucher 150.000",
+    nominal: "Rp 155.000",
+    ulasan: "Kode aman dan langsung bisa dipakai."
+  },
+  {
+    kode: "PS-6062",
+    tujuan: "0838-5192-****",
+    produk: "Pulsa All Operator • 100.000",
+    nominal: "Rp 103.000",
+    ulasan: "Pulsa masuk lancar tanpa kendala."
+  },
+  {
+    kode: "PS-5434",
+    tujuan: "0852-1141-****",
+    produk: "Data Telkomsel • OMG 7GB-23GB",
+    nominal: "Rp 80.425",
+    ulasan: "Kuota aktif sesuai paket, harga pas."
+  },
+  {
+    kode: "PS-6108",
+    tujuan: "ID 9821****",
+    produk: "Mobile Legends • 86 Diamond",
+    nominal: "Rp 22.500",
+    ulasan: "Top up malam hari tetap cepat diproses, aman."
+  },
+  {
+    kode: "PS-6149",
+    tujuan: "0813-8840-****",
+    produk: "Data Indosat • Freedom 15GB",
+    nominal: "Rp 48.000",
+    ulasan: "Paket langsung aktif setelah pembayaran, mantap."
+  }
+];
+
+function renderTxReviews() {
+  const listEl = document.getElementById("txReviewList");
+  if (!listEl) return;
+  listEl.innerHTML = txReviews.map(item => `
+    <div class="news-item">
+      <div class="news-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span style="font-size:10.5px;font-weight:800;color:#7C3AED;background:#EDE9FE;padding:2px 8px;border-radius:999px">#${item.kode}</span>
+          <span style="font-size:11px;color:#EAB308">⭐⭐⭐⭐⭐</span>
+        </div>
+        <b>${item.produk}</b>
+        <p>"${item.ulasan}"</p>
+        <div class="news-meta">
+          <span>${item.tujuan}</span>
+          <b style="color:#7C3AED">${item.nominal}</b>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+renderTxReviews();
+
+function bukaSemuaUlasan() {
+  let p = document.getElementById('ulasanPopup');
+  if (!p) {
+    p = document.createElement('div');
+    p.id = 'ulasanPopup';
+    p.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+    const cards = txReviews.map(item => `
+      <div style="background:#F8F9FB;border:1px solid #E2E8F0;border-radius:12px;padding:10px;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+          <strong style="font-size:12.5px;color:#111827">${item.produk}</strong>
+          <span style="font-size:11px;font-weight:800;color:#7C3AED">#${item.kode}</span>
+        </div>
+        <div style="font-size:11px;color:#64748B;margin-bottom:4px">${item.tujuan} • ${item.nominal} • ⭐⭐⭐⭐⭐</div>
+        <div style="font-size:12px;color:#334155">"${item.ulasan}"</div>
+      </div>
+    `).join('');
+    p.innerHTML = `
+      <div style="background:#FFFFFF;width:100%;max-width:380px;border-radius:18px;padding:18px;max-height:82vh;overflow-y:auto;box-shadow:0 16px 40px rgba(0,0,0,.3)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <b style="font-size:16px;color:#4C1D95">⭐ Ulasan Transaksi Terverifikasi</b>
+          <span onclick="document.getElementById('ulasanPopup').style.display='none'" style="cursor:pointer;font-size:20px;color:#64748B">✕</span>
+        </div>
+        ${cards}
+      </div>`;
+    document.body.appendChild(p);
+  }
+  p.style.display = 'flex';
+}
+
+function downloadQR(e){
+  e.preventDefault();
+  const url = "https://wsrv.nl/?url=i.ibb.co/67Z2Kn7H/gopayqris.png&w=640&output=png";
+  fetch(url).then(r => r.blob()).then(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = "qris-pixel-gaming.png";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }).catch(()=>{ window.open(url, '_blank'); });
+}
+
+function setNav(id){
+  document.querySelectorAll('.bnav-item').forEach(b=>b.classList.remove('on'));
+  const el = document.getElementById(id);
+  if(el) el.classList.add('on');
+}
+
+function fokusCari(){
+  const inp = document.getElementById('searchInput');
+  if(inp){
+    inp.scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(()=>inp.focus(),250);
+  }
+}
+
+function salin(teks){navigator.clipboard.writeText(teks).then(()=>{alert('Tersalin: '+teks)});}
+function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('drawerOverlay').style.display=open?'block':'none'}
+function goTopup(){toggleDrawer(false);if(typeof tutup==='function'){tutup()}if(typeof curCat!=='undefined'){curCat='game'}if(typeof keyword!=='undefined'){keyword=''}const inp=document.getElementById('searchInput');if(inp)inp.value='';document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',i===0));if(typeof renderGrid==='function'){limitCat=ITEM_LIMIT;renderGrid()}window.scrollTo({top:0,behavior:'smooth'})}
+
+function simpanDetailOrder(kode, data) {
+  if (!kode || !data) return;
+  try {
+    const key = 'pixelGamingOrders';
+    const list = JSON.parse(localStorage.getItem(key) || '{}');
+    list[String(kode).trim().toUpperCase()] = {
+      kode: String(kode).trim().toUpperCase(),
+      game: data.game || '-',
+      nominal: data.nominal || '-',
+      tujuan: data.tujuan || '-',
+      harga: data.harga || '-',
+      waktu: data.waktu || new Date().toLocaleString('id-ID')
+    };
+    localStorage.setItem(key, JSON.stringify(list));
+  } catch (e) {}
+}
+
+function goCek(){
+  toggleDrawer(false);
+  let p=document.getElementById('cekPopup');
+  if(!p){
+    p=document.createElement('div');
+    p.id='cekPopup';
+    p.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+    p.innerHTML='<div style="background:#FFFFFF;color:#111827;width:100%;max-width:360px;border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.3)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:16px;color:#4C1D95">Cek Transaksi</b><span onclick="document.getElementById(\'cekPopup\').style.display=\'none\'" style="cursor:pointer;font-size:20px;color:#64748B">✕</span></div><div id="hasilCekOrder" style="margin-bottom:10px;font-size:13px;color:#64748B">Silakan masukkan kode order anda</div><input id="inputKodeCek" type="text" placeholder="CONTOH: PS-7256" style="width:100%;box-sizing:border-box;padding:11px 12px;background:#F8F9FB;color:#111827;border:1px solid #CBD5E1;border-radius:12px;margin-bottom:10px;text-transform:uppercase"><button onclick="cariOrderCek()" style="width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#4C1D95 0%,#A855F7 100%);color:#FFFFFF;font-weight:700;cursor:pointer">Cari Pesanan</button></div>';
+    document.body.appendChild(p)
+  }else{
+    let o=document.getElementById('hasilCekOrder');
+    if(o){o.style.color='#64748B';o.innerHTML='Silakan masukkan kode order anda'}
+    let i=document.getElementById('inputKodeCek');
+    if(i)i.value=''
+  }
+  p.style.display='flex'
+}
+
+function cariOrderCek() {
+  const inputEl = document.getElementById('inputKodeCek');
+  const hasilEl = document.getElementById('hasilCekOrder');
+  const kodeCari = (inputEl ? inputEl.value : '').trim().toUpperCase();
+
+  if (!hasilEl) return;
+
+  if (!kodeCari) {
+    hasilEl.style.color = '#64748B';
+    hasilEl.innerHTML = 'Silakan masukkan kode order anda';
+    return;
+  }
+
+  const daftarOrder = typeof bacaOrdersStorage === 'function' ? bacaOrdersStorage() : [];
+  const data = daftarOrder.find(
+    (item) => String(item.order || '').trim().toUpperCase() === kodeCari
+  );
+
+  if (!data) {
+    hasilEl.style.color = '#111827';
+    hasilEl.innerHTML =
+      '<div style="background:#F5F3FF;border:1px solid #DDD6FE;border-radius:10px;padding:10px;line-height:1.5;text-align:left">' +
+        '<div style="color:#6D28D9;font-weight:700;margin-bottom:4px">Kode ' + escHtml(kodeCari) + ' tidak ditemukan di perangkat ini.</div>' +
+        '<div style="font-size:12px;color:#475569">' +
+          'Riwayat pesanan hanya tersimpan di browser/perangkat yang digunakan saat melakukan order. Simpan kode order Anda dan konfirmasi ke admin.' +
+        '</div>' +
+      '</div>';
+    return;
+  }
+
+  const itemTampil = data.rincian || data.items || '-';
+  const totalTampil =
+    typeof fmt === 'function' && !isNaN(Number(data.total))
+      ? fmt(Number(data.total))
+      : (data.total || '-');
+  const tujuanTampil = data.zone
+    ? `${data.id || '-'} (${data.zone})`
+    : (data.id || '-');
+
+  hasilEl.style.color = '#111827';
+  hasilEl.innerHTML =
+    '<div style="background:#F8F9FB;border:1px solid #CBD5E1;border-radius:10px;padding:10px;line-height:1.55;text-align:left">' +
+      '<div><b>Kode:</b> ' + escHtml(data.order || kodeCari) + '</div>' +
+      '<div><b>Item:</b> ' + escHtml(itemTampil) + '</div>' +
+      '<div><b>Tujuan/ID:</b> ' + escHtml(tujuanTampil) + '</div>' +
+      '<div><b>Total:</b> ' + escHtml(totalTampil) + '</div>' +
+      (data.waktu
+        ? '<div style="font-size:11px;color:#64748B;margin-top:4px">' + escHtml(data.waktu) + '</div>'
+        : '') +
+    '</div>';
+}
+
+function goLeader() {
+  toggleDrawer(false);
+  let p = document.getElementById('lbPopup');
+  if (!p) {
+    const dataSultan = [
+      { nama: '0823*****570 (Xynn)', poin: '151.800' },
+      { nama: 'KaelzPro99 (1928374)', poin: '98.750' },
+      { nama: 'Ryuuzaki_ID (5501928)', poin: '74.250' },
+      { nama: 'Valkyrie_07 (7738291)', poin: '49.500' },
+      { nama: 'ShadowWalker (3301948)', poin: '37.250' },
+      { nama: 'Nyx_Gaming (9910283)', poin: '26.400' },
+      { nama: 'ZedMain_Indo (4482910)', poin: '19.150' },
+      { nama: 'AetherLord (6192045)', poin: '14.300' },
+      { nama: 'BudiSantuy88 (2019384)', poin: '11.850' },
+      { nama: 'DarkKnight_X (8827364)', poin: '9.900' }
+    ];
+    let rowsHtml = dataSultan.map((item, idx) => {
+      const rank = idx + 1;
+      const isTop1 = rank === 1;
+      const rowBg = isTop1
+        ? 'background:#FEF9C3;border-radius:12px;margin:4px 8px;padding:10px;'
+        : 'background:#fff;border-bottom:1px solid #F1F5F9;padding:10px 16px;';
+      let badge = '';
+      if (rank === 1) {
+        badge = `<div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#FACC15,#EAB308);color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center">1</div>`;
+      } else if (rank === 2) {
+        badge = `<div style="width:28px;height:28px;border-radius:8px;background:#94A3B8;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center">2</div>`;
+      } else if (rank === 3) {
+        badge = `<div style="width:28px;height:28px;border-radius:8px;background:#D97706;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center">3</div>`;
+      } else {
+        badge = `<div style="width:26px;height:26px;border-radius:50%;background:#B91C1C;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;margin:0 1px">${rank}</div>`;
+      }
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;${rowBg}">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            ${badge}
+            <div style="font-weight:700;font-size:13px;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.nama}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;margin-left:8px">
+            <div style="font-weight:800;font-size:13.5px;color:#B91C1C;line-height:1.1">${item.poin}</div>
+            <div style="font-size:9px;font-weight:700;color:#64748B;letter-spacing:.5px">POIN</div>
+          </div>
+        </div>`;
+    }).join('');
+    p = document.createElement('div');
+    p.id = 'lbPopup';
+    p.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+    p.innerHTML = `
+      <div style="background:#fff;width:100%;max-width:360px;border-radius:18px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.3)">
+        <div style="background:linear-gradient(135deg,#7F1D1D 0%,#B91C1C 55%,#DC2626 100%);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between">
+          <span style="width:20px"></span>
+          <b style="font-size:15px;letter-spacing:.8px">🏆 TOP SPENDER</b>
+          <span onclick="document.getElementById('lbPopup').style.display='none'" style="cursor:pointer;font-size:20px;line-height:1">✕</span>
+        </div>
+        <div style="max-height:380px;overflow-y:auto;padding:6px 0">
+          ${rowsHtml}
+        </div>
+      </div>`;
+    document.body.appendChild(p);
+  }
+  p.style.display = 'flex';
+}
+
+function goMasuk() {
+  toggleDrawer(false);
+  let p = document.getElementById('masukPopup');
+  if (!p) {
+    p = document.createElement('div');
+    p.id = 'masukPopup';
+    p.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+    p.innerHTML = `
+      <div style="background:#FFFFFF;color:#111827;width:100%;max-width:360px;border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.3)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <b style="font-size:16px;color:#4C1D95">Masuk / Daftar Akun</b>
+          <span onclick="document.getElementById('masukPopup').style.display='none'" style="cursor:pointer;font-size:20px;color:#64748B">✕</span>
+        </div>
+        <div style="background:#F5F3FF;border-left:3px solid #7C3AED;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.5;color:#334155;margin-bottom:14px">
+          <b>Info Akun Pixel Gaming:</b><br>
+          Form ini ditujukan agar Anda dapat <b>mengisi saldo di akun Pixel Gaming</b> Anda. Tanpa daftar atau masuk pun, Anda <b>tetap bisa berbelanja</b> dan melakukan top up seperti biasa.
+        </div>
+        <div id="formAreaMasuk">
+          <div id="pesanMasuk" style="font-size:12px;margin-bottom:8px;display:none"></div>
+          <input id="inNamaMasuk" type="text" placeholder="Nama Lengkap / Nickname" style="width:100%;box-sizing:border-box;padding:11px;background:#F8F9FB;color:#111827;border:1px solid #CBD5E1;border-radius:12px;margin-bottom:10px;font-size:13px">
+          <input id="inEmailMasuk" type="email" placeholder="Alamat Email" style="width:100%;box-sizing:border-box;padding:11px;background:#F8F9FB;color:#111827;border:1px solid #CBD5E1;border-radius:12px;margin-bottom:10px;font-size:13px">
+          <input id="inPassMasuk" type="password" placeholder="Password" style="width:100%;box-sizing:border-box;padding:11px;background:#F8F9FB;color:#111827;border:1px solid #CBD5E1;border-radius:12px;margin-bottom:14px;font-size:13px">
+          <button onclick="simpanAkunPixel()" style="width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#4C1D95 0%,#A855F7 100%);color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer">Masuk / Lanjutkan</button>
+        </div>
+        <div id="profilAreaMasuk" style="display:none;text-align:center;padding:8px 0">
+          <div style="font-size:14px;margin-bottom:4px">Halo, <b id="tampilNamaUser" style="color:#7C3AED"></b>!</div>
+          <div id="tampilEmailUser" style="font-size:12px;color:#64748B;margin-bottom:12px"></div>
+          <div style="background:#F8F9FB;padding:12px;border-radius:12px;margin-bottom:14px;border:1px solid #E2E8F0">
+            <div style="font-size:11px;color:#64748B">Saldo Akun Pixel Gaming</div>
+            <div style="font-size:18px;font-weight:800;color:#16A34A;margin-top:2px">Rp 0</div>
+          </div>
+          <button onclick="keluarAkunPixel()" style="width:100%;padding:10px;border:1px solid #7C3AED;border-radius:12px;background:transparent;color:#7C3AED;font-weight:700;cursor:pointer">Keluar Akun</button>
+        </div>
+      </div>`;
+    document.body.appendChild(p);
+  }
+  p.style.display = 'flex';
+}
+
+function simpanAkunPixel() {
+  const nama = document.getElementById('inNamaMasuk').value.trim();
+  const email = document.getElementById('inEmailMasuk').value.trim();
+  const pass = document.getElementById('inPassMasuk').value.trim();
+  const msg = document.getElementById('pesanMasuk');
+  if (!nama || !email || !pass) {
+    msg.style.display = 'block';
+    msg.style.color = '#7C3AED';
+    msg.textContent = 'Harap lengkapi Nama, Email, dan Password.';
+    return;
+  }
+  msg.style.display = 'none';
+  document.getElementById('tampilNamaUser').textContent = nama;
+  document.getElementById('tampilEmailUser').textContent = email;
+  document.getElementById('formAreaMasuk').style.display = 'none';
+  document.getElementById('profilAreaMasuk').style.display = 'block';
+}
+
+function keluarAkunPixel() {
+  document.getElementById('inNamaMasuk').value = '';
+  document.getElementById('inEmailMasuk').value = '';
+  document.getElementById('inPassMasuk').value = '';
+  document.getElementById('profilAreaMasuk').style.display = 'none';
+  document.getElementById('formAreaMasuk').style.display = 'block';
+}
+
+const WA="6285211414527";
+let D=[
+
+{"c":"game","pop":1,"i":"https://wsrv.nl/?url=i.ibb.co.com/8ncTCpPB/IMG-20261128-WA3508.jpg&output=webp","n":"Mobile Legends","b":"Moonton","p":[
+["[MLBB5]  5 (5+0) Diamond","Rp 1.900", "", "Diamond"],
+["[MLBB10] 10 (9+1) Diamond","Rp 3.800", "", "Diamond"],
+["[MLBB12] 12 (11+1) Diamond","Rp 4.400", "", "Diamond"],
+["[MLBB15] 15 (14+1) Diamond","Rp 5.600", "", "Diamond"],
+["[MLBB14] 14 (13+1) Diamond","Rp 5.800", "", "Diamond"],
+["[MLBB19] 19 (17+2) Diamond","Rp 6.900", "", "Diamond"],
+["[MLBB18] 18 (17+1) Diamond","Rp 7.100", "", "Diamond"],
+["[MLBB20] 20 (18+2) Diamond","Rp 7.600", "", "Diamond"],
+["[MLBB17] 17 (15+2) Diamond","Rp 10.000", "", "Diamond"],
+["[MLBB28] 28 (25+3) Diamond","Rp 10.000", "", "Diamond"],
+["[MLBB30] 30 (27+3) Diamond","Rp 11.100", "", "Diamond"],
+["[MLBB33] 33 (30+3) Diamond","Rp 11.800", "", "Diamond"],
+["[MLBB36] 36 (33+3) Diamond","Rp 13.000", "", "Diamond"],
+["[MLBB44] 44 (40+4) Diamond","Rp 15.000", "", "Diamond"],
+["[MLBB42] 42 (39+3) Diamond","Rp 15.600", "", "Diamond"],
+["[MLBB45] 45 (42+3) Diamond","Rp 16.800", "", "Diamond"],
+["[MLBB46] 46 (44+3) Diamond","Rp 17.600", "", "Diamond"],
+["[MLBB54] 54 (50+4) Diamond","Rp 18.800", "", "Diamond"],
+["[MLBB50] 50 (45+5) Diamond","Rp 18.900", "", "Diamond"],
+["[MLBB56] 56 (51+5) Diamond","Rp 19.200", "", "Diamond"],
+["[MLBB59] 59 (53+6) Diamond","Rp 20.000", "", "Diamond"],
+["[MLBB60] 60 (56+4) Diamond","Rp 21.700", "", "Diamond"],
+["[MLBB64] 64 (60+4) Diamond","Rp 21.700", "", "Diamond"],
+["[MLBB66] 66 (60+6) Diamond","Rp 23.300", "", "Diamond"],
+["[MLBB71] 71 (64+7) Diamond","Rp 23.800", "", "Diamond"],
+["[MLBB65] 65 (61+4) Diamond","Rp 24.000", "", "Diamond"],
+["[MLBB70] 70 (64+6) Diamond","Rp 24.500", "", "Diamond"],
+["[MLBB74] 74 (67+7) Diamond","Rp 25.500", "", "Diamond"],
+["[MLBB75] 75 (69+6) Diamond","Rp 26.000", "", "Diamond"],
+["[MLBB78] 78 (71+7) Diamond","Rp 26.300", "", "Diamond"],
+["[MLBB81] 81 (75+7) Diamond","Rp 28.100", "", "Diamond"],
+["[MLBB84] 84 (77+7) Diamond","Rp 28.100", "", "Diamond"],
+["[MLBB85] 85 (77+8) Diamond","Rp 28.600", "", "Diamond"],
+["[MLBB88] 88 (80+8) Diamond","Rp 30.000", "", "Diamond"],
+["[MLBB92] 92 (84+8) Diamond","Rp 31.600", "", "Diamond"],
+["[MLBB100] 100 (91+9) Diamond","Rp 34.400", "", "Diamond"],
+["[MLBB113] 113 (102+11) Diamond","Rp 37.900", "", "Diamond"],
+["[MLBB110] 110 (100+10) Diamond","Rp 38.000", "", "Diamond"],
+["[MLBB112] 112 (102+10) Diamond","Rp 38.900", "", "Diamond"],
+["[MLBB128] 128 (117+11) Diamond","Rp 44.500", "", "Diamond"],
+["[MLBB141] 141 (130+11) Diamond","Rp 47.700", "", "Diamond"],
+["[MLBB140] 140 (128+12) Diamond","Rp 47.700", "", "Diamond"],
+["[MLBB148] 148 (134+14) Diamond","Rp 50.600", "", "Diamond"],
+["[MLBB150] 150 (135+15) Diamond","Rp 51.500", "", "Diamond"],
+["[MLBB153] 153 (139+14) Diamond","Rp 52.000", "", "Diamond"],
+["[MLBB154] 154 (140+14) Diamond","Rp 52.100", "", "Diamond"],
+["[MLBB164] 164 (150+4) Diamond","Rp 56.300", "", "Diamond"],
+["[MLBB168] 168 (153+15) Diamond","Rp 57.000", "", "Diamond"],
+["[MLBB170] 170 (154+16) Diamond","Rp 57.200", "", "Diamond"],
+["[MLBB185] 185 (170+15) Diamond","Rp 62.600", "", "Diamond"],
+["[MLBB183] 183 (162+21) Diamond","Rp 63.300", "", "Diamond"],
+["[MLBB184] 184 (167+17) Diamond","Rp 64.000", "", "Diamond"],
+["[MLBB210] 210 (190+20) Diamond","Rp 71.100", "", "Diamond"],
+["[MLBB222] 222 (200+22) Diamond","Rp 75.300", "", "Diamond"],
+["[MLBB241] 241 (218+23) Diamond","Rp 81.100", "", "Diamond"],
+["[MLBB240] 240 (217+23) Diamond","Rp 81.200", "", "Diamond"],
+["[MLBB257] 257 (233+24) Diamond","Rp 85.600", "", "Diamond"],
+["[MLBB258] 258 (233+25) Diamond","Rp 89.400", "", "Diamond"],
+["[MLBB282] 282 (255+27) Diamond","Rp 94.100", "", "Diamond"],
+["[MLBB277] 277 (250+27) Diamond","Rp 94.400", "", "Diamond"],
+["[MLBB284] 284 (257+27) Diamond","Rp 95.800", "", "Diamond"],
+["[MLBB288] 288 (260+28) Diamond","Rp 97.800", "", "Diamond"],
+["[MLBB301] 301 (261+40) Diamond","Rp 99.700", "", "Diamond"],
+["[MLBB296] 296 (256+40) Diamond","Rp 99.700", "", "Diamond"],
+["[MLBB300] 300 (260+40) Diamond","Rp 102.000", "", "Diamond"],
+["[MLBB333] 333 (302+31) Diamond","Rp 111.800", "", "Diamond"],
+["[MLBB346] 346 (314+32) Diamond","Rp 115.900", "", "Diamond"],
+["[MLBB336] 336 (303+33) Diamond","Rp 116.500", "", "Diamond"],
+["[MLBB356] 356 (322+34) Diamond","Rp 122.000", "", "Diamond"],
+["[MLBB355] 355 (309+46) Diamond","Rp 124.600", "", "Diamond"],
+["[MLBB370] 370 (333+37) Diamond","Rp 125.200", "", "Diamond"],
+["[MLBB366] 366 (330+36) Diamond","Rp 125.400", "", "Diamond"],
+["[MLBB387] 387 (350+37) Diamond","Rp 133.200", "", "Diamond"],
+["[MLBB406] 406 (366+40) Diamond","Rp 137.100", "", "Diamond"],
+["[MLBB408] 408 (367+41) Diamond","Rp 139.400", "", "Diamond"],
+["[MLBB424] 425 (384+41) Diamond","Rp 140.400", "", "Diamond"],
+["[MLBB429] 429 (383+46) Diamond","Rp 145.500", "", "Diamond"],
+["[MLBB452] 452 (410+42) Diamond","Rp 149.200", "", "Diamond"],
+["[MLBB514] 514 (463+51) Diamond","Rp 172.400", "", "Diamond"],
+["[MLBB568] 568 (503+65) Diamond","Rp 186.600", "", "Diamond"],
+["[MLBB601] 601 (536+65) Diamond","Rp 194.700", "", "Diamond"],
+["[MLBB600] 600 (533+67) Diamond","Rp 198.900", "", "Diamond"],
+["[MLBB642] 642 (635+7) Diamond","Rp 212.000", "", "Diamond"],
+["[MLBB702] 702 (625+81) Diamond","Rp 230.700", "", "Diamond"],
+["[MLBBWEP] Weekly Elite Pack (Limited Epic)","Rp 18.400", "", "Pass & Pack"],
+["[MLBBWP1] 1x Weekly Diamond Pass","Rp 36.000", "", "Pass & Pack"],
+["[MLBBWP2] 2x Weekly Diamond Pass","Rp 72.000", "", "Pass & Pack"],
+["[MLBBMEP] Monthly Elite Pack (Limited Epic)","Rp 91.000", "", "Pass & Pack"],
+["[MLBBWP3] 3x Weekly Diamond Pass","Rp 107.900", "", "Pass & Pack"],
+["[MLBBWP4] 4x Weekly Diamond Pass","Rp 143.900", "", "Pass & Pack"],
+["[MLBBWP5] 5x Weekly Diamond Pass","Rp 179.800", "", "Pass & Pack"],
+["[MLBBTP] Twilight Pass","Rp 183.200", "", "Pass & Pack"]]},
+    
+{ c: "game",
+  pop: 1,
+  i: "https://wsrv.nl/?url=i.ibb.co.com/M5xGf777/IMG-20261127-WA3424.jpg&output=webp&v=3",
+  n: "Free Fire",
+  b: "Garena",
+  p: [
+ ["[MFF5] 5 Diamond", "Rp 900", "", "Diamond"],
+["[MFF10] 10 Diamond", "Rp 1.700", "", "Diamond"],
+["[MFF12] 12 Diamond", "Rp 1.900", "", "Diamond"],
+["[MFF15] 15 Diamond", "Rp 2.500", "", "Diamond"],
+["[MFF20] 20 Diamond", "Rp 3.400", "", "Diamond"],
+["[MFF25] 25 Diamond", "Rp 4.200", "", "Diamond"],
+["[MFF30] 30 Diamond", "Rp 5.000", "", "Diamond"],
+["[MFF50] 50 Diamond", "Rp 6.700", "", "Diamond"],
+["[MFF55] 55 Diamond", "Rp 7.500", "", "Diamond"],
+["[MFF60] 60 Diamond", "Rp 8.300", "", "Diamond"],
+["[MFF70] 70 Diamond", "Rp 9.100", "", "Diamond"],
+["[MFF75] 75 Diamond", "Rp 10.000", "", "Diamond"],
+["[MFF80] 80 Diamond", "Rp 10.800", "", "Diamond"],
+["[MFF90] 90 Diamond", "Rp 12.500", "", "Diamond"],
+["[MFF100] 100 Diamond", "Rp 13.300", "", "Diamond"],
+["[MFF120] 120 Diamond", "Rp 15.800", "", "Diamond"],
+["[MFF130] 130 Diamond", "Rp 17.500", "", "Diamond"],
+["[MFF140] 140 Diamond", "Rp 18.200", "", "Diamond"],
+["[MFF145] 145 Diamond", "Rp 19.100", "", "Diamond"],
+["[MFF150] 150 Diamond", "Rp 20.000", "", "Diamond"],
+["[MFF160] 160 Diamond", "Rp 21.600", "", "Diamond"],
+["[MFF170] 170 Diamond", "Rp 22.400", "", "Diamond"],
+["[MFF175] 175 Diamond", "Rp 23.300", "", "Diamond"],
+["[MFF190] 190 Diamond", "Rp 24.900", "", "Diamond"],
+["[MFF185] 185 Diamond", "Rp 24.900", "", "Diamond"],
+["[MFF200] 200 Diamond", "Rp 26.600", "", "Diamond"],
+["[MFF210] 210 Diamond", "Rp 27.400", "", "Diamond"],
+["[MFF215] 215 Diamond", "Rp 28.300", "", "Diamond"],
+["[MFF220] 220 Diamond", "Rp 29.100", "", "Diamond"],
+["[MFF235] 235 Diamond", "Rp 31.600", "", "Diamond"],
+["[MFF240] 240 Diamond", "Rp 32.400", "", "Diamond"],
+["[MFF250] 250 Diamond", "Rp 34.100", "", "Diamond"],
+["[MFF265] 265 Diamond", "Rp 34.900", "", "Diamond"],
+["[MFF280] 280 Diamond", "Rp 36.600", "", "Diamond"],
+["[MFF290] 290 Diamond", "Rp 38.200", "", "Diamond"],
+["[MFF300] 300 Diamond", "Rp 39.900", "", "Diamond"],
+["[MFF330] 330 Diamond", "Rp 43.200", "", "Diamond"],
+["[MFF355] 355 Diamond", "Rp 45.300", "", "Diamond"],
+["[MFF360] 360 Diamond", "Rp 46.100", "", "Diamond"],
+["[MFF365] 365 Diamond", "Rp 46.900", "", "Diamond"],
+["[MFF370] 370 Diamond", "Rp 47.800", "", "Diamond"],
+["[MFF375] 375 Diamond", "Rp 48.600", "", "Diamond"],
+["[MFF380] 380 Diamond", "Rp 49.400", "", "Diamond"],
+["[MFF405] 405 Diamond", "Rp 51.900", "", "Diamond"],
+["[MFF415] 415 Diamond", "Rp 53.500", "", "Diamond"],
+["[MFF425] 425 Diamond", "Rp 54.300", "", "Diamond"],
+["[MFF430] 430 Diamond", "Rp 55.100", "", "Diamond"],
+["[MFF440] 440 Diamond", "Rp 56.700", "", "Diamond"],
+["[MFF455] 455 Diamond", "Rp 58.500", "", "Diamond"],
+["[MFF465] 465 Diamond", "Rp 60.100", "", "Diamond"],
+["[MFF475] 475 Diamond", "Rp 60.900", "", "Diamond"],
+["[MFF480] 480 Diamond", "Rp 62.600", "", "Diamond"],
+["[MFF495] 495 Diamond", "Rp 63.400", "", "Diamond"],
+["[MFF500] 500 Diamond", "Rp 64.200", "", "Diamond"],
+["[MFF505] 505 Diamond", "Rp 65.000", "", "Diamond"],
+["[MFF510] 510 Diamond", "Rp 65.900", "", "Diamond"],
+["[MFF515] 515 Diamond", "Rp 66.700", "", "Diamond"],
+["[MFF520] 520 Diamond", "Rp 67.500", "", "Diamond"],
+["[MFF545] 545 Diamond", "Rp 70.000", "", "Diamond"],
+["[MFF565] 565 Diamond", "Rp 72.500", "", "Diamond"],
+["[MFF600] 600 Diamond", "Rp 78.300", "", "Diamond"],
+["[MFF635] 635 Diamond", "Rp 81.600", "", "Diamond"],
+["[MFF645] 645 Diamond", "Rp 83.300", "", "Diamond"],
+["[MFF655] 655 Diamond", "Rp 85.000", "", "Diamond"],
+["[MFF720] 720 Diamond", "Rp 90.600", "", "Diamond"],
+["[MFF710] 710 Diamond", "Rp 90.700", "", "Diamond"],
+["[MFF700] 700 Diamond", "Rp 90.800", "", "Diamond"],
+["[MFF725] 725 Diamond", "Rp 93.100", "", "Diamond"],
+["[MFF740] 740 Diamond", "Rp 95.600", "", "Diamond"],
+["[MFF770] 770 Diamond", "Rp 97.900", "", "Diamond"],
+["[MFF790] 790 Diamond", "Rp 100.400", "", "Diamond"],
+["[MFF800] 800 Diamond", "Rp 102.100", "", "Diamond"],
+["[MFF860] 860 Diamond", "Rp 109.600", "", "Diamond"],
+["[MFF930] 930 Diamond", "Rp 118.700", "", "Diamond"],
+["[MFF1000] 1000 Diamond", "Rp 127.800", "", "Diamond"],
+["[MFF1050] 1050 Diamond", "Rp 134.400", "", "Diamond"],
+["[MFF1060] 1060 Diamond", "Rp 136.100", "", "Diamond"],
+["[MFF1075] 1075 Diamond", "Rp 136.400", "", "Diamond"],
+["[MFF1080] 1080 Diamond", "Rp 137.200", "", "Diamond"],
+["[MFF1200] 1200 Diamond", "Rp 153.000", "", "Diamond"],
+["[MFF1215] 1215 Diamond", "Rp 155.500", "", "Diamond"],
+["[MFF1300] 1300 Diamond", "Rp 166.300", "", "Diamond"],
+["[MFF1450] 1450 Diamond", "Rp 183.800", "", "Diamond"],
+["[MFF1510] 1510 Diamond", "Rp 191.700", "", "Diamond"],
+["[MFF1800] 1800 Diamond", "Rp 228.500", "", "Diamond"],
+["[MFFLUP] Membership Level Up Pass", "Rp 15.800", "", "Membership & Pass"],
+["[MFFM] Membership Mingguan", "Rp 27.700", "", "Membership & Pass"],
+["[MFFBP] Booyah Pass (BP CARD)", "Rp 41.500", "", "Membership & Pass"],
+["[MFFB] Membership Bulanan", "Rp 83.000", "", "Membership & Pass"]]},
+  
+{"c":"game",i:"https://wsrv.nl/?url=i.ibb.co/yFZZBpKv/3696f74ea2c986961929022599e16787e01ed8801bde3820a182c184cdf6db10-600.jpg&w=600&q=85&output=jpg",
+  n: "Free Fire Max",
+  b: "Garena • Max",
+  p: [
+["[MFF5] 5 Diamond", "Rp 900", "", "Diamond"],
+["[MFF10] 10 Diamond", "Rp 1.700", "", "Diamond"],
+["[MFF12] 12 Diamond", "Rp 1.900", "", "Diamond"],
+["[MFF15] 15 Diamond", "Rp 2.500", "", "Diamond"],
+["[MFF20] 20 Diamond", "Rp 3.400", "", "Diamond"],
+["[MFF25] 25 Diamond", "Rp 4.200", "", "Diamond"],
+["[MFF30] 30 Diamond", "Rp 5.000", "", "Diamond"],
+["[MFF50] 50 Diamond", "Rp 6.700", "", "Diamond"],
+["[MFF55] 55 Diamond", "Rp 7.500", "", "Diamond"],
+["[MFF60] 60 Diamond", "Rp 8.300", "", "Diamond"],
+["[MFF70] 70 Diamond", "Rp 9.100", "", "Diamond"],
+["[MFF75] 75 Diamond", "Rp 10.000", "", "Diamond"],
+["[MFF80] 80 Diamond", "Rp 10.800", "", "Diamond"],
+["[MFF90] 90 Diamond", "Rp 12.500", "", "Diamond"],
+["[MFF100] 100 Diamond", "Rp 13.300", "", "Diamond"],
+["[MFF120] 120 Diamond", "Rp 15.800", "", "Diamond"],
+["[MFF130] 130 Diamond", "Rp 17.500", "", "Diamond"],
+["[MFF140] 140 Diamond", "Rp 18.200", "", "Diamond"],
+["[MFF145] 145 Diamond", "Rp 19.100", "", "Diamond"],
+["[MFF150] 150 Diamond", "Rp 20.000", "", "Diamond"],
+["[MFF160] 160 Diamond", "Rp 21.600", "", "Diamond"],
+["[MFF170] 170 Diamond", "Rp 22.400", "", "Diamond"],
+["[MFF175] 175 Diamond", "Rp 23.300", "", "Diamond"],
+["[MFF190] 190 Diamond", "Rp 24.900", "", "Diamond"],
+["[MFF185] 185 Diamond", "Rp 24.900", "", "Diamond"],
+["[MFF200] 200 Diamond", "Rp 26.600", "", "Diamond"],
+["[MFF210] 210 Diamond", "Rp 27.400", "", "Diamond"],
+["[MFF215] 215 Diamond", "Rp 28.300", "", "Diamond"],
+["[MFF220] 220 Diamond", "Rp 29.100", "", "Diamond"],
+["[MFF235] 235 Diamond", "Rp 31.600", "", "Diamond"],
+["[MFF240] 240 Diamond", "Rp 32.400", "", "Diamond"],
+["[MFF250] 250 Diamond", "Rp 34.100", "", "Diamond"],
+["[MFF265] 265 Diamond", "Rp 34.900", "", "Diamond"],
+["[MFF280] 280 Diamond", "Rp 36.600", "", "Diamond"],
+["[MFF290] 290 Diamond", "Rp 38.200", "", "Diamond"],
+["[MFF300] 300 Diamond", "Rp 39.900", "", "Diamond"],
+["[MFF330] 330 Diamond", "Rp 43.200", "", "Diamond"],
+["[MFF355] 355 Diamond", "Rp 45.300", "", "Diamond"],
+["[MFF360] 360 Diamond", "Rp 46.100", "", "Diamond"],
+["[MFF365] 365 Diamond", "Rp 46.900", "", "Diamond"],
+["[MFF370] 370 Diamond", "Rp 47.800", "", "Diamond"],
+["[MFF375] 375 Diamond", "Rp 48.600", "", "Diamond"],
+["[MFF380] 380 Diamond", "Rp 49.400", "", "Diamond"],
+["[MFF405] 405 Diamond", "Rp 51.900", "", "Diamond"],
+["[MFF415] 415 Diamond", "Rp 53.500", "", "Diamond"],
+["[MFF425] 425 Diamond", "Rp 54.300", "", "Diamond"],
+["[MFF430] 430 Diamond", "Rp 55.100", "", "Diamond"],
+["[MFF440] 440 Diamond", "Rp 56.700", "", "Diamond"],
+["[MFF455] 455 Diamond", "Rp 58.500", "", "Diamond"],
+["[MFF465] 465 Diamond", "Rp 60.100", "", "Diamond"],
+["[MFF475] 475 Diamond", "Rp 60.900", "", "Diamond"],
+["[MFF480] 480 Diamond", "Rp 62.600", "", "Diamond"],
+["[MFF495] 495 Diamond", "Rp 63.400", "", "Diamond"],
+["[MFF500] 500 Diamond", "Rp 64.200", "", "Diamond"],
+["[MFF505] 505 Diamond", "Rp 65.000", "", "Diamond"],
+["[MFF510] 510 Diamond", "Rp 65.900", "", "Diamond"],
+["[MFF515] 515 Diamond", "Rp 66.700", "", "Diamond"],
+["[MFF520] 520 Diamond", "Rp 67.500", "", "Diamond"],
+["[MFF545] 545 Diamond", "Rp 70.000", "", "Diamond"],
+["[MFF565] 565 Diamond", "Rp 72.500", "", "Diamond"],
+["[MFF600] 600 Diamond", "Rp 78.300", "", "Diamond"],
+["[MFF635] 635 Diamond", "Rp 81.600", "", "Diamond"],
+["[MFF645] 645 Diamond", "Rp 83.300", "", "Diamond"],
+["[MFF655] 655 Diamond", "Rp 85.000", "", "Diamond"],
+["[MFF720] 720 Diamond", "Rp 90.600", "", "Diamond"],
+["[MFF710] 710 Diamond", "Rp 90.700", "", "Diamond"],
+["[MFF700] 700 Diamond", "Rp 90.800", "", "Diamond"],
+["[MFF725] 725 Diamond", "Rp 93.100", "", "Diamond"],
+["[MFF740] 740 Diamond", "Rp 95.600", "", "Diamond"],
+["[MFF770] 770 Diamond", "Rp 97.900", "", "Diamond"],
+["[MFF790] 790 Diamond", "Rp 100.400", "", "Diamond"],
+["[MFF800] 800 Diamond", "Rp 102.100", "", "Diamond"],
+["[MFF860] 860 Diamond", "Rp 109.600", "", "Diamond"],
+["[MFF930] 930 Diamond", "Rp 118.700", "", "Diamond"],
+["[MFF1000] 1000 Diamond", "Rp 127.800", "", "Diamond"],
+["[MFF1050] 1050 Diamond", "Rp 134.400", "", "Diamond"],
+["[MFF1060] 1060 Diamond", "Rp 136.100", "", "Diamond"],
+["[MFF1075] 1075 Diamond", "Rp 136.400", "", "Diamond"],
+["[MFF1080] 1080 Diamond", "Rp 137.200", "", "Diamond"],
+["[MFF1200] 1200 Diamond", "Rp 153.000", "", "Diamond"],
+["[MFF1215] 1215 Diamond", "Rp 155.500", "", "Diamond"],
+["[MFF1300] 1300 Diamond", "Rp 166.300", "", "Diamond"],
+["[MFF1450] 1450 Diamond", "Rp 183.800", "", "Diamond"],
+["[MFF1510] 1510 Diamond", "Rp 191.700", "", "Diamond"],
+["[MFF1800] 1800 Diamond", "Rp 228.500", "", "Diamond"],
+["[MFFLUP] Membership Level Up Pass", "Rp 15.800", "", "Membership & Pass"],
+["[MFFM] Membership Mingguan", "Rp 27.700", "", "Membership & Pass"],
+["[MFFBP] Booyah Pass (BP CARD)", "Rp 41.500", "", "Membership & Pass"],
+["[MFFB] Membership Bulanan", "Rp 83.000", "", "Membership & Pass"]]},
+    
+
+{"c":"game","pop":1,"i":"https://wsrv.nl/?url=i.ibb.co.com/YShgfPr/IMG-20261128-WA8395.jpg&output=webp","n":"Arena Of Valor","b":"Garena","p":[
+["[AOV40] 40 Vouchers","Rp 9.900", "", "Vouchers"],
+["[AOV90] 90 Vouchers","Rp 19.700", "", "Vouchers"],
+["[AOV230] 230 Vouchers","Rp 49.200", "", "Vouchers"],
+["[AOV470] 470 Vouchers","Rp 98.200", "", "Vouchers"],
+["[AOV950] 950 Vouchers","Rp 196.400", "", "Vouchers"],
+["[AOV40_S2] 40 Voucher AOV S2","Rp 10.300", "", "Voucher AOV S2"],
+["[AOV90_S2] 90 Voucher AOV S2","Rp 20.600", "", "Voucher AOV S2"],
+["[AOV230_S2] 230 Voucher AOV S2","Rp 51.400", "", "Voucher AOV S2"],
+["[AOV470_S2] 470 Voucher AOV S2","Rp 102.600", "", "Voucher AOV S2"],
+["[AOV950_S2] 950 Voucher AOV S2","Rp 205.200", "", "Voucher AOV S2"],
+["[AOV1430_S2] 1430 Voucher AOV S2","Rp 307.700", "", "Voucher AOV S2"],
+["[AOV2390_S2] 2390 Voucher AOV S2","Rp 513.000", "", "Voucher AOV S2"],
+["[AOV4800_S2] 4800 Voucher AOV S2","Rp 1.034.400", "", "Voucher AOV S2"]]},
+
+{c:"game",pop:1,i:"https://wsrv.nl/?url=i.ibb.co/zH8WGsss/apps-22131-64374245401097180-1f6449c0-3d28-414b-b818-dea88d640877-c04e013e-5ba6-48f8-a42c-32a224f4be.webp&w=400&q=75&output=webp",n:"PUBG Mobile",b:"Level Infinite",p:[
+["[PUBGM60_S2] 60 UC","Rp 19.000", "", "UC"],
+["[PUBGM120_S2] 120 UC","Rp 38.000", "", "UC"],
+["[PUBGM180_S2] 180 UC","Rp 56.900", "", "UC"],
+["[PUBGM240_S2] 240 UC","Rp 75.900", "", "UC"],
+["[PUBGM325_S2] 325 (300 + 25) UC","Rp 95.700", "", "UC"],
+["[PUBGM385_S2] 385 (360 + 25) UC","Rp 114.600", "", "UC"],
+["[PUBGM445_S2] 445 (420+25) UC","Rp 133.600", "", "UC"],
+["[PUBGM505_S2] 505 (480+25) UC","Rp 152.600", "", "UC"],
+["[PUBGM565_S2] 565 (540+25) UC","Rp 171.500", "", "UC"],
+["[PUBGM660_S2] 660 (600 + 60) UC","Rp 191.500", "", "UC"],
+["[PUBGM720_S2] 720 (660+60) UC","Rp 210.500", "", "UC"],
+["[PUBGM770_S2] 780 (720+60) UC","Rp 229.500", "", "UC"],
+["[PUBGM825_S2] 825 (780+50) UC","Rp 248.200", "", "UC"],
+["[PUBGM900_S2] 900 (840+60) UC","Rp 267.300", "", "UC"],
+["[PUBGM985_S2] 985 (900+85) UC","Rp 287.100", "", "UC"],
+["[PUBGM1000_S2] 1000 (960+50) UC","Rp 305.000", "", "UC"],
+["[PUBGM1105_S2] 1105 (1020+85) UC","Rp 325.000", "", "UC"],
+["[PUBGM1165_S2] 1165 (1080+85) UC","Rp 344.100", "", "UC"],
+["[PUBGM1200_S2] 1200 UC","Rp 362.800", "", "UC"],
+["[PUBGM1320_S2] 1320 (1200+120) UC","Rp 382.900", "", "UC"],
+["[PUBGM1500_S2] 1500 (1380+120) UC","Rp 439.700", "", "UC"],
+["[PUBGM1800_S2] 1800 (1500 + 300) UC","Rp 478.900", "", "UC"],
+["[PUBGM1980_S2] 1980 (1680+300) UC","Rp 535.800", "", "UC"],
+["[PUBGM2125_S2] 2125 (1800+325) UC","Rp 574.700", "", "UC"],
+["[PUBGM2460_S2] 2460 (2100+360) UC","Rp 670.300", "", "UC"],
+["[PUBGM2785_S2] 2785 (2400+385) UC","Rp 765.900", "", "UC"],
+["[PUBGM2875_S2] 2875 (2640 + 240) UC","Rp 812.300", "", "UC"],
+["[PUBGM3120_S2] 3120 (2700+420) UC","Rp 861.700", "", "UC"],
+["[PUBGM3300_S2] 3300 (2880+ 420) UC","Rp 918.300", "", "UC"],
+["[PUBGM3850_S2] 3850 (3000 + 850) UC","Rp 963.000", "", "UC"],
+["[PUBGM3925_S2] 3925 (3360+600) UC","Rp 1.071.100", "", "UC"],
+["[PUBGM4063_S2] 4063 (3480+625) UC","Rp 1.109.800", "", "UC"],
+["[PUBGM4510_S2] 4510 (3600+910) UC","Rp 1.154.400", "", "UC"],
+["[PUBGM4835_S2] 4835 (3900+935) UC","Rp 1.250.000", "", "UC"],
+["[PUBGM5170_S2] 5170 (4200+970) UC","Rp 1.345.800", "", "UC"],
+["[PUBGM5650_S2] 5650 (4500+1150) UC","Rp 1.441.900", "", "UC"],
+["[PUBGM5975_S2] 5975 (4800+1175) UC","Rp 1.537.500", "", "UC"],
+["[PUBGM6310_S2] 6310 (5100+1210) UC","Rp 1.632.700", "", "UC"],
+["[PUBGM6635_S2] 6635 (5400+1235) UC","Rp 1.728.300", "", "UC"],
+["[PUBGM7700_S2] 7700 (6000 + 1700) UC","Rp 1.768.400", "", "UC"],
+["[PUBGM6970_S2] 6970 (5700+1270) UC","Rp 1.824.100", "", "UC"],
+["[PUBGM8100_S2] 8100 (6000 + 2100) UC","Rp 1.915.800", "", "UC"],
+["[PUBGM8400_S2] 8400 (6300 + 2125) UC","Rp 2.011.500", "", "UC"],
+["[PUBGM8750_S2] 8750 (6600 + 2160) UC","Rp 2.107.200", "", "UC"],
+["[PUBGM8800_S2] 8800 (6660+2160) UC","Rp 2.126.300", "", "UC"],
+["[PUBGM9000_S2] 9000 (6840+2160) UC","Rp 2.183.100", "", "UC"],
+["[PUBGM9375_S2] 9375 (7200+2220) UC","Rp 2.298.500", "", "UC"],
+["[PUBGM9900_S2] 9900 (7500 + 2400) UC","Rp 2.394.500", "", "UC"]]},
+
+{"c":"game",i:"https://wsrv.nl/?url=i.ibb.co/cSCstzW8/IMG-20261128-WA8187.jpg&w=600&q=80&output=webp","n":"Honor of Kings","b":"Tencent","p":[
+ ["[HOK8] 8 (Tokens)","Rp 2.000"],
+["[HOK16] 16 (Tokens)","Rp 3.800"],
+["[HOK80] 80 (Tokens)","Rp 18.600"],
+["[HOKWC] Weekly Card (Card)","Rp 20.100"],
+["[HOK240] 240 (Tokens)","Rp 56.100"],
+["[HOKWCP] Weekly Card Plus (Card)","Rp 60.600"],
+["[HOK400] 400 (Tokens)","Rp 93.300"],
+["[HOK560] 560 (Tokens)","Rp 130.900"],
+["[HOK830] 800 + 30 (Tokens)","Rp 187.000"],
+["[HOK1200] 1200 + 45 (Tokens)","Rp 279.900"],
+["[HOK2400] 2400 + 108 (Tokens)","Rp 561.600"],
+["[HOK4000] 4000 + 180 (Tokens)","Rp 936.100"],
+["[HOK8000] 8000 + 360 (Tokens)","Rp 1.876.200"]]},
+
+{"c":"game",i:"https://wsrv.nl/?url=i.ibb.co/zWf7FLx7/IMG-20261128-WA6416.jpg&w=600&q=80&output=webp","n":"Magic Chess","b":"Moonton","p":[
+["[MCGS5] 5 Diamonds","Rp 1.800", "", "Diamonds"],
+["[MCGS12] 12 (11+1) Diamonds","Rp 4.000", "", "Diamonds"],
+["[MCGS19] 19 (17+2) Diamonds","Rp 6.200", "", "Diamonds"],
+["[MCGS28] 28 (25+3) Diamonds","Rp 9.100", "", "Diamonds"],
+["[MCGS44] 44 (40+4) Diamonds","Rp 14.400", "", "Diamonds"],
+["[MCGS59] 59 (53+6) Diamonds","Rp 19.100", "", "Diamonds"],
+["[MCGS85] 85 (77+8) Diamonds","Rp 27.700", "", "Diamonds"],
+["[MCGS170] 170 (154+16) Diamonds","Rp 55.400", "", "Diamonds"],
+["[MCGS240] 240 (217+23) Diamonds","Rp 78.000", "", "Diamonds"],
+["[MCGS296] 296 (256+40) Diamonds","Rp 92.000", "", "Diamonds"],
+["[MCGS408] 408 (367+41) Diamonds","Rp 131.900", "", "Diamonds"],
+["[MCGS568] 568 (503+65) Diamonds","Rp 180.800", "", "Diamonds"],
+["[MCGS875] 875 (774+101) Diamonds","Rp 278.100", "", "Diamonds"],
+["[MCGS2010] 2010 (1708+302) Diamonds","Rp 613.700", "", "Diamonds"],
+["[MCGS4830] 4830 (4003+827) Diamonds","Rp 1.438.200", "", "Diamonds"],
+["[MCGS100F] 100 (50+50) Diamonds - First Top Up","Rp 18.000", "", "First Top Up"],
+["[MCGS300F] 300 (150+150) Diamonds - First Top Up","Rp 53.500", "", "First Top Up"],
+["[MCGS500F] 500 (250+250) Diamonds - First Top Up","Rp 89.100", "", "First Top Up"],
+["[MCGS1000F] 1000 (500+500) Diamonds - First Top Up","Rp 179.100", "", "First Top Up"],
+["[MCGSWC] Weekly Card","Rp 36.200", "", "Card"]]},
+   
+{c:"game",i:"https://client-cdn.bangjeff.com/741e9167-79ff-4e4d-bd71-f9ddb26b173b.jpg",n:"Call of Duty Mobile",b:"Garena",p:[
+["[CODM31_S2] 31 CP","Rp 4.900", "", "CP"],
+["[CODM63_S2] 63 CP","Rp 9.800", "", "CP"],
+["[CODM106_S2] 106 CP","Rp 21.400", "", "CP"],
+["[CODM112_S2] 112 CP","Rp 24.100", "", "CP"],
+["[CODM128_S2] 128 CP","Rp 24.500", "", "CP"],
+["[CODM165_S2] 165 CP","Rp 29.400", "", "CP"],
+["[CODM264_S2] 264 CP","Rp 44.100", "", "CP"],
+["[CODM278_S2] 278 CP","Rp 47.400", "", "CP"],
+["[CODM320_S2] 320 CP","Rp 49.000", "", "CP"],
+["[CODM331_S2] 331 CP","Rp 53.900", "", "CP"],
+["[CODM390_S2] 390 CP","Rp 63.700", "", "CP"],
+["[CODM443_S2] 443 CP","Rp 68.600", "", "CP"],
+["[CODM528_S2] 528 CP","Rp 83.300", "", "CP"],
+["[CODM581_S2] 581 CP","Rp 98.000", "", "CP"],
+["[CODM642_S2] 642 CP","Rp 107.000", "", "CP"],
+["[CODM693_S2] 693 CP","Rp 107.800", "", "CP"],
+["[CODM800_S2] 800 CP","Rp 117.700", "", "CP"],
+["[CODM855_S2] 855 CP","Rp 132.200", "", "CP"],
+["[CODM1004_S2] 1004 CP","Rp 156.700", "", "CP"],
+["[CODM1056_S2] 1056 CP","Rp 161.600", "", "CP"],
+["[CODM1280_S2] 1280 CP","Rp 195.900", "", "CP"],
+["[CODM1584_S2] 1584 CP","Rp 230.100", "", "CP"],
+["[CODM1675_S2] 1675 CP","Rp 244.800", "", "CP"],
+["[CODM2060_S2] 2060 CP","Rp 293.700", "", "CP"],
+["[CODM2067_S2] 2067 CP","Rp 303.600", "", "CP"],
+["[CODM2750_S2] 2750 CP","Rp 401.400", "", "CP"],
+["[CODM2640_S2] 2640 CP","Rp 401.500", "", "CP"],
+["[CODM4013_S2] 4013 CP","Rp 587.400", "", "CP"],
+["[CODM5280_S2] 5280 CP","Rp 758.800", "", "CP"],
+["[CODM10560_S2] 10560 CP","Rp 1.395.000", "", "CP"],
+["[CODM13312_S2] 13312 CP","Rp 2.102.400", "", "CP"],
+["[CODM26400_S2] 26400 CP","Rp 3.679.100", "", "CP"],
+["[CODM38280_S2] 38280 CP","Rp 5.223.200", "", "CP"],
+["[CODM52800_S2] 52800 CP","Rp 7.358.200", "", "CP"],
+["[CODM76560_S2] 76560 CP","Rp 10.446.300", "", "CP"]]},
+
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/kg8Fb868/2013-03-29-point-blank.webp&w=400&q=75&output=webp",n:"Point Blank",b:"Zepetto",p:[
+["[PBC10] 1.200 PB Cash","Rp 10.500", "", "PB Cash"],
+["[PBC20] 2.400 PB Cash","Rp 20.900", "", "PB Cash"],
+["[PBC50] 6.000 PB Cash","Rp 52.100", "", "PB Cash"],
+["[PBC75] 7.200 PB Cash","Rp 62.300", "", "PB Cash"],
+["[PBC100] 12.000 PB Cash","Rp 103.800", "", "PB Cash"],
+["[PBC200] 24.000 PB Cash","Rp 207.600", "", "PB Cash"],
+["[PBC300] 36.000 PB Cash","Rp 311.300", "", "PB Cash"],
+["[PBC250] 30.000 PB Cash","Rp 336.000", "", "PB Cash"],
+["[PBC500] 60.000 PB Cash","Rp 518.800", "", "PB Cash"]]},
+
+{c:"game",i:"https://wsrv.nl/?url=dl.memuplay.com/new_market/img/com.netease.mrzhna.icon.2026-10-13-01-19-12.png&w=400&q=75&output=webp",n:"Life After",b:"NetEase",p:[
+["[LAC65] Life After 65 Credits","Rp 15.500", "", "Credits"],
+["[LAC330] Life After 330 Credits","Rp 73.500", "", "Credits"],
+["[LAC558] Life After 558 Credits","Rp 112.900", "", "Credits"],
+["[LAC1108] Life After 1108 Credits","Rp 226.400", "", "Credits"],
+["[LAC2268] Life After 2268 Credits","Rp 464.200", "", "Credits"],
+["[LAC3468] Life After 3468 Credits","Rp 713.100", "", "Credits"],
+["[LAC5768] Life After 5768 Credits","Rp 1.135.800", "", "Credits"],
+["[LAC7768] Life After 7768 Credits","Rp 1.521.900", "", "Credits"]]},
+
+{c:"game",pop:1,i:"https://cdn.displate.com/artwork/2026-03-30/e5f278f5-1ce8-4ebf-94cd-2f769fdabec8.jpg?speedsize=w_480",n:"Roblox",b:"Roblox",p:[
+["[ROB800] 800 Robux","Rp 182.600", "", "Robux"],
+["[ROB2000] 2.000 Robux","Rp 455.400", "", "Robux"],
+["[ROB4500] 4.500 Robux","Rp 994.300", "", "Robux"],
+["[ROB10000] 10.000 Robux","Rp 2.057.800", "", "Robux"],
+["[ROBUX800] 800 Robux S2","Rp 186.100", "", "Robux"],
+["[ROBUX2000] 2000 Robux S2","Rp 457.900", "", "Robux"],
+["[ROBUX4500] 4500 Robux S2","Rp 999.000", "", "Robux"],
+["[ROBUX10000] 10.000 Robux S2","Rp 2.070.400", "", "Robux"],
+["[ROBGC50] Roblox Gift Card IDR 50K","Rp 51.800", "", "Gift Card IDR"],
+["[ROBGC65] Roblox Gift Card IDR 65K","Rp 66.000", "", "Gift Card IDR"],
+["[ROBGC100] Roblox Gift card IDR 100K","Rp 101.500", "", "Gift Card IDR"],
+["[ROBGC200] Roblox Gift Card IDR 200K","Rp 216.200", "", "Gift Card IDR"],
+["[ROBGC300] Roblox Gift card IDR 300K","Rp 300.500", "", "Gift Card IDR"],
+["[ROBGC500] Roblox Gift card IDR 500K","Rp 526.200", "", "Gift Card IDR"],
+["[ROB10] Roblox 10 USD","Rp 193.500", "", "USD"],
+["[ROB15] Roblox 15 USD","Rp 302.900", "", "USD"],
+["[ROB20] Roblox 20 USD","Rp 403.800", "", "USD"],
+["[ROB25] Roblox 25 USD","Rp 477.000", "", "USD"],
+["[ROB30] Roblox 30 USD","Rp 575.300", "", "USD"],
+["[ROB40] Roblox 40 USD","Rp 778.000", "", "USD"],
+["[ROB50] Roblox 50 USD","Rp 967.200", "", "USD"],
+["[ROB75] Roblox 75 USD","Rp 1.512.400", "", "USD"],
+["[ROB100] Roblox 100 USD","Rp 1.988.700", "", "USD"]]},
+
+{c:"game",i:"https://wsrv.nl/?url=https://i.ibb.co/LDWDbJ15/8-Genshin-Impact-3133d2d491cc72b91ad03dce6b2ec369.png",n:"Genshin Impact",b:"HoYoverse",p:[
+["[GIR60] Genesis Crystals - 60","Rp 14.700", "", "Genesis Crystals"],
+["[GIR120] Genesis Crystals - 120","Rp 29.400", "", "Genesis Crystals"],
+["[GIR180] Genesis Crystals - 180","Rp 44.000", "", "Genesis Crystals"],
+["[GIR240] Genesis Crystals - 240","Rp 58.700", "", "Genesis Crystals"],
+["[GIR330] Genesis Crystals - 330 (300+30)","Rp 72.000", "", "Genesis Crystals"],
+["[GIR1090] Genesis Crystals - 1090 (980+110)","Rp 226.500", "", "Genesis Crystals"],
+["[GIR2240] Genesis Crystals - 2240 (1980+260)","Rp 434.300", "", "Genesis Crystals"],
+["[GIR3880] Genesis Crystals - 3880 (3280+600)","Rp 723.800", "", "Genesis Crystals"],
+["[GIR8080] Genesis Crystals - 8080 (6480+1600)","Rp 1.446.600", "", "Genesis Crystals"],
+["[GIRAP] Genesis Crystals - All Pack","Rp 2.917.600", "", "Genesis Crystals"],
+["[GIR60CN] Chronal Nexus - 60","Rp 14.700", "", "Chronal Nexus"],
+["[GIR330CN] Chronal Nexus - 330 (300+30)","Rp 72.000", "", "Chronal Nexus"],
+["[GIR1090CN] Chronal Nexus - 1090 (980+110)","Rp 226.500", "", "Chronal Nexus"],
+["[GIR2240CN] Chronal Nexus - 2240 (1980+260)","Rp 434.300", "", "Chronal Nexus"],
+["[GIR3880CN] Chronal Nexus - 3880 (3280+600)","Rp 723.800", "", "Chronal Nexus"],
+["[GIR8080CN] Chronal Nexus - 8080 (6480+1600)","Rp 1.446.600", "", "Chronal Nexus"],
+["[GPBWM] Blessing of the Welkin Moon","Rp 72.000", "", "Blessing"]]},
+
+{c:"game",i:"https://wsrv.nl/?url=https://i.ibb.co/SwDWgbdS/5-Blood-Strike-ca1583de9be7b8696de62bdc8d7ed960.png",n:"Blood Strike",b:"NetEase",p:[
+["[BS_100] 100 Gold (100 + 5 Bonus )","Rp 15.400", "", "Gold"],
+["[BS_200] 200 Gold (200 + 10 Bonus)","Rp 30.700", "", "Gold"],
+["[BS_300] 300 Gold (300 + 20 Bonus )","Rp 45.900", "", "Gold"],
+["[BS_400] 400 Gold (400 + 20 Bonus)","Rp 61.200", "", "Gold"],
+["[BS_500] 500 Gold (500 + 40 Bonus)","Rp 76.600", "", "Gold"],
+["[BS_600] 600 Gold (600 + 40 Bonus)","Rp 91.800", "", "Gold"],
+["[BS_700] 700 Gold (700 +50 Bonus)","Rp 107.100", "", "Gold"],
+["[BS_800] 800 Gold (800 + 60 Bonus)","Rp 122.400", "", "Gold"],
+["[BS_900] 900 Gold (900 + 65 Bonus)","Rp 137.700", "", "Gold"],
+["[BS_1000] 1000 Gold (1000 + 100 Bonus )","Rp 153.100", "", "Gold"],
+["[BS_2000] 2000 Gold (2000 + 260 Bonus)","Rp 306.100", "", "Gold"],
+["[BS_3000] 3000 Gold (3000 + 360 Bonus)","Rp 459.000", "", "Gold"],
+["[BS_4000] 4000 Gold (4000 + 520 Bonus)","Rp 612.000", "", "Gold"],
+["[BS_5000] 5000 Gold (5000 + 800 Bonus)","Rp 765.100", "", "Gold"],
+["[BS_6000] 6000 Gold (600 + 900 Bonus)","Rp 918.000", "", "Gold"],
+["[BS_7000] 7000 Gold (7000 + 1060 Bonus)","Rp 1.070.900", "", "Gold"],
+["[BS_8000] 8000 Gold (8000 + 1160 Bonus)","Rp 1.223.900", "", "Gold"],
+["[BS_9000] 9000 Gold (9000 + 1320 Bonus)","Rp 1.376.900", "", "Gold"],
+["[BS_10000] 10000 Gold (10000 + 1600 Bonus)","Rp 1.529.900", "", "Gold"],
+["[BS_USLC] Ultra Skin Lucky (Chest)","Rp 8.800", "", "Pass & Chest"],
+["[BS_LVP] Level Up Pass","Rp 34.900", "", "Pass & Chest"],
+["[BS_SPE] Strike Elite (Pass)","Rp 69.700", "", "Pass & Chest"],
+["[BS_SPE_PLUS] Strike Premium (Pass)","Rp 156.700", "", "Pass & Chest"]]},
+
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/ksBz0JFs/12-Honkai-Star-Rail-4785930ede5014a2dd0b3deb08e49c1e.png&w=400&q=75&output=webp",n:"Honkai Star Rail",b:"HoYoverse",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/VnGBT4Q/11-Metal-Slug-dc837de66934c04cc423294fc887aa87.png&w=400&q=75&output=webp",n:"Metal Slug",b:"SNK",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/Fk6VnNvw/19-Captain-Tsubasa-b4736a88bc77b6ab84407d0318c85aba.png&w=400&q=75&output=webp",n:"Captain Tsubasa",b:"KLab",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/s9p826d4/King-of-Avalon-612492521e96edcdd1ce0c8a6a9856f1.jpg&w=400&q=75&output=webp",n:"King of Avalon",b:"FunPlus",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/mFyV75G2/18-Identity-V-5381318b12d43603fb9c16e60dabf180.png&w=400&q=75&output=webp",n:"Identity V",b:"NetEase",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/wZ8cLfSR/marvel-duel-ec753fa57a9451a2e990ede173dff020.jpg&w=400&q=75&output=webp",n:"Marvel Duel",b:"NetEase",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/cKSK35Qz/17-Lost-Saga-15ba09140c817d29fec6b7e7923288e9.png&w=400&q=75&output=webp",n:"Lost Saga",b:"Gravity",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/PzPBgBbs/draconia-saga-1240a4210a035050515a30d782a70a31.jpg&w=400&q=75&output=webp",n:"Draconia Saga",b:"X-Legend",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/20G19Pry/Love-And-Deepscape-ca25d97a9b43fb585e080ac5124feb6d.jpg&w=400&q=75&output=webp",n:"Love And Deepspace",b:"Infold Games",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/ks3Wq9b9/16-Omega-Legends-fc6cbc12c6b90233785a15c8f1c02c40.png&w=400&q=75&output=webp",n:"Omega Legends",b:"IGG",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/svmzq0SL/guns-of-glory-bdf22777d00d69312ae0e330f816845a.jpg&w=400&q=75&output=webp",n:"Guns of Glory",b:"FunPlus",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/Cp9tywVQ/Cloud-Song-fbe2d312c6020f0ea6afa4eb40c9cfde.jpg&w=400&q=75&output=webp",n:"Cloud Song",b:"VNG",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/6JqVWGpk/The-Legend-of-Neverland-81aeb26da3127365efd01fcc6c8d9a17.jpg&w=400&q=75&output=webp",n:"The Legend of Neverland",b:"Ark Games",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/LhcRDVyt/the-ants-6f2523f180db5a33cc19c9477e17f95f.jpg&w=400&q=75&output=webp",n:"The Ants",b:"StarUnion",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/dsP60tGK/tarisland-d98aa4d6afc90ab7d994104d71f193f3.jpg&w=400&q=75&output=webp",n:"Tarisland",b:"Level Infinite",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/4gMzF1QW/Maple-Story-R-Evolution-316d37dff7ebb44fa79c708145e1836b.webp&w=400&q=75&output=webp",n:"MapleStory R: Evolution",b:"Nexon",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/99qNfwgy/super-mecha-champion-1b5304b35ad2238c89a37fe5f21ee5aa.webp&w=400&q=75&output=webp",n:"Super Mecha Champions",b:"NetEase",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/zTSxGGX4/origin-classic-2edcbf440551304600de462a32ba0ac7.jpg&w=400&q=75&output=webp",n:"Origin Classic",b:"Ujoy",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/MD4RRW5B/ys6-6a4f0e7a61b652812e63f5e9f060c2e9.jpg&w=400&q=75&output=webp",n:"Ys 6 Mobile",b:"VNG",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/JRdWnsGJ/zenles-zone-zero-1e55cdfea57b3504749682b22601ac34.jpg&w=400&q=75&output=webp",n:"Zenless Zone Zero",b:"HoYoverse",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/5ycNMBG/moonlightblade-sea-18bdb404e32babb20e4d4d7dac52abfa.jpg&w=400&q=75&output=webp",n:"Moonlight Blade SEA",b:"VNG",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co.com/x82qWfZ1/farlight-84-5d64eef6779c3187eeae316c52d0dbfd.jpg&w=400&q=75&output=webp",n:"Farlight 84",b:"Farlight Games",p:[]},
+
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/4nS93XWR/Crossing-Void-baad863fe4183ef89285fe6c5d966547.jpg&w=400&q=75&output=webp",n:"Crossing Void",b:"Crossing Void",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/JjDzccdz/Revelation-Infinite-Journey-a078c19d8b4842545fbd13aca6f61676.jpg&w=400&q=75&output=webp",n:"Revelation Infinite Journey",b:"Revelation Infinite Journey",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/sppHqTC0/Never-After-c47bfdddde3672940d83b5ea9228c74b.jpg&w=400&q=75&output=webp",n:"Never After",b:"Never After",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/jvhSxSFB/33-Marvel-Super-War-48aa3c0dbb5e468e79013631ca7b236b.png&w=400&q=75&output=webp",n:"Marvel Super War",b:"Marvel Super War",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/8LPW3fZG/34-MU-Origin-3-9b74e4e4b2a0ebe542d11ff5a85fa964.png&w=400&q=75&output=webp",n:"MU Origin 3",b:"MU Origin 3",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/67XsGh0y/35-MU-Origin-2-db0e0da96723f754a41a62d6355e2a3c.png&w=400&q=75&output=webp",n:"MU Origin 2",b:"MU Origin 2",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/Xxh27mmw/36-Footbal-Master-2-0952bf34dfe338d291b764519526cc7a.png&w=400&q=75&output=webp",n:"Football Master 2",b:"Football Master 2",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/JWSGRQJf/29-Sky-Children-of-The-Light-a4b0980361a0dc836a08db00976f48f7.png&w=400&q=75&output=webp",n:"Sky Children of The Light",b:"Sky Children of The Light",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/03z0sg2/32-Ragnarok-M-Eternal-Love-e92eacada480d8df8a6b8afb8d8695c5.png&w=400&q=75&output=webp",n:"Ragnarok M Eternal Love",b:"Ragnarok M Eternal Love",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/N2tKs2Cd/30-Seal-M-Sea-ac0021d73bd81e94b0992caae430e086.png&w=400&q=75&output=webp",n:"Seal M Sea",b:"Seal M Sea",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/3mn28BqQ/26-Hatsune-Miku-Colorful-Stage-191b153241ae6c9b9bc21df8028d1616.png&w=400&q=75&output=webp",n:"Hatsune Miku Colorful Stage",b:"Hatsune Miku Colorful Stage",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/tTcK83k5/Punishing-Gray-Raven-f3cf4f9598ca141e89a0ca16398e10de.jpg&w=400&q=75&output=webp",n:"Punishing Gray Raven",b:"Punishing Gray Raven",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/q3vs0pR4/21-Eggy-Party-8851de02a47d96137a5fa0e69fdb6161.png&w=400&q=75&output=webp",n:"Eggy Party",b:"Eggy Party",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/pjpr5yrp/delta-force-25a697f1ae438d9a534bd98f407870a9.jpg&w=400&q=75&output=webp",n:"Delta Force",b:"Delta Force",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/sp5cYwpz/22-Teamfight-Tactics-Mobile-fd270f451974db6e6265bc79b90f9a88.png&w=400&q=75&output=webp",n:"Teamfight Tactics Mobile",b:"Teamfight Tactics Mobile",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/6J0m4SvL/25-Whiteout-Survival-Frost-Star-5237774948265671b741509ba6e46129.png&w=400&q=75&output=webp",n:"Whiteout Survival Frost Star",b:"Whiteout Survival Frost Star",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/dJ5cM09g/20-EA-Sports-FC-Mobile-72a3675cca03fdfaa7f625a50000dd1f.png&w=400&q=75&output=webp",n:"EA Sports FC Mobile",b:"EA Sports FC Mobile",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/n5WhqDq/mangatoon-e0686fdc5fa8fb20ae6f765a34b92fe9.jpg&w=400&q=75&output=webp",n:"Mangatoon",b:"Mangatoon",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/cSqvFBdQ/24-Black-Clover-Mobile-d77a2b987314781e08ab7bda24c84b76.png&w=400&q=75&output=webp",n:"Black Clover Mobile",b:"Black Clover Mobile",p:[]},
+
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/nJwbMq2/League-Of-Legends-MMO-Game-Tile-b0a5a5313cab2755498db75c25e5eed1.jpg&w=400&q=75&output=webp",n:"League Of Legends MMO",b:"League Of Legends MMO",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/4gRcQryP/jujutsu-kaisen-9d24ce4fbd9449c9b357865388725c6b.jpg&w=400&q=75&output=webp",n:"Jujutsu Kaisen",b:"Jujutsu Kaisen",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/JF34vTPf/Where-Winds-Meet-64b8c7aae52cf4e99435151160f84c44.jpg&w=400&q=75&output=webp",n:"Where Winds Meet",b:"Where Winds Meet",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/G4DjZM4X/onmyoji-arena-l-0bd0b01bbb81f3b75ef979302f025aa0.webp&w=400&q=75&output=webp",n:"Onmyoji Arena",b:"Onmyoji Arena",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/wNKd95bf/Marvel-Rivals-2-010aff080407564f54a62fa92d6d1eab.png&w=400&q=75&output=webp",n:"Marvel Rivals",b:"Marvel Rivals",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/d0ZJfbkF/Ragnarok-The-New-World-d96f4a48519b23d45675bd2deeaafb95.webp&w=400&q=75&output=webp",n:"Ragnarok The New World",b:"Ragnarok The New World",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/G4mZPqdW/1-f3f2e2e40c112a2ca5d41fd0cb23e40e.jpg&w=400&q=75&output=webp",n:"Ghost Glory Love Destin",b:"Ghost Glory Love Destin",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/Z6yDBn96/1-2670d1baeaecec69a05cf4aae170e7e9.png&w=400&q=75&output=webp",n:"RF Online Next",b:"RF Online Next",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/PZyds61D/unnamed.png&w=400&q=75&output=webp",n:"Monster Hunter Outlanders",b:"Monster Hunter Outlanders",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/3y6d5rtN/soul-land-g-666938ad4f029d3574f0fea8f1d7e4d3.png&w=400&q=75&output=webp",n:"Soul Land",b:"Soul Land",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/ZpHsN0fg/naruto-446a5cc0d4621510d92966db5e3ff262.png&w=400&q=75&output=webp",n:"Naruto",b:"Naruto",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/cSwNthrJ/3-656bffe1003fbc356ed3cd2107db76ef.png&w=400&q=75&output=webp",n:"Flash Party",b:"Flash Party",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/gMc8fgZh/1-0f1abe126ffc3c690ffacbcd1555b5e7.jpg&w=400&q=75&output=webp",n:"Gangstar Mirage City",b:"Gangstar Mirage City",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/rKvyW5gz/rainbow-36a879505a00a00d81647f849cd74814.jpg&w=400&q=75&output=webp",n:"Rainbow",b:"Rainbow",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/Gvk90hvk/1-357b13f744510a14fec429ac1676c730.png&w=400&q=75&output=webp",n:"Haikyu Fly High",b:"Haikyu Fly High",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/4gVgc6bQ/2-10ccdcded098114cf354ae7daea31cba.png&w=400&q=75&output=webp",n:"Dragon Nest M: Classic SEA",b:"Dragon Nest M: Classic SEA",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/MxwB9GWW/2-ed1398109287c87b48b8d838cf70544e.png&w=400&q=75&output=webp",n:"Ragnarok Classic",b:"Ragnarok Classic",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/fV5b2fZk/league-of-legends-wild-rift-vmq4-a9e30065b0be8ece71e19c02f619ce05.jpg&w=400&q=75&output=webp",n:"League of Legends Wild Rift",b:"League of Legends Wild Rift",p:[]},
+{c:"game",i:"https://wsrv.nl/?url=i.ibb.co/hRnPz1Fm/pure-sniper-7bc3773a6c309294ac8d2c4af5dff48c.png&w=400&q=75&output=webp",n:"Pure Sniper",b:"Pure Sniper",p:[]},
+
+{c:"voucher",i:"https://wsrv.nl/?url=i.ibb.co/Tx9BQyQX/images.png&w=400&q=75&output=webp",n:"UniPin",b:"Voucher UniPin",p:[["UniPin 20.000","Rp 23.000"],["UniPin 50.000","Rp 53.000"],["UniPin 100.000","Rp 105.000"],["UniPin 150.000","Rp 155.000"],["UniPin 300.000","Rp 305.000"]]},
+{c:"voucher",i:"https://wsrv.nl/?url=i.ibb.co/cKTkr8Mp/images-1.png&w=400&q=75&output=webp",n:"Google Play",b:"Voucher Google Play",p:[["Google Play 20.000","Rp 23.000"],["Google Play 50.000","Rp 53.000"],["Google Play 100.000","Rp 105.000"],["Google Play 150.000","Rp 155.000"],["Google Play 300.000","Rp 305.000"]]},
+{c:"pulsa",i:"https://wsrv.nl/?url=i.ibb.co/fGvnPhKw/pulsa-1.png&w=400&q=75&output=webp",n:"Pulsa Nasional All Operator",b:"Telkomsel • Indosat • XL • Axis • Tri • Smartfren",p:[["Pulsa 5.000","Rp 8.000"],["Pulsa 10.000","Rp 13.000"],["Pulsa 15.000","Rp 18.000"],["Pulsa 20.000","Rp 23.000"],["Pulsa 25.000","Rp 28.000"],["Pulsa 50.000","Rp 53.000"],["Pulsa 100.000","Rp 103.000"],["Pulsa 150.000","Rp 155.000"],["Pulsa 200.000","Rp 205.000"]]},
+
+{c:"pulsa",i:"https://wsrv.nl/?url=i.ibb.co/mCPx680H/telkomsellogo-freelogovectors-net-1.png&w=400&q=75&output=webp",n:"Data Telkomsel",b:"Paket Data Telkomsel • Flash, OMG, Combo Sakti & GameMAX",p:[
+["DIFF1 - Telkomsel Data Flash 1GB 28 HARI","Rp 14.485", "", "Data Flash"],
+["FLASH2 - Telkomsel Data Flash 2GB 28 HARI","Rp 25.140", "", "Data Flash"],
+["FLASH3 - Telkomsel Data Flash 3GB 28 HARI","Rp 31.695", "", "Data Flash"],
+["TDPS7 - Telkomsel Data Flash 4GB 28 HARI","Rp 43.099", "", "Data Flash"],
+["FLASH5 - Telkomsel Data Flash 5GB 28 HARI","Rp 44.455", "", "Data Flash"],
+["FLASH7 - Telkomsel Data Flash 7GB 28 HARI","Rp 47.061", "", "Data Flash"],
+["FDNE6 - Telkomsel Data Flash 6GB 28 HARI","Rp 50.630", "", "Data Flash"],
+["FDNE8 - Telkomsel Data Flash 8GB 28 HARI","Rp 50.739", "", "Data Flash"],
+["TFLASH9 - Telkomsel Data Flash 9GB 28 HARI","Rp 52.037", "", "Data Flash"],
+["TDPS12 - Telkomsel Data Flash 10GB 28 HARI","Rp 52.214", "", "Data Flash"],
+["FLASH12 - Telkomsel Data Flash 12GB 28 HARI","Rp 64.389", "", "Data Flash"],
+["FLASH25 - Telkomsel Data Flash 20GB 28 HARI","Rp 84.940", "", "Data Flash"],
+["FDNE30 - Telkomsel Data Flash 30 GB 28 HARI","Rp 94.933", "", "Data Flash"],
+["TFLASH50 - Telkomsel Data Flash 50 GB 28 HARI","Rp 126.909", "", "Data Flash"],
+["TSDOMG25 - Data Telkomsel OMG 2GB 3 8GB 3 Hari","Rp 29.100", "", "Data OMG"],
+["TSDOMG30 - Data Telkomsel OMG 1.2GB-2.5GB 7Hari","Rp 49.825", "", "Data OMG"],
+["TSDOMG76 - Data Telkomsel OMG 4GB-13GB + 2GB OMG 30 Hari","Rp 77.900", "", "Data OMG"],
+["TSDOMG110 - Data Telkomsel OMG 7GB-23GB + 2GB OMG 30 Hari","Rp 80.425", "", "Data OMG"],
+["TSDOMG75 - Data Telkomsel OMG 3.5GB-8.5GB + 2GB OMG 30 Hari","Rp 96.925", "", "Data OMG"],
+["TSDOMG100 - Data Telkomsel OMG 9.5GB-18GB + 2GB OMG 30 Hari","Rp 109.125", "", "Data OMG"],
+["TDTCS3 - Tsel Data Terbaik Combo Sakti 3GB - 6GB","Rp 34.025", "", "Combo Sakti"],
+["TDTCS5 - Tsel Data Terbaik Combo Sakti 5GB - 12GB","Rp 42.675", "", "Combo Sakti"],
+["TDTCS10 - Tsel Data Terbaik Combo Sakti 10GB - 25GB","Rp 58.900", "", "Combo Sakti"],
+["TDTCS13 - Tsel Data Terbaik Combo Sakti 13GB - 28GB","Rp 70.315", "", "Combo Sakti"],
+["TDTCS18 - Tsel Data Terbaik Combo Sakti 18GB - 45GB","Rp 81.565", "", "Combo Sakti"],
+["TDTCS20 - Tsel Data Terbaik Combo Sakti 20GB - 48GB","Rp 90.315", "", "Combo Sakti"],
+["TDTCS25 - Tsel Data Terbaik Combo Sakti 25GB - 50GB","Rp 110.015", "", "Combo Sakti"],
+["TDTCS30 - Tsel Data Terbaik Combo Sakti 30GB - 55GB","Rp 134.015", "", "Combo Sakti"],
+["TDGFF1 - Telkomsel 0.5GB + GameMax Booster 5GB + 12 Diamond FF 7Hr","Rp 17.965", "", "GamesMAX"],
+["TDGML1 - Telkomsel 0.5GB + GameMax Booster 5GB + 12 Diamond MLBB 7Hr","Rp 17.965", "", "GamesMAX"],
+["TDGFF2 - Telkomsel 1.5GB + GameMax Booster 10GB + 50 Diamond FF 30Hr","Rp 26.165", "", "GamesMAX"],
+["TDGML2 - Telkomsel 1.5GB + GameMax Booster 10GB + 28 Diamond MLBB 30Hr","Rp 26.165", "", "GamesMAX"],
+["GMXML1 - Telkomsel GamesMAX Unlimited Play Silver Mobile Legends","Rp 26.571", "", "GamesMAX"],
+["GMXFF1 - Telkomsel GamesMAX Unlimited Play Silver Free Fire","Rp 27.825", "", "GamesMAX"],
+["TDGFF3 - Telkomsel 3.5GB + GameMax Booster 20GB + 140 Diamond FF 30Hr","Rp 51.415", "", "GamesMAX"],
+["TDGML3 - Telkomsel 3.5GB + GameMax Booster 20GB + 85 Diamond MLBB 30Hr","Rp 51.415", "", "GamesMAX"],
+["GMXFF2 - Telkomsel GamesMAX Unlimited Play Gold Free Fire","Rp 52.795", "", "GamesMAX"],
+["GMXML2 - Telkomsel GamesMAX Unlimited Play Gold Mobile Legends","Rp 52.820", "", "GamesMAX"],
+["TDGFF4 - Telkomsel 6GB + GameMax Booster 30GB + 140 Diamond FF 30Hr","Rp 77.915", "", "GamesMAX"],
+["TDGML4 - Telkomsel 6GB + GameMax Booster 30GB + 85 Diamond MLBB 30Hr","Rp 77.915", "", "GamesMAX"],
+["GMXML3 - Telkomsel GamesMAX Unlimited Play Diamond Mobile Legends","Rp 79.079", "", "GamesMAX"],
+["GMXFF3 - Telkomsel GamesMAX Unlimited Play Diamond Free Fire","Rp 79.554", "", "GamesMAX"]]},
+
+
+{c:"pulsa",i:"https://wsrv.nl/?url=downloadr2.apkmirror.com/wp-content/uploads/2022/12/04/63ac94aac8499.png&w=400&q=75&output=webp",n:"Data Indosat",b:"Data Indosat • Data Pure, Freedom, Yellow, Combo & Mini",p:[
+["IDP1000 - Indosat 1GB 14 Hari","Rp 8.975", "", "Data Reguler"],
+["IDP2000 - Indosat 2GB 7 Hari","Rp 14.970", "", "Data Reguler"],
+["IPURE3 - Indosat 3GB 30 Hari","Rp 20.680", "", "Data Reguler"],
+["IDP4000 - Indosat 4GB 30 Hari","Rp 27.160", "", "Data Reguler"],
+["IDP5000 - Indosat 5GB 30 Hari","Rp 32.900", "", "Data Reguler"],
+["IDP6000 - Indosat 6GB 30 Hari","Rp 38.700", "", "Data Reguler"],
+["IDP7000 - Indosat 7GB 30 Hari","Rp 44.915", "", "Data Reguler"],
+["IDP8000 - Indosat 8GB 30 Hari","Rp 49.600", "", "Data Reguler"],
+["IPURE9 - Indosat 9GB 30 Hari","Rp 55.855", "", "Data Reguler"],
+["IDP10000 - Indosat 10GB 30 Hari","Rp 61.650", "", "Data Reguler"],
+["IGFF3 - DATA ISAT FREEDOM 3GB 14 HARI","Rp 30.945", "", "Freedom"],
+["IGFF4 - DATA ISAT FREEDOM 4GB 28 HARI","Rp 36.375", "", "Freedom"],
+["IGFF6A - DATA ISAT FREEDOM 6GB 28 HARI","Rp 36.475", "", "Freedom"],
+["IGFF7 - DATA ISAT FREEDOM 7GB 28 HARI","Rp 38.660", "", "Freedom"],
+["IGFF8 - DATA ISAT FREEDOM 8GB 28 HARI","Rp 41.425", "", "Freedom"],
+["IDF19G - DATA ISAT FREEDOM 9GB 28 HARI","Rp 42.175", "", "Freedom"],
+["IGFF10 - DATA ISAT FREEDOM 10GB 28 HARI","Rp 43.260", "", "Freedom"],
+["IGFF12 - DATA ISAT FREEDOM 12GB 28 HARI","Rp 49.900", "", "Freedom"],
+["IGFF15 - DATA ISAT FREEDOM 15GB 28 HARI","Rp 52.300", "", "Freedom"],
+["IGFF16 - DATA ISAT FREEDOM 16GB 28 HARI","Rp 52.575", "", "Freedom"],
+["IGFF20 - DATA ISAT FREEDOM 20GB 28 HARI","Rp 61.435", "", "Freedom"],
+["IGFF22 - DATA ISAT FREEDOM 22GB 28 HARI","Rp 62.545", "", "Freedom"],
+["IGFF30 - DATA ISAT FREEDOM 30GB 28 HARI","Rp 78.600", "", "Freedom"],
+["IGFF35 - DATA ISAT FREEDOM 35GB 28 HARI","Rp 81.165", "", "Freedom"],
+["IY1 - Indosat Yellow 1 GB / 1 Hari (Tanpa Unreg)","Rp 8.892", "", "Indosat Yellow"],
+["IY2 - Indosat Yellow 1 GB / 2 Hari (Unreg paket sebelumnya)","Rp 9.462", "", "Indosat Yellow"],
+["IY7 - Indosat Yellow 1 GB / 7 Hari (Tanpa Unreg)","Rp 11.023", "", "Indosat Yellow"],
+["IY15 - Indosat Yellow 1 GB / 15 Hari (Tanpa Unreg)","Rp 11.037", "", "Indosat Yellow"],
+["IFC4 - Isat Combo 3GB + 1GB Malam + 5Mnt Tlp, 28Hr","Rp 33.617", "", "Isat Combo"],
+["IFC6 - Isat Combo 4GB + 2GB Malam + 5 Mnt Telp, 30Hr","Rp 41.175", "", "Isat Combo"],
+["IDC7 - Isat Combo 7GB + 3GB Malam + 10 Mnt Telp, 30Hr","Rp 53.500", "", "Isat Combo"],
+["IFC20 - Isat Combo 12GB + 4GB Malam + 15 Mnt Tlp, 28Hr","Rp 78.872", "", "Isat Combo"],
+["IDC15 - Isat Combo 15GB + 5GB Malam + 15 Mnt Telp, 30Hr","Rp 82.200", "", "Isat Combo"],
+["IDC23 - Isat Combo 23GB + 7GB Malam + 20 Mnt Telp, 30Hr","Rp 100.850", "", "Isat Combo"],
+["IFM15 - Freedom 1.5GB 1 Hari","Rp 11.825", "", "Freedom Harian"],
+["F12GB1 - Freedom 2GB 1 Hari","Rp 12.100", "", "Freedom Harian"],
+["IDF31 - Freedom 3GB 1 Hari","Rp 12.835", "", "Freedom Harian"],
+["IFM5 - Freedom 5GB 2 Hari","Rp 16.625", "", "Freedom Harian"],
+["F13GB3 - Freedom 4GB 3 Hari","Rp 17.604", "", "Freedom Harian"],
+["IDFM5 - Freedom 5GB 3 Hari","Rp 19.135", "", "Freedom Harian"],
+["IDF25 - Freedom 6GB 5 Hari","Rp 19.511", "", "Freedom Harian"],
+["IFM65 - Freedom 4GB 5 Hari","Rp 19.650", "", "Freedom Harian"],
+["DIFH3GB5H - Freedom 8GB 5 Hari","Rp 21.993", "", "Freedom Harian"],
+["IFM9 - Freedom 9 GB 7 Hari","Rp 26.735", "", "Freedom Harian"],
+["IDFF75 - Freedom 7GB 7 Hari","Rp 26.850", "", "Freedom Harian"],
+["IFM16 - Freedom 18GB 7Hari","Rp 33.600", "", "Freedom Harian"],
+["IFM15 - Freedom 17 GB 7 Hari","Rp 34.296", "", "Freedom Harian"]]},
+
+{c:"pulsa",i:"https://wsrv.nl/?url=storage.googleapis.com/static-es/provider/xl-new.png&w=400&q=75&output=webp",n:"Data XL",b:"Data XL • Hotrod, Xtra Combo, Flex, Pure, FlexMax & Mini",p:[
+["XLHS500 - Data Hotrod 500MB 7 Hari","Rp 8.334", "", "Hotrod"],
+["XLH17 - Data Hotrod 1GB 7 Hari","Rp 12.300", "", "Hotrod"],
+["XLH27 - Data Hotrod 2GB 7 Hari","Rp 21.160", "", "Hotrod"],
+["XLH37 - Data Hotrod 3GB 7 Hari","Rp 28.066", "", "Hotrod"],
+["XHT3 - Data Hotrod 3GB 30 HR","Rp 59.035", "", "Hotrod"],
+["XHT6 - Data Hotrod 6GB 30 HR","Rp 99.525", "", "Hotrod"],
+["XHT8 - Data Hotrod 8GB 30HR","Rp 115.235", "", "Hotrod"],
+["XXC5 - COMBO XTRA 5GB + 5GB YT + 20MNT ALL OPR, 28 HR","Rp 63.365", "", "Combo Xtra"],
+["XCOM10 - COMBO XTRA 10GB + 20GB YT + 30MNT ALL OPR, 28 HR","Rp 91.400", "", "Combo Xtra"],
+["XCOM15 - COMBO XTRA 15GB + 30GB YT + 40MNT ALL OPR, 28 HR","Rp 126.825", "", "Combo Xtra"],
+["XCOM20 - COMBO XTRA 20GB + 40GB YT + 60MNT ALL OPR, 28 HR","Rp 178.700", "", "Combo Xtra"],
+["DXC35 - COMBO XTRA 35GB + 70GB YT + 90MNT ALL OPR, 28 HR","Rp 236.750", "", "Combo Xtra"],
+["XDCF110 - Data XL 7GB + Kuota Area hingga 3GB + 5 Menit Nelpon, 28 Hari","Rp 40.700", "", "Data XL"],
+["XLCF2 - Data XL 10-15GB + Lokal 2-3.5GB + 5 Mnt Telp, 28 Hari","Rp 53.214", "", "Data XL"],
+["XLCF25 - Data XL 14GB + Lokal, 28 Hari","Rp 61.842", "", "Data XL"],
+["XCF12 - Data XL 18-27GB + Lokal 4-7GB + 5 Mnt Telp, 28 Hari","Rp 66.300", "", "Data XL"],
+["XCF20 - Data XL 32-50GB + Lokal 7-13GB + 5 Mnt Telp, 28 Hari","Rp 104.229", "", "Data XL"],
+["XLCF5 - Data XL 55-75GB + Lokal 10-16GB + 5 Mnt Telp, 28 Hari","Rp 145.360", "", "Data XL"],
+["XDCF600 - Data XL 120GB + Kuota Area hingga 60GB + 5 Menit Telp, 28 Hari","Rp 172.100", "", "Data XL"],
+["DXP1000 - DATA XL PURE 1GB 30 Hari","Rp 11.113", "", "XL Pure"],
+["DXP2000 - DATA XL PURE 2GB 30 Hari","Rp 20.030", "", "XL Pure"],
+["DXP3000 - DATA XL PURE 3GB 30 Hari","Rp 28.543", "", "XL Pure"],
+["DXP4000 - DATA XL PURE 4GB 30 Hari","Rp 35.445", "", "XL Pure"],
+["DXP5000 - DATA XL PURE 5GB 30 Hari","Rp 43.531", "", "XL Pure"],
+["DXP6000 - DATA XL PURE 6GB 30 Hari","Rp 82.328", "", "XL Pure"],
+["DXP8000 - DATA XL PURE 8GB 30 Hari","Rp 109.492", "", "XL Pure"],
+["DXF35 - XL Data FlexMax 7GB 28 Hari","Rp 37.978", "", "FlexMax"],
+["DXF50 - XL Data FlexMax 16GB 28 Hari","Rp 49.200", "", "FlexMax"],
+["DXF60 - XL Data FlexMax 23GB 28 Hari","Rp 61.163", "", "FlexMax"],
+["DXF70 - XL Data FlexMax 31GB 28 Hari","Rp 69.355", "", "FlexMax"],
+["XLDFM75G14H - XL Data FlexMax 75GB 14 Hari","Rp 73.649", "", "FlexMax"],
+["DXF80 - XL Data FlexMax 40GB 28 Hari","Rp 80.468", "", "FlexMax"],
+["DXFM90 - XL Data FlexMax 50GB 28 Hari","Rp 88.516", "", "FlexMax"],
+["DXFM100 - XL Data FlexMax 65GB 28 Hari","Rp 94.370", "", "FlexMax"],
+["DXFM125 - XL Data FlexMax 80GB 28 Hari","Rp 123.981", "", "FlexMax"],
+["XLDFM150G28H - XL Data FlexMax 150GB 28 Hari","Rp 147.370", "", "FlexMax"],
+["XLDFM45G1H - XL Flex Mini 8GB 1HR","Rp 10.971", "", "Flex Mini"],
+["XFM101 - XL Flex Mini 10GB 1HR","Rp 13.737", "", "Flex Mini"],
+["XLDFM6G2H - XL Flex Mini 6GB 2HR","Rp 14.263", "", "Flex Mini"],
+["XFM63 - XL Flex Mini 6GB 3HR","Rp 15.451", "", "Flex Mini"],
+["XFM43 - XL Flex Mini 4GB 3HR","Rp 16.204", "", "Flex Mini"],
+["XFM47 - XL Flex Mini 4GB 7HR","Rp 20.290", "", "Flex Mini"],
+["DXM5GB14H - XL Flex Mini 5GB 14HR","Rp 21.337", "", "Flex Mini"],
+["XFM67 - XL Flex Mini 6GB 7HR","Rp 21.376", "", "Flex Mini"],
+["XFM107 - XL Flex Mini 10GB 7HR","Rp 27.351", "", "Flex Mini"],
+["XFM814 - XL Flex Mini 8GB 14HR","Rp 31.465", "", "Flex Mini"],
+["XFM1514 - XL Flex Mini 17GB 14HR","Rp 40.575", "", "Flex Mini"]]},
+
+{c:"pulsa",i:"https://wsrv.nl/?url=pusatkuota.com/assets/smartfren2.png&w=400&q=75&output=webp",n:"Data Smartfren",b:"Smartfren • Unlimited + Nonstop + Combo + Super Kuota",p:[
+["SUNL1GB1H - Unlimited FUP 1GB/Hari 1 Hari","Rp 12.854", "", "Unlimited FUP"],
+["SUNL2GB1H - Unlimited FUP 2GB/Hari 1 Hari","Rp 15.023", "", "Unlimited FUP"],
+["SUNL1GB3H - Unlimited FUP 1GB/Hari 3 Hari","Rp 15.123", "", "Unlimited FUP"],
+["SUNL20 - Unlimited FUP 1GB/Hari 7 Hari","Rp 22.300", "", "Unlimited FUP"],
+["SUNL27 - Unlimited FUP 2GB/Hari 7 Hari","Rp 25.575", "", "Unlimited FUP"],
+["SUNL40 - Unlimited FUP 1GB/Hari 14 Hari","Rp 38.750", "", "Unlimited FUP"],
+["SUNL2GB14H - Unlimited FUP 2GB/Hari 14 Hari","Rp 51.259", "", "Unlimited FUP"],
+["SMU70 - Unlimited FUP 1GB/Hari 28 Hari","Rp 70.402", "", "Unlimited FUP"],
+["SDP20 - Unlimited FUP 2GB/Hari 28 Hari","Rp 88.430", "", "Unlimited FUP"],
+["SMU90 - Unlimited FUP 3GB/Hari 28 Hari","Rp 124.043", "", "Unlimited FUP"],
+["SUNL5GB28H - Unlimited FUP 5GB/Hari 28 Hari","Rp 152.146", "", "Unlimited FUP"],
+["SMNS6 - Smart Data Unl Nonstop 10GB 28Hr","Rp 42.346", "", "Unl Nonstop"],
+["SMNS30 - Smart Data Unl Nonstop 35GB 28 Hr","Rp 68.616", "", "Unl Nonstop"],
+["VOL2GB - Smart Data Harian 4GB 3 Hari","Rp 15.525", "", "Data Harian"],
+["VOL3GB - Smart Data Harian 4GB 5 Hari","Rp 17.950", "", "Data Harian"],
+["SDMP3 - Smart Data Harian 3GB 5 Hari","Rp 18.300", "", "Data Harian"],
+["VOL10GB - Smart Data Harian 10GB 7Hari","Rp 23.940", "", "Data Harian"],
+["VOL15GB - Smart Data Harian 15GB 10Hari","Rp 38.416", "", "Data Harian"]]},
+
+{c:"pulsa",i:"https://wsrv.nl/?url=i.ibb.co/fYqwjzvq/images.png&w=400&q=80&output=webp",n:"Data Axis",b:"Axis • 5 Hari + Bronet + Data Max",p:[
+["DAS4 - Sosmed 2GB Nat/3GB BB SKS,30Hr","Rp 16.800", "", "Sosmed"],
+["OWAX1 - OWSEM 1 GB + 1 GB 4G + 2GB GAMES 30H","Rp 26.173", "", "OWSEM"],
+["OWAX3 - OWSEM 1 GB + 3 GB 4G + 4GB GAMES 30H","Rp 42.773", "", "OWSEM"],
+["OWAX6 - OWSEM 2 GB + 6 GB 4G + 8GB GAMES 30H","Rp 50.979", "", "OWSEM"],
+["OWAX48 - OWSEM 5GB + 5GB SOSMED + 5GB VIDEO + 5GB MUSIK, 30H","Rp 64.231", "", "OWSEM"],
+["OWAX9 - OWSEM 3GB + 9GB 4G + 12GB GAMES 30H","Rp 66.564", "", "OWSEM"],
+["ADB1H30 - Axis Data BRONET 1 GB / 30 Hari","Rp 20.898", "", "BRONET"],
+["ADB2H30 - Axis Data BRONET 2 GB / 30 Hari","Rp 20.541", "", "BRONET"],
+["ADB3H30 - Axis Data BRONET 3 GB / 30 Hari","Rp 27.853", "", "BRONET"],
+["ADB5H30 - Axis Data BRONET 5 GB / 30 Hari","Rp 33.916", "", "BRONET"],
+["ADB8H30 - Axis Data BRONET 8 GB / 30 Hari","Rp 34.915", "", "BRONET"],
+["ADB10H30 - Axis Data BRONET 10 GB / 30 Hari","Rp 39.638", "", "BRONET"],
+["ADB12H30 - Axis Data BRONET 12 GB / 30 Hari","Rp 50.670", "", "BRONET"],
+["ADB15H30 - Axis Data BRONET 16 GB / 30 Hari","Rp 53.396", "", "BRONET"],
+["ADB25H30 - Axis Data BRONET 25 GB / 30 Hari","Rp 64.600", "", "BRONET"],
+["ADB50H30 - Axis Data BRONET 50 GB / 30 Hari","Rp 181.239", "", "BRONET"],
+["AXDM35 - Axis Data Mini 10GB 3 Hari","Rp 17.935", "", "Data Mini"],
+["AXDM12 - Axis Data Mini 15GB 1 Hari","Rp 12.575", "", "Data Mini"],
+["ADM1H1 - Axis Data Mini 1 GB 1 Hari","Rp 8.850", "", "Data Mini"],
+["ADMS47 - Axis Data Mini 16GB 7 Hari","Rp 32.363", "", "Data Mini"],
+["ADM4H15 - Axis Data Mini 8GB 14 Hari","Rp 42.880", "", "Data Mini"],
+["AXD19G14H - Axis Data Mini 15GB 14 Hari","Rp 36.895", "", "Data Mini"],
+["DAAM15GB1H - Axis Mini 10GB 1 Hari","Rp 10.689", "", "Data Mini"],
+["MGDS55 - Axis Mini 5GB 2 Hari","Rp 14.370", "", "Data Mini"],
+["AD3 - Axis Mini 2.5GB 3Hr","Rp 16.242", "", "Data Mini"],
+["AD2 - Axis Mini 6GB 5Hr","Rp 17.896", "", "Data Mini"],
+["DABPN - Axis Mini 6GB 5Hr","Rp 18.105", "", "Data Mini"],
+["MGS3 - Axis Mini 16GB 5 Hari","Rp 28.383", "", "Data Mini"]]},
+
+{c:"pulsa",i:"https://wsrv.nl/?url=i.ibb.co/8DkfwNHJ/id-11134207-822wh-mo0pr4jlj6dif1.webp&w=400&q=75&output=webp",n:"Data Tri",b:"Tri • Happy + All Jaringan + AON",p:[
+["THM1 - Three Data 2 GB 1 Hari","Rp 10.525", "", "Data Harian"],
+["DTRH3GB1 - Three Data 6 GB 1 Hari","Rp 12.127", "", "Data Harian"],
+["THP3A - Three Data 5 GB 2 Hari","Rp 13.600", "", "Data Harian"],
+["THM3 - Three Data 3.5 GB 3 Hari","Rp 17.175", "", "Data Harian"],
+["THM35 - Three Data 3.5 GB 5 Hari","Rp 19.350", "", "Data Harian"],
+["THM55 - Three Data 6 GB 3 Hari","Rp 17.475", "", "Data Harian"],
+["THP77 - Three Data 7GB 7Hari","Rp 27.872", "", "Data Harian"],
+["THP97 - Three Data 9GB 7Hari","Rp 26.629", "", "Data Harian"],
+["THM20 - Three Data Happy 7 GB 5 Hari","Rp 21.050", "", "Data Happy"],
+["THM6 - Three Data Happy 6 GB 5 Hari","Rp 20.956", "", "Data Happy"],
+["DTRH5GB - Three Data Happy 5 GB 28 Hari","Rp 28.651", "", "Data Happy"],
+["TH7 - Three Data Happy 7 GB 28 Hari","Rp 33.513", "", "Data Happy"],
+["THP930 - Three Data Happy 9GB 28 Hari","Rp 40.387", "", "Data Happy"],
+["DTMH11GB - Three Data Happy 11 GB 28 Hari","Rp 49.740", "", "Data Happy"],
+["TH14 - Three Data Happy 14 GB 28 Hari","Rp 53.066", "", "Data Happy"],
+["DTRH15GBN - Three Data Happy 15GB 28 Hari","Rp 54.535", "", "Data Happy"],
+["TH18 - Three Data Happy 18 GB 28 Hari","Rp 60.402", "", "Data Happy"],
+["DTRH20GBN - Tri Data Happy 20GB 28 Hari","Rp 60.820", "", "Data Happy"],
+["THP25 - Three Data Happy 25 GB 28 Hari","Rp 71.720", "", "Data Happy"],
+["TH30 - Three Data Happy 30 GB 28 Hari","Rp 71.666", "", "Data Happy"],
+["TH42 - Three Data Happy 42 GB 28 Hari","Rp 90.851", "", "Data Happy"],
+["TH55 - Three Data Happy 55 GB 28 Hari","Rp 92.785", "", "Data Happy"],
+["TH100 - Three Data Happy 100 GB 28 Hari","Rp 113.889", "", "Data Happy"],
+["DTRUNL1GB - Data Tri Unlimited 30GB 30Hr (FUP 1GB/Hari)","Rp 61.981", "", "Tri Unlimited"],
+["DTRUNL2GB - Data Tri Unlimited 60GB 30Hr (FUP 2GB/Hari)","Rp 101.142", "", "Tri Unlimited"],
+["DTRUNL3GB - Data Tri Unlimited 90GB 30Hr (FUP 3GB/Hari)","Rp 118.423", "", "Tri Unlimited"],
+["TDA2 - Three Data AON 2,5 GB","Rp 26.475", "", "Data AON"],
+["TDA3 - Three Data AON 3,5 GB","Rp 29.696", "", "Data AON"],
+["TDA6 - Three Data AON 6 GB","Rp 36.034", "", "Data AON"],
+["TDA9 - Three Data AON 9 GB","Rp 52.225", "", "Data AON"],
+["TDA12 - Three Data AON 12 GB","Rp 64.412", "", "Data AON"],
+["TDA40 - Three Data AON 40 GB","Rp 118.457", "", "Data AON"]
+]},
+
+{"c":"tv","pop":0,"i":"https://wsrv.nl/?url=i.ibb.co.com/Zpf5GCT2/2e09ab3d3f927974929131b2108e104d-1.png&output=webp","n":"K-Vision & GOL","b":"TV Satelit","p":[
+["[CLING01] K-Vision & GOL Paket CLING 30 Hari","Rp 22.700","","Cling"],
+["[CLING03] K-Vision & GOL Paket CLING 90 Hari","Rp 48.100","","Cling"],
+["[CLING06] K-Vision & GOL Paket CLING 180 Hari","Rp 87.800","","Cling"],
+["[CLING12] K-Vision & GOL Paket CLING 360 Hari","Rp 172.800","","Cling"],
+["[GILBOL01] K-VISION & GOL PAKET GILA BOLA 30 Hari","Rp 52.500","","Gila Bola"],
+["[GILBOL03] K-VISION & GOL PAKET GILA BOLA 90 Hari","Rp 129.600","","Gila Bola"],
+["[GILBOL06] K-VISION & GOL PAKET GILA BOLA 180 Hari","Rp 225.000","","Gila Bola"],
+["[GILBOL12] K-VISION & GOL PAKET GILA BOLA 12 Bulan","Rp 407.900","","Gila Bola"],
+["[FILM01] K-VISION & GOL Paket Film 1 Bulan","Rp 52.600","","Film"],
+["[FILM03] K-VISION & GOL Paket Film 3 Bulan","Rp 122.300","","Film"],
+["[FILM06] K-VISION & GOL Paket Film 6 Bulan","Rp 220.700","","Film"],
+["[FILM12] K-VISION & GOL Paket Film 12 Bulan","Rp 394.600","","Film"],
+["[SPOTV01] K-VISION & GOL Paket SPOTV 1 Bulan","Rp 63.100","","SPOTV"],
+["[SPOTV03] K-VISION & GOL Paket SPOTV 3 Bulan","Rp 159.000","","SPOTV"],
+["[SPOTV06] K-VISION & GOL Paket SPOTV 6 Bulan","Rp 268.000","","SPOTV"],
+["[SPOTV12] K-VISION & GOL Paket SPOTV 12 Bulan","Rp 446.300","","SPOTV"],
+["[KVS10] Saldo K-Vision 10.000","Rp 13.000","","Saldo"],
+["[KVS20] Saldo K-Vision 20.000","Rp 23.000","","Saldo"],
+["[KVS30] Saldo K-Vision 30.000","Rp 32.900","","Saldo"],
+["[KVS40] Saldo K-Vision 40.000","Rp 42.800","","Saldo"],
+["[KVS50] Saldo K-Vision 50.000","Rp 52.200","","Saldo"],
+["[KVS100] Saldo K-Vision 100.000","Rp 101.500","","Saldo"],
+["[KVS150] Saldo K-Vision 150.000","Rp 151.800","","Saldo"],
+["[KVS200] Saldo K-Vision 200.000","Rp 201.800","","Saldo"]
+]},
+
+{"c":"tv","pop":0,"i":"https://wsrv.nl/?url=i.ibb.co.com/zh76g8WB/03ded390672d34c7938f7d3ab581a375.png&output=webp","n":"Matrix Garuda","b":"TV Satelit","p":[
+["[MPB30H] Matrix Paket Basic 30 Hari","Rp 22.300","","Basic"],
+["[MPFTV] Paket Free To View (FTV)","Rp 52.000","","Basic"],
+["[MPB180H] Matrix Paket Basic 180 Hari","Rp 85.100","","Basic"],
+["[MPB360H] Matrix Paket Basic 360 Hari","Rp 166.600","","Basic"],
+["[MTPLI30H] Matrix Paket Liga Indonesia 30 Hari","Rp 74.000","","Liga Indonesia"],
+["[MTPLI90H] Matrix Paket Liga Indonesia 90 Hari","Rp 132.400","","Liga Indonesia"],
+["[MTPLI180H] Matrix Paket Liga Indonesia 180 Hari","Rp 241.300","","Liga Indonesia"],
+["[MPC30H] Matrix Paket Champions 30 Hari","Rp 56.700","","Champions"],
+["[MPC90H] Matrix Paket Champions 90 Hari","Rp 195.200","","Champions"],
+["[MPC1M] Matrix Paket Champions 1 Musim","Rp 451.600","","Champions"],
+["[MPLIG30] Matrix Paket Liga Inggris 30 Hari","Rp 175.800","","Liga Inggris"],
+["[MPLIG90] Matrix Paket Liga Inggris 90 Hari","Rp 409.100","","Liga Inggris"],
+["[MPD30H] Matrix Paket Diamond 30 Hari","Rp 197.200","","Diamond"],
+["[MPD90H] Matrix Paket Diamond 90 Hari","Rp 459.100","","Diamond"],
+["[MPD180H] Matrix Paket Diamond 180 Hari","Rp 860.600","","Diamond"],
+["[MPPS30] Matrix Paket Premium Sports 30 Hari","Rp 231.000","","Premium"],
+["[MPPS90] Matrix Paket Premium Sports 90 Hari","Rp 621.100","","Premium"],
+["[MPPS360] Matrix Paket Premium Sports 360 Hari","Rp 925.600","","Premium"],
+["[MPV30H] Matrix Paket Voli 30 Hari","Rp 80.300","","Voli"]
+]},
+
+{"c":"tv","pop":0,"i":"https://wsrv.nl/?url=i.ibb.co.com/chHshp2K/089a9ab6f0a3c6900945be27cbbbc0be.webp&output=webp","n":"Nex Parabola","b":"TV Satelit","p":[
+["[NEXB30] Nex Parabola Paket Basic 30 Hari","Rp 22.300","","Basic"],
+["[NEXB90] Nex Parabola Paket Basic 90 Hari","Rp 47.500","","Basic"],
+["[NEXB180] Nex Parabola Paket Basic 180 Hari","Rp 86.100","","Basic"],
+["[NEXB360] Nex Parabola Paket Basic 360 Hari","Rp 169.600","","Basic"],
+["[NPPTU] Nex Parabola Paket Timnas (3600)","Rp 50.800","","Timnas"],
+["[NEXC30] Nex Parabola Paket Champions 30 Hari","Rp 54.600","","Champions"],
+["[NEXLI30H] Nex Parabola Paket Liga Indonesia 30 Hari","Rp 70.700","","Liga Indonesia"],
+["[NEXI180] Nex Parabola Paket Liga Indonesia 180 Hari","Rp 235.800","","Liga Indonesia"],
+["[NEXG30] Nex Parabola Paket Liga Inggris 30 Hari","Rp 172.200","","Liga Inggris"],
+["[NEXG180] Nex Parabola Paket Liga Inggris 180 Hari","Rp 756.900","","Liga Inggris"],
+["[NEXPV30] Nex Parabola Paket Voli 30 Hari","Rp 79.300","","Voli"],
+["[NEXPV90] Nex Parabola Paket Voli 90 Hari","Rp 176.900","","Voli"],
+["[NEXD30H] Nex Parabola Paket Diamond 30 Hari","Rp 195.700","","Diamond"],
+["[NEXD90H] Nex Parabola Paket Diamond 90 Hari","Rp 463.100","","Diamond"],
+["[NEXD180H] Nex Parabola Paket Diamond 180 Hari","Rp 866.700","","Diamond"]
+]}];
+
+
+
+let curCat='game',curItem=null,keyword='',cart=[],tmpQty={},slideIdx=0;
+const ITEM_LIMIT=9;
+let limitCat=ITEM_LIMIT;
+function toNum(s){return parseInt(s.replace(/[^0-9]/g,''))}
+function fmt(n){return 'Rp '+n.toLocaleString('id-ID')}
+
+function getFilteredMatches(){
+  let matches=[];
+  D.forEach((d,idx)=>{
+    if(curCat!=='all'&&d.c!==curCat)return;
+    if(keyword&&!d.n.toLowerCase().includes(keyword.toLowerCase()))return;
+    matches.push({d,idx});
+  });
+  return matches;
+}
+
+function loadMoreItems(){
+  let total=getFilteredMatches().length;
+  limitCat=total;
+  renderGrid();
+}
+
+function renderGrid(){
+  let g=document.getElementById('grid');
+  let matches=getFilteredMatches();
+
+  let isPaged=!keyword;
+  let htmlGrid='';
+  matches.forEach(({d,idx},urut)=>{
+    let hidden=(isPaged&&urut>=limitCat);
+    let imgBig=d.emoji?`<div class="img-big-emoji">${d.emoji}</div>`:`<img src="${d.i}" alt="${d.n}">`;
+    htmlGrid+=`<div class="card-big" style="${hidden?'display:none':''}" onclick="buka(${idx})"><div class="img-big">${imgBig}</div><b>${d.n}</b></div>`;
+  });
+  g.innerHTML=htmlGrid;
+
+  let btnWrap=document.getElementById('loadMoreWrap');
+  if(btnWrap){
+    if(isPaged&&matches.length>limitCat){
+      btnWrap.style.display='flex';
+      btnWrap.innerHTML=`<button type="button" class="btn-lainnya" onclick="loadMoreItems()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Lihat Semua &amp; Cari</span></button>`;
+    }else{
+      btnWrap.style.display='none';
+      btnWrap.innerHTML='';
+    }
+  }
+}
+
+function filterCat(c,el){curCat=c;limitCat=ITEM_LIMIT;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on');renderGrid()}
+function cari(v){keyword=v;limitCat=ITEM_LIMIT;renderGrid()}
+
+function buka(idx) {
+  curItem = D[idx];
+  tmpQty = {};
+  document.getElementById('dJudul').innerText = curItem.n;
+  document.getElementById('dSub').innerText = curItem.b;
+
+  let hero = document.getElementById('gameHeroInject');
+  if (!hero) {
+    hero = document.createElement('div');
+    hero.id = 'gameHeroInject';
+    hero.className = 'game-hero';
+    document.getElementById('dJudul').parentNode.insertBefore(hero, document.getElementById('dJudul'));
+  }
+
+  if (curItem.c === 'game') {
+    const srcBanner = curItem.banner || curItem.i;
+    hero.innerHTML = `<div class="game-hero-banner-wrap"><img class="game-hero-banner" src="${srcBanner}" alt=""></div><div class="game-hero-info"><img class="game-hero-thumb" src="${curItem.i}" alt=""></div>`;
+    hero.style.display = 'block';
+  } else {
+    hero.style.display = 'none';
+  }
+
+  document.getElementById('qrArea').style.display = 'none';
+  document.getElementById('bottomBar').style.display = 'block';
+  tampilProduk(curItem.p);
+  document.getElementById('detail').style.display = 'block';
+
+  document.getElementById('lblNama').style.display = 'none';
+  document.getElementById('inNama').style.display = 'none';
+  document.getElementById('lblHP').style.display = 'none';
+  document.getElementById('inHP').style.display = 'none';
+  document.getElementById('inHP').value = '';
+
+  const kv = document.getElementById('ketVoucher');
+  if (curItem.c === 'voucher') {
+    document.getElementById('lblID').innerText = 'No WA';
+    document.getElementById('inID').placeholder = '0812xxxx';
+    kv.innerHTML = 'Kode voucher akan dikirim ke WA tersebut, harap masukkan nomor yang terhubung ke WhatsApp';
+    kv.style.display = 'block';
+  } else if (curItem.c === 'pulsa') {
+    document.getElementById('lblID').innerText = 'Nomor Tujuan';
+    document.getElementById('inID').placeholder = '0812xxxx';
+    kv.innerHTML = 'Orderanmu akan dikirim ke nomor tujuan ini. Pastikan nomor sudah benar & aktif (Telkomsel / Indosat / XL / Axis / Tri / Smartfren).';
+    kv.style.display = 'block';
+  } else if (curItem.c === 'tv') {
+    document.getElementById('lblID').innerText = 'ID Pelanggan';
+    document.getElementById('inID').placeholder = 'Masukkan ID Pelanggan / No. SMC';
+    kv.innerHTML = 'Cek kembali ID Pelanggan / No. SMC kamu. Kesalahan penulisan bukan tanggung jawab kami.';
+    kv.style.display = 'block';
+  } else {
+    document.getElementById('lblID').innerText = 'ID Game';
+    document.getElementById('inID').placeholder = '12345678';
+    const z = /mobile legends|mlbb|magic chess|life after|genshin/i.test(curItem.n);
+    if (z) {
+      document.getElementById('lblHP').innerText = 'Zone / Server ID';
+      document.getElementById('inHP').placeholder = '1234 atau Asia';
+      document.getElementById('lblHP').style.display = 'block';
+      document.getElementById('inHP').style.display = 'block';
+    }
+    kv.innerHTML = z
+      ? 'Cek kembali ID Game - Zone ID / Server Area kamu. Kesalahan penulisan bukan tanggung jawab kami.'
+      : 'Cek kembali ID Game kamu. Kesalahan penulisan bukan tanggung jawab kami.';
+    kv.style.display = 'block';
+  }
+}
+
+function ensureSekatKapsulStyle() {
+  if (document.getElementById('sekatKapsulStyle')) return;
+  let st = document.createElement('style');
+  st.id = 'sekatKapsulStyle';
+  st.textContent = `
+    .sekat-kapsul-bar{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin:0 0 8px;scrollbar-width:none;-ms-overflow-style:none}
+    .sekat-kapsul-bar::-webkit-scrollbar{display:none}
+    .sekat-kapsul-btn{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s ease}
+    .sekat-kapsul-btn.on{background:#7C3AED;border-color:#7C3AED;color:#FDE047}
+  `;
+  document.head.appendChild(st);
+}
+
+function tampilProduk(list) {
+  ensureSekatKapsulStyle();
+  let lp = document.getElementById('listProduk');
+  lp.innerHTML = '';
+
+  let bar = document.getElementById('sekatKapsulBar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'sekatKapsulBar';
+    bar.className = 'sekat-kapsul-bar';
+    lp.insertAdjacentElement('beforebegin', bar);
+  }
+  bar.innerHTML = '';
+
+  let sekatAktif = "";
+  let daftarSekat = [];
+
+  list.forEach((p, pi) => {
+    let namaSekat = Array.isArray(p) ? (p[3] || "") : (p.sekat || p.grup || "");
+    if (namaSekat && namaSekat !== sekatAktif) {
+      sekatAktif = namaSekat;
+      daftarSekat.push(namaSekat);
+      lp.innerHTML += `<div class="sekat-nominal" data-sekat-idx="${daftarSekat.length - 1}">${namaSekat}</div>`;
+    }
+
+    let hargaJual = parseInt(String(p[1] || '').replace(/\D/g, '')) || 0;
+    let hargaAsli = p[2]
+      ? parseInt(String(p[2]).replace(/\D/g, ''))
+      : Math.ceil((hargaJual * 1.4) / 100) * 100;
+
+    let hemat = hargaAsli - hargaJual;
+    let teksCoret = p[2] ? p[2] : `Rp ${hargaAsli.toLocaleString('id-ID')}`;
+
+    let rawNama = String(p[0] || '').trim();
+    let matchBracket = rawNama.match(/^\[([^\]]+)\]\s*(.+)$/);
+    let matchDash = !matchBracket ? rawNama.match(/^([A-Za-z0-9_-]{2,20})\s*-\s+(.+)$/) : null;
+    let kodeSku = matchBracket ? matchBracket[1].trim() : (matchDash ? matchDash[1].trim() : '');
+    let namaBersih = matchBracket ? matchBracket[2].trim() : (matchDash ? matchDash[2].trim() : rawNama);
+
+    let isPass = /pass|pack|twilight/i.test(rawNama);
+    let ikon = '';
+
+    const ikonGameKhusus = {
+      'arena of valor': 'https://wsrv.nl/?url=i.ibb.co/Hp9b3W22/aov.png&output=webp',
+      'pubg mobile': 'https://wsrv.nl/?url=i.ibb.co/dHRnK51/pubg.png&output=webp',
+      'call of duty mobile': 'https://wsrv.nl/?url=i.ibb.co/R4BKs7rb/calduty.png&output=webp',
+      'genshin impact': 'https://wsrv.nl/?url=i.ibb.co/Y4t9THvQ/ganshin.png&output=webp',
+      'point blank': 'https://wsrv.nl/?url=i.ibb.co/B54bgFpJ/pbcash.png&output=webp',
+      'roblox': 'https://wsrv.nl/?url=i.ibb.co/Dg7fSXbr/robux.png&output=webp',
+      'blood strike': 'https://wsrv.nl/?url=i.ibb.co/dwJJgWz5/bloddanlife.png&output=webp',
+      'life after': 'https://wsrv.nl/?url=i.ibb.co/dwJJgWz5/bloddanlife.png&output=webp',
+      'lifeafter': 'https://wsrv.nl/?url=i.ibb.co/dwJJgWz5/bloddanlife.png&output=webp',
+      'honor of kings': 'https://wsrv.nl/?url=i.ibb.co/gZVghhc0/hok.png&output=webp',
+      'hok': 'https://wsrv.nl/?url=i.ibb.co/gZVghhc0/hok.png&output=webp',
+    };
+
+    if (
+      curItem.c !== 'pulsa' &&
+      curItem.c !== 'voucher' &&
+      curItem.c !== 'vocer' &&
+      curItem.c !== 'tv'
+    ) {
+      const namaGameAktif = String(
+        (curItem && (curItem.n || curItem.game || curItem.g)) || ''
+      )
+        .trim()
+        .toLowerCase();
+
+      const urlIkonKhusus = ikonGameKhusus[namaGameAktif];
+
+      if (urlIkonKhusus) {
+        ikon = `<img src="${urlIkonKhusus}" alt="" style="width:24px;height:24px;object-fit:contain;vertical-align:middle;display:inline-block">`;
+      } else {
+        ikon = isPass ? '🎟️' : '💎';
+      }
+    }
+
+    let populerSkus = ['MLBBWP1', 'MLBB28', 'MLBB88', 'MLBB284'];
+    let isPopuler = populerSkus.includes(kodeSku);
+
+    let htmlPopuler = isPopuler ? `<span class="p-badge">POPULER</span>` : '';
+    let htmlCoret = hemat > 0 ? `<span class="p-coret">${teksCoret}</span>` : '';
+    let htmlHemat = hemat > 0 ? `<div class="p-hemat" style="background:#EAB308;color:#422006;border-color:#CA8A04">🔥 Hemat Rp ${hemat.toLocaleString('id-ID')}</div>` : '';
+
+    lp.innerHTML += `
+      <div class="produk" data-pi="${pi}" onclick="tambahKeranjang(${pi})">
+        ${htmlPopuler}
+        <div class="p-body">
+          <div class="p-nama">${namaBersih}</div>
+          <div class="p-harga-wrap">
+<div class="p-harga"><span>${ikon}</span><b>${p[1]}</b></div>
+            ${htmlCoret}
+          </div>
+        </div>
+        ${htmlHemat}
+      </div>
+    `;
+  });
+
+  if (daftarSekat.length > 1) {
+    bar.style.display = 'flex';
+    daftarSekat.forEach((nama, idx) => {
+      let btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sekat-kapsul-btn' + (idx === 0 ? ' on' : '');
+      btn.textContent = nama;
+      btn.onclick = () => {
+        bar.querySelectorAll('.sekat-kapsul-btn').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        let target = lp.querySelector(`.sekat-nominal[data-sekat-idx="${idx}"]`);
+        if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      };
+      bar.appendChild(btn);
+    });
+  } else {
+    bar.style.display = 'none';
+  }
+}
+
+function tambahKeranjang(pi) {
+  document.querySelectorAll('#listProduk .produk').forEach(el => el.classList.remove('selected'));
+  const cardEl = document.querySelector(`#listProduk .produk[data-pi="${pi}"]`);
+  if (cardEl) cardEl.classList.add('selected');
+
+  let p = curItem.p[pi];
+  let parsed = typeof pisahKodeItem === 'function' ? pisahKodeItem(p[0]) : { code: '', label: p[0] };
+  let kodeBersih = parsed.code ? parsed.code.replace(/^\[|\]$/g, '') : '';
+  let key = curItem.n + '|' + p[0];
+  cart = [{
+    key: key,
+    kode: kodeBersih,
+    kodeRaw: parsed.code,
+    nama: curItem.n + ' - ' + parsed.label,
+    namaRaw: curItem.n + ' - ' + p[0],
+    harga: toNum(p[1]),
+    qty: 1
+  }];
+  renderCart();
+}
+
+function renderCart(){
+  let cl = document.getElementById('cartList');
+  cl.innerHTML = '';
+  let total = 0;
+  cart.forEach((c, i) => {
+    c.qty = 1;
+    total += c.harga;
+    cl.innerHTML += `<div class="cart-item"><div><div style="font-weight:600">${c.nama}</div><b style="color:#111827">${fmt(c.harga)}</b></div><div class="cart-qty"><button onclick="hapusCart(${i})">✕</button></div></div>`;
+  });
+  document.getElementById('cartEmpty').style.display = cart.length ? 'none' : 'block';
+  document.getElementById('cartTotal').innerText = fmt(total);
+}
+
+function cartQty(i,d){
+  if(cart[i]){ cart[i].qty = 1; renderCart(); }
+}
+
+function hapusCart(i){
+  cart.splice(i, 1);
+  document.querySelectorAll('#listProduk .produk').forEach(el => el.classList.remove('selected'));
+  renderCart();
+}
+
+function tutup(){
+  document.getElementById('detail').style.display = 'none';
+  document.getElementById('bottomBar').style.display = 'none';
+}
+
+function resetKeBeranda(el) {
+  if (typeof cart !== 'undefined') {
+    if (Array.isArray(cart)) cart.length = 0;
+    else cart = [];
+  }
+  if (typeof tmpQty !== 'undefined') tmpQty = {};
+  if (typeof curItem !== 'undefined') curItem = null;
+
+  ['inNama', 'inHP', 'inID'].forEach(id => {
+    const input = document.getElementById(id);
+    if (input) input.value = '';
+  });
+
+  if (typeof tutup === 'function') {
+    tutup();
+  }
+
+  if (el) {
+    const modal = el.closest('.modal, .popup, [role="dialog"]') || el.parentElement;
+    if (modal && modal !== document.body && getComputedStyle(modal).display !== 'none') {
+      modal.style.display = 'none';
+    }
+  }
+
+  if (typeof renderCart === 'function') {
+    renderCart();
+  }
+
+  document.body.style.overflow = '';
+  document.documentElement.style.overflow = '';
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  const isPreviewEditor =
+    window.self !== window.top ||
+    window.location.protocol === 'blob:' ||
+    window.location.protocol === 'about:';
+
+  try {
+    if (isPreviewEditor) {
+      window.location.reload();
+    } else {
+      const cleanUrl = window.location.origin + window.location.pathname;
+      window.location.replace(cleanUrl);
+    }
+  } catch (err) {
+    window.location.reload();
+  }
+}
+
+function ambilKodeOrder() {
+  if (typeof kodeOrder !== 'undefined' && kodeOrder) return String(kodeOrder).trim().toUpperCase();
+  if (window._kodeOrderAktif) return window._kodeOrderAktif;
+  const acak = 'PS-' + Math.floor(1000 + Math.random() * 9000);
+  window._kodeOrderAktif = acak;
+  return acak;
+}
+
+function tampilQR() {
+  if (!cart.length) {
+    alert('Keranjang masih kosong! Klik card produk dulu');
+    return;
+  }
+  const elID = document.getElementById('inID');
+  if (!elID || !elID.value.trim()) {
+    alert(curItem.c === 'voucher' ? 'Isi No WA dulu!' : curItem.c === 'pulsa' ? 'Isi Nomor Tujuan dulu!' : 'Isi ID Game dulu!');
+    return;
+  }
+
+  let total = cart.reduce((a, c) => a + c.harga * c.qty, 0);
+  let kode = ambilKodeOrder();
+  let namaGame = (typeof curItem !== 'undefined' && (curItem.n || curItem.nama || curItem.title || curItem.game)) ? (curItem.n || curItem.nama || curItem.title || curItem.game) : 'Produk';
+  let itemList = cart.map(c => c.nama + ' x' + c.qty).join(', ');
+  let tujuanID = elID.value.trim();
+
+  if (typeof simpanDetailOrder === 'function') {
+    simpanDetailOrder(kode, {
+      game: namaGame,
+      nominal: itemList,
+      tujuan: tujuanID,
+      harga: fmt(total)
+    });
+  }
+
+  document.getElementById('qrNominal').innerText = itemList;
+  document.getElementById('qrTotal').innerText = fmt(total);
+  document.getElementById('bottomBar').style.display = 'none';
+
+  const qrArea = document.getElementById('qrArea');
+  const detail = document.getElementById('detail');
+  const checkoutBox = document.getElementById('checkoutBox');
+  const bottomBar = document.getElementById('bottomBar');
+
+  const diDesktop = checkoutBox && window.innerWidth >= 768;
+
+  if (diDesktop) {
+    if (bottomBar) bottomBar.style.display = 'none';
+    if (qrArea && checkoutBox) {
+      checkoutBox.appendChild(qrArea);
+      qrArea.style.display = 'block';
+    }
+  } else {
+    if (bottomBar) bottomBar.style.display = 'none';
+    if (qrArea && checkoutBox) checkoutBox.appendChild(qrArea);
+    if (qrArea) qrArea.style.display = 'block';
+
+    // LANGSUNG MUNCUL DI ATAS, TANPA NGEROL
+    var box = detail ? detail.querySelector('.box') : null;
+    if (box && checkoutBox) box.prepend(checkoutBox);
+    if (detail) detail.scrollTop = 0;
+  }
+}
+
+const BOT_TOKEN = "9244710616:AAHODhHuu0i8hFkdyxkKje2leKzQpt2IPfI";
+const CHAT_ID = "1368503663";
+const SIM_STORAGE_KEY = 'pixel_gaming_orders_v1';
+
+function bacaOrdersStorage() {
+  try {
+    const raw = localStorage.getItem(SIM_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function simpanOrdersStorage(list) {
+  try {
+    localStorage.setItem(SIM_STORAGE_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+
+function upsertOrderStorage(orderObj) {
+  const list = bacaOrdersStorage();
+  const idx = list.findIndex((item) => item.order === orderObj.order);
+  if (idx >= 0) {
+    list[idx] = { ...list[idx], ...orderObj };
+  } else {
+    list.unshift(orderObj);
+  }
+  simpanOrdersStorage(list);
+}
+
+function escHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function formatItemTelegram(c) {
+  let teks = String(c.nama ?? '').trim();
+  const qty = escHtml(c.qty);
+  const hargaFmt = escHtml(fmt(c.harga * c.qty));
+
+  function pecahBaris(teksItem, kodeOverride = '') {
+    let kode = kodeOverride ? String(kodeOverride).trim() : '';
+    let sisa = String(teksItem || '').trim();
+
+    if (!kode) {
+      const matchBracket = sisa.match(/^\[([A-Za-z0-9_-]+)\]\s*(.*)$/);
+      if (matchBracket) {
+        kode = matchBracket[1].trim();
+        sisa = matchBracket[2].trim();
+      }
+    }
+
+    const parts = sisa.split(' - ');
+    let baris1 = '';
+    let baris2 = '';
+    let baris3 = '';
+
+    if (parts.length >= 2) {
+      baris1 = parts[0].trim();
+      baris2 = parts.slice(1).join(' - ').trim();
+      baris3 = `${baris2} x${qty} = ${hargaFmt}`;
+    } else {
+      baris2 = sisa;
+      baris3 = `${baris2} x${qty} = ${hargaFmt}`;
+    }
+
+    const hasil = [];
+    if (kode) hasil.push(`<code>${escHtml(kode)}</code>`);
+    if (baris1) hasil.push(escHtml(baris1));
+    hasil.push(escHtml(baris3));
+
+    return hasil.join('\n');
+  }
+
+  if (c.kode) {
+    const kodeClean = String(c.kode).trim();
+    const escapedKode = kodeClean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regexKode = new RegExp(`^${escapedKode}\\s*-\\s*|\\s*-\\s*${escapedKode}\\s*-\\s*|\\b${escapedKode}\\b`);
+    if (regexKode.test(teks)) {
+      teks = teks.replace(regexKode, '').trim();
+    }
+    return pecahBaris(teks, kodeClean);
+  }
+
+  const matchBracket = teks.match(/\[([A-Za-z0-9_-]+)\]/);
+  if (matchBracket) {
+    const kodeInside = matchBracket[1];
+    const bersih = teks.replace(`[${kodeInside}]`, '').trim();
+    return pecahBaris(bersih, kodeInside);
+  }
+
+  const segments = teks.split(' - ');
+  if (segments.length >= 3) {
+    const kategori = segments[0].trim();
+    const kodeTengah = segments[1].trim();
+    const sisaNama = segments.slice(2).join(' - ').trim();
+    return [
+      `<code>${escHtml(kodeTengah)}</code>`,
+      escHtml(kategori),
+      `${escHtml(sisaNama)} x${qty} = ${hargaFmt}`
+    ].join('\n');
+  }
+
+  if (segments.length === 2) {
+    const kodeDepan = segments[0].trim();
+    const namaItem = segments[1].trim();
+    return [
+      `<code>${escHtml(kodeDepan)}</code>`,
+      `${escHtml(namaItem)} x${qty} = ${hargaFmt}`
+    ].join('\n');
+  }
+
+  return `${escHtml(teks)} x${qty} = ${hargaFmt}`;
+}
+
+let sedangKirimOrder = false;
+
+function ringkasSatuItemDiproses(c) {
+  const qty = Number(c.qty || 1);
+  const hargaNum = Number(String(c.harga || 0).replace(/\D/g, '')) || 0;
+  const hargaFmt = typeof fmt === 'function' ? fmt(hargaNum * qty) : `Rp ${(hargaNum * qty).toLocaleString('id-ID')}`;
+  const rawNama = String(c.nama ?? c.namaRaw ?? '').trim();
+
+  let kode = c.kode ? String(c.kode).trim() : '';
+  let sisa = rawNama;
+
+  if (!kode) {
+    const mBracket = sisa.match(/^\[([^\]]+)\]\s*(.+)$/);
+    const mDash = !mBracket ? sisa.match(/^([A-Za-z0-9_-]{2,20})\s*-\s+(.+)$/) : null;
+    if (mBracket) {
+      kode = mBracket[1].trim();
+      sisa = mBracket[2].trim();
+    } else if (mDash) {
+      kode = mDash[1].trim();
+      sisa = mDash[2].trim();
+    }
+  } else {
+    const esc = kode.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    sisa = sisa.replace(new RegExp(`^\\[${esc}\\]\\s*|^${esc}\\s*-\\s*`, 'i'), '').trim();
+  }
+
+  const parts = sisa.split(' - ');
+  const namaItem = parts.length >= 2 ? parts.slice(1).join(' - ').trim() : sisa;
+
+  const bagian = [];
+  if (kode) bagian.push(kode);
+  bagian.push(`${namaItem || 'Item'}x${qty}`);
+  bagian.push(hargaFmt);
+
+  return bagian.join(' - ');
+}
+
+async function kirimEmail() {
+  if (sedangKirimOrder) return;
+  if (!Array.isArray(cart) || cart.length === 0) {
+    alert('Keranjang masih kosong.');
+    return;
+  }
+  sedangKirimOrder = true;
+  const btnKonfirmasi = document.getElementById('btnKonfirmasiBayar');
+  if (btnKonfirmasi) {
+    btnKonfirmasi.disabled = true;
+    btnKonfirmasi.dataset.teksAsli = btnKonfirmasi.textContent;
+    btnKonfirmasi.textContent = 'MENGIRIM...';
+    btnKonfirmasi.style.opacity = '0.6';
+    btnKonfirmasi.style.cursor = 'not-allowed';
+  }
+
+  try {
+    let idEl = document.getElementById('inID');
+    let id = idEl ? idEl.value.trim() : '';
+    let lblID = document.getElementById('lblID')?.innerText.trim() || 'ID Game';
+    let isi = cart.map(formatItemTelegram).join('\n');
+    let total = cart.reduce((a, c) => a + c.harga * c.qty, 0);
+    let kode = 'PS-' + Math.floor(1000 + Math.random() * 9000);
+    let detail = `${escHtml(lblID)}: <code>${escHtml(id)}</code>`;
+
+    let zoneEl = document.getElementById('inHP');
+    let zone = zoneEl && zoneEl.offsetParent !== null ? zoneEl.value.trim() : '';
+    let lblZone = document.getElementById('lblHP')?.innerText.trim() || 'Zone ID';
+    if (zone) detail += `\n${escHtml(lblZone)}: <code>${escHtml(zone)}</code>`;
+
+    let body =
+      `<b>Order Baru ${escHtml(kode)}</b>\n` +
+      `${isi}\n` +
+      `Total: <b>${escHtml(fmt(total))}</b>\n` +
+      `${detail}\n` +
+      `Status: ⏳ Belum Diproses`;
+
+    const ringkasItems = cart
+      .map((c) => `${c.kode || c.id || c.nama || 'ITEM'}x${c.qty || 1}`)
+      .join(',');
+
+    const rincianDiproses = cart.map(ringkasSatuItemDiproses).join('\n');
+
+    const baseUrl = 'https://stokcoceh4355-netizen.github.io/pixel-gaming/';
+    const buatSimUrl = (msgId = '') =>
+      `${baseUrl}?sim=1` +
+      `&order=${encodeURIComponent(kode)}` +
+      `&msg_id=${encodeURIComponent(msgId)}` +
+      `&id=${encodeURIComponent(id)}` +
+      `&zone=${encodeURIComponent(zone)}` +
+      `&total=${encodeURIComponent(total)}` +
+      `&items=${encodeURIComponent(ringkasItems)}` +
+      `&rincian=${encodeURIComponent(rincianDiproses)}`;
+
+    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text: body,
+        parse_mode: 'HTML',
+        reply_markup: {
+          inline_keyboard: [
+            [
+              {
+                text: '⚡ Proses Order',
+                url: buatSimUrl('')
+              }
+            ]
+          ]
+        }
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.description || 'Gagal mengirim ke Telegram');
+    }
+
+    const msgId = data.result?.message_id ?? '';
+    if (msgId) {
+      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/editMessageReplyMarkup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          message_id: msgId,
+          reply_markup: {
+            inline_keyboard: [
+              [
+                {
+                  text: '⚡ Proses Order',
+                  url: buatSimUrl(msgId)
+                }
+              ]
+            ]
+          }
+        })
+      });
+    }
+
+    upsertOrderStorage({
+      order: kode,
+      msg_id: msgId,
+      id,
+      zone,
+      total,
+      items: ringkasItems,
+      rincian: rincianDiproses,
+      status: 'Belum Diproses',
+      updatedAt: new Date().toISOString()
+    });
+
+    if (btnKonfirmasi) {
+      btnKonfirmasi.disabled = true;
+      btnKonfirmasi.textContent = 'SUDAH TERKIRIM ✓';
+      btnKonfirmasi.style.opacity = '0.85';
+      btnKonfirmasi.style.cursor = 'not-allowed';
+    }
+
+    alert('Order terkirim! Kode: ' + kode);
+  } catch (err) {
+    console.error(err);
+    if (btnKonfirmasi) {
+      btnKonfirmasi.disabled = false;
+      if (btnKonfirmasi.dataset.teksAsli) btnKonfirmasi.textContent = btnKonfirmasi.dataset.teksAsli;
+      btnKonfirmasi.style.opacity = '1';
+      btnKonfirmasi.style.cursor = 'pointer';
+    }
+    alert('Gagal kirim Telegram: ' + (err?.message || err));
+  } finally {
+    sedangKirimOrder = false;
+  }
+}
+
+async function prosesOrderDariUrl() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('sim') !== '1') return;
+
+  const orderKode = params.get('order') || '-';
+  const msgId = params.get('msg_id') || '';
+  const idTujuan = params.get('id') || '';
+  const zoneTujuan = params.get('zone') || '';
+  const totalParam = params.get('total');
+  const itemsParam = params.get('items');
+  const rincianParam = params.get('rincian');
+
+  const tersimpan = bacaOrdersStorage().find((o) => o.order === orderKode) || {};
+  const idFinal = idTujuan || tersimpan.id || '';
+  const zoneFinal = zoneTujuan || tersimpan.zone || '';
+  const totalFinal = totalParam !== null ? Number(totalParam || 0) : Number(tersimpan.total || 0);
+  const itemsFinal = itemsParam || tersimpan.items || '-';
+  const rincianFinal = rincianParam || tersimpan.rincian || '';
+  const msgIdFinal = msgId || tersimpan.msg_id || '';
+
+  const statusText = 'Pesanan sudah di proses';
+
+  upsertOrderStorage({
+    order: orderKode,
+    msg_id: msgIdFinal,
+    id: idFinal,
+    zone: zoneFinal,
+    total: totalFinal,
+    items: itemsFinal,
+    rincian: rincianFinal,
+    status: statusText,
+    processedAt: new Date().toISOString()
+  });
+
+  let detailUpdate = idFinal ? `ID Game: <code>${escHtml(idFinal)}</code>` : '';
+  if (zoneFinal) {
+    detailUpdate += `${detailUpdate ? '\n' : ''}Zone ID: <code>${escHtml(zoneFinal)}</code>`;
+  }
+
+  const blokItemDiproses = rincianFinal
+    ? `Item: <code>${escHtml(rincianFinal)}</code>`
+    : `Item: <code>${escHtml(itemsFinal)}</code>`;
+
+  const teksDiproses =
+    `<b>Order ${escHtml(orderKode)}</b>\n` +
+    `${blokItemDiproses}\n` +
+    `Total: <b>${escHtml(typeof fmt === 'function' ? fmt(totalFinal) : totalFinal)}</b>\n` +
+    `${detailUpdate ? detailUpdate + '\n' : ''}` +
+    `Status: ✅ ${statusText}`;
+
+  if (msgIdFinal && typeof BOT_TOKEN !== 'undefined' && BOT_TOKEN && typeof CHAT_ID !== 'undefined' && CHAT_ID) {
+    try {
+      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/editMessageText`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          message_id: Number(msgIdFinal),
+          text: teksDiproses,
+          parse_mode: 'HTML',
+          reply_markup: { inline_keyboard: [] }
+        })
+      });
+    } catch (err) {
+      console.error('Gagal mengedit pesan Telegram:', err);
+    }
+  }
+
+  alert(`Order ${orderKode}: ${statusText}`);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', prosesOrderDariUrl);
+} else {
+  prosesOrderDariUrl();
+}
+
+function tampilDetail() {
+  let nama=document.getElementById('inNama').value;
+  let hp=document.getElementById('inHP') ? document.getElementById('inHP').value : '';
+  let id=document.getElementById('inID') ? document.getElementById('inID').value : '';
+  let lblHP=document.getElementById('lblHP') ? document.getElementById('lblHP').innerText : 'No HP';
+  let lblID=document.getElementById('lblID') ? document.getElementById('lblID').innerText : 'ID Game';
+  let isiHtml=cart.map(c=>c.nama+' x'+c.qty+' = '+fmt(c.harga*c.qty)).join('<br>');
+  let total=cart.reduce((a,c)=>a+c.harga*c.qty,0);
+  let html='';
+  if(nama) html+='<b>Nama:</b> '+nama+'<br>';
+  let hpShow=document.getElementById('inHP');
+  let hpHidden=hpShow && (hpShow.style.display==='none' || hpShow.offsetParent===null);
+  if(!hpHidden && hp!==''){ html+='<b>'+lblHP+':</b> '+hp+'<br>'; }
+  let idShow=document.getElementById('inID');
+  let idHidden=idShow && (idShow.style.display==='none' || idShow.offsetParent===null);
+  if(!idHidden && id!==''){ html+='<b>'+lblID+':</b> '+id+'<br>'; }
+  html+='<b>Pesanan:</b><br>'+isiHtml+'<br><b>Total:</b> '+fmt(total)+'<br><b>Status:</b> Menunggu Antrian';
+  document.getElementById('isi-detail-pesanan').innerHTML=html;
+  document.getElementById('detail-pesanan').style.display='block';
+}
+
+(function(){
+  const slides = document.getElementById("slides");
+  const total = slides ? slides.querySelectorAll(".slide").length : 0;
+  const dots = document.querySelectorAll("#dots span");
+  let i = 0;
+  if (!slides || total <= 1) return;
+  function keSlide(n){
+    i = (n + total) % total;
+    slides.style.transform = "translateX(-" + (i * 100) + "%)";
+    dots.forEach((d, idx) => d.classList.toggle("on", idx === i));
+  }
+  dots.forEach((d, idx) => {
+    d.style.cursor = "pointer";
+    d.onclick = () => keSlide(idx);
+  });
+  setInterval(() => keSlide(i + 1), 3500);
+})();
+
+function pisahKodeItem(rawText) {
+  const str = String(rawText || '').trim();
+  const matchBracket = str.match(/^(\[[^\]]+\])\s*(.*)$/);
+  if (matchBracket) {
+    return {
+      code: matchBracket[1],
+      label: matchBracket[2].trim()
+    };
+  }
+  const matchDash = str.match(/^([A-Za-z0-9_-]{2,20})\s*-\s+(.+)$/);
+  if (matchDash) {
+    return {
+      code: `[${matchDash[1]}]`,
+      label: matchDash[2].trim()
+    };
+  }
+  return {
+    code: '',
+    label: str
+  };
+}
+
+renderGrid();
+renderCart();
+</script>
+</body>
+</html>
