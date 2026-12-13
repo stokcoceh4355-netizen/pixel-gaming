@@ -321,19 +321,57 @@ label{font-size:13px;font-weight:700;color:#1E293B;display:block;margin-top:12px
   <div class="grid-all" id="grid"></div>
   <div id="loadMoreWrap" class="lainnya-wrap"></div>
 
-  <!-- 6. ULASAN TRANSAKSI (GAYA PROMO & NEWS) -->
-  <div class="section-card" id="promoNewsSection">
-    <div class="section-hdr">
-      <div class="section-title">
-        <div class="section-icon">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
-        </div>
-        <span>Ulasan &amp; Transaksi Terbaru</span>
+<!-- 6. PROMO & NEWS - PIXEL GAMING -->
+<div class="section-card" id="list-berita">
+  <div class="section-hdr">
+    <div class="section-title">
+      <div class="section-icon">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
       </div>
-      <span class="section-more" onclick="bukaSemuaUlasan()">Lihat Semua ›</span>
+      <span>Promo & News</span>
     </div>
-    <div class="news-scroll" id="txReviewList"></div>
+    <span class="section-more">Lihat Semua ›</span>
   </div>
+
+  <!-- ====== PENANDA BERITA 1 - GANTI DI SINI KALO ADA BERITA BARU ====== -->
+  <div onclick="event.preventDefault(); event.stopPropagation(); bukaBerita('berita-1'); return false;" style="border-radius:14px;overflow:hidden;background:#F8F7FF;margin-bottom:12px;cursor:pointer">
+    <img src="https://files.catbox.moe/hv5if5.jpg" style="width:100%;height:160px;object-fit:cover;display:block">
+    <div style="padding:12px">
+<b style="font-size:14.5px;line-height:1.4;display:block"> Bigetron Vitality Juara MPL Season 18, Tumbangkan NAVI 4-3 di Grand Final!</b>
+      <p style="font-size:12.5px;color:#64748B;margin-top:6px">🕒 Baca selengkapnya</p>
+    </div>
+  </div>
+  <!-- ====== AKHIR BERITA 1 ====== -->
+
+</div>
+
+<!-- === ISI DALEM BERITA 1 === -->
+<div id="berita-1" class="section-card" style="display:none">
+  <div onclick="event.preventDefault(); event.stopPropagation(); tutupBerita(); return false;" style="cursor:pointer;font-size:14px;color:#7C3AED;font-weight:600">< Kembali</div>
+  <img src="https://files.catbox.moe/hv5if5.jpg" style="width:100%;border-radius:14px;margin-top:12px;display:block">
+<h2 style="font-size:20px;line-height:1.3"> Bigetron Vitality Juara MPL Season 18, Tumbangkan NAVI 4-3 di Grand Final!</h2>
+  <p style="color:#888;font-size:13px">📅 09 Nov 2026</p>
+  <p style="line-height:1.7;font-size:15px">PIXEL GAMING - Halo Sobat Gamers! Panggung esports Mobile Legends Indonesia baru saja menuntaskan musim terbarunya dengan hasil yang luar biasa. Ajang MPL ID Season 18 resmi berakhir lewat kemenangan dramatis dari sang robot merah.<br><br>Lewat pertarungan panjang di partai puncak, Bigetron Vitality resmi Menjuarai MPL Season 18 setelah sukses membungkam perlawanan sengit NAVI dengan skor tipis 4-3!<br><br>Buat Sobat yang kemarin sempat ketinggalan pertandingannya, yuk simak rangkuman singkat jalannya Grand Final semalam!</p>
+  <h3>Duel Sengit Sampai Game Ketujuh</h3>
+  <p style="line-height:1.7;font-size:15px">Laga penentuan gelar juara musim ini benar-benar menyajikan tontonan yang menegangkan. Kedua tim sama-sama menampilkan performa terbaik dan saling balas poin sejak game pertama dimulai.<br><br>NAVI sempat memberikan tekanan hebat dan membuat pendukung Bigetron deg-degan berkat eksekusi strategi yang sangat disiplin. Namun, anak-anak Bigetron mampu bangkit di saat-saat krusial.<br><br>Memasuki game ketujuh sebagai penentu, Bigetron tampil jauh lebih rapi. Rotasi objektif, penguasaan lord yang pas, serta teamfight yang matang membawa mereka mengunci kemenangan sekaligus memastikan trofi MPL ID Season 18 jatuh ke tangan mereka.</p>
+  <h3>Perjalanan Konsisten Sepanjang Musim</h3>
+  <p style="line-height:1.7;font-size:15px">Gelar juara ini tentu buah dari kerja keras tim sepanjang musim. Sejak fase regular season hingga playoff, Bigetron menunjukkan konsistensi permainan yang stabil.<br><br><b>Komposisi Roster Solid:</b> Perpaduan pemain senior dan talenta baru mampu meracik strategi yang sulit ditebak lawan.<br><b>Mental Juara:</b> Sempat menemui beberapa kendala di tengah musim, mereka berhasil melakukan evaluasi dan tampil dominan di babak akhir.<br><b>Dukungan Fans:</b> Sorotan positif dari Bigetroopers juga ikut membakar semangat para pemain di atas panggung.<br><br>Kemenangan ini sekaligus mengukuhkan posisi Bigetron sebagai salah satu tim esports paling diperhitungkan di Indonesia.<br><br><b>Mau push rank kayak pro player Bigetron? Top up diamond murah & cepet di PIXEL GAMING aja, proses otomatis 24 jam!</b></p>
+</div>
+
+<script>
+function bukaBerita(id){
+  document.getElementById('list-berita').style.display='none';
+  var el = document.getElementById(id);
+  el.style.display='block';
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function tutupBerita(){
+  document.getElementById('berita-1').style.display='none';
+  var el = document.getElementById('list-berita');
+  el.style.display='block';
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
 
   <!-- 7. KEUNGGULAN LAYANAN 2x2 -->
   <div class="section-card">
