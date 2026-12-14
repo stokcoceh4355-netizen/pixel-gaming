@@ -338,6 +338,15 @@ label{font-size:13px;font-weight:700;color:#1E293B;display:block;margin-top:12px
   </div>
   <!-- ====== AKHIR BERITA 1 ====== -->
 
+  <!-- ====== PENANDA BERITA 2 - WEC 2026 ====== -->
+  <div onclick="event.preventDefault(); event.stopPropagation(); bukaBerita('berita-2'); return false;" style="border-radius:14px;overflow:hidden;background:#F8F7FF;margin-bottom:12px;cursor:pointer">
+<img src="https://files.catbox.moe/eita6s.jpg" style="width:100%;height:160px;object-fit:cover;display:block">
+    <div style="padding:12px">
+<b style="font-size:14.5px;line-height:1.4;display:block"> Timnas Esports Indonesia Bidik Juara Umum WEC 2026!</b>
+      <p style="font-size:12.5px;color:#64748B;margin-top:6px">🕒 Baca selengkapnya</p>
+    </div>
+  </div>
+  <!-- ====== AKHIR BERITA 2 ====== -->
 </div>
 
 <!-- === ISI DALEM BERITA 1 === -->
@@ -352,7 +361,19 @@ label{font-size:13px;font-weight:700;color:#1E293B;display:block;margin-top:12px
   <h3>Perjalanan Konsisten Sepanjang Musim</h3>
   <p style="line-height:1.7;font-size:15px">Gelar juara ini tentu buah dari kerja keras tim sepanjang musim. Sejak fase regular season hingga playoff, Bigetron menunjukkan konsistensi permainan yang stabil.<br><br><b>Komposisi Roster Solid:</b> Perpaduan pemain senior dan talenta baru mampu meracik strategi yang sulit ditebak lawan.<br><b>Mental Juara:</b> Sempat menemui beberapa kendala di tengah musim, mereka berhasil melakukan evaluasi dan tampil dominan di babak akhir.<br><b>Dukungan Fans:</b> Sorotan positif dari Bigetroopers juga ikut membakar semangat para pemain di atas panggung.<br><br>Kemenangan ini sekaligus mengukuhkan posisi Bigetron sebagai salah satu tim esports paling diperhitungkan di Indonesia.<br><br><b>Mau push rank kayak pro player Bigetron? Top up diamond murah & cepet di TOKOGACHA aja, proses otomatis 24 jam!</b></p>
 </div>
-
+<!-- === ISI DALEM BERITA 2 === -->
+<div id="berita-2" class="section-card" style="display:none">
+  <div onclick="event.preventDefault(); event.stopPropagation(); tutupBerita(); return false;" style="cursor:pointer;font-size:14px;color:#7C3AED;font-weight:600">< Kembali</div>
+  <img src="https://files.catbox.moe/eita6s.jpg" style="width:100%;border-radius:14px;margin-top:12px;display:block">
+<h2 style="font-size:20px;line-height:1.3"> Timnas Esports Indonesia Bidik Juara Umum WEC 2026!</h2>
+  <p style="color:#888;font-size:13px">📅 14 Dec 2026</p>
+  <p style="line-height:1.7;font-size:15px">TOKOGACHA - Halo Sobat Gamers! Kabar bangga datang dari Timnas Esports Indonesia. Skuad Merah Putih resmi membidik gelar juara umum di ajang International Esports Federation (IESF) World Esports Championship (WEC) 2026!<br><br>Turnamen ini bakal digelar di Indonesia Convention Exhibition (ICE) BSD City, Tangerang, pada 15-20 Desember 2026. Total ada 400+ atlet dari sekitar 100 negara yang bakal rebutan total hadiah 500.000 dolar AS!</p>
+  <h3>Target Ulangi Sukses Bali & Riyadh</h3>
+  <p style="line-height:1.7;font-size:15px">Target juara umum ini bukan tanpa alasan. Indonesia sebelumnya sudah pernah jadi juara umum di WEC 2022 Bali dan WEC 2024 Riyadh.<br><br>Di Bali, Indonesia meraih 3 emas dari Dota 2, eFootball, dan MLBB, plus 1 perunggu dari CS:GO Putri. Di Riyadh, gelar dipertahankan lewat emas MLBB Putri dan perunggu MLBB Putra.<br><br>Pelatih Timnas, Muslih Wahyudi Rahman atau Fayad, optimis bisa mengulang sejarah itu. "Target minimal adalah mengulang apa yang terjadi di Bali (dan Riyadh). Kalau bicara kekuatan dengan seluruh potensi atlet yang ada, seharusnya kita sangat kuat di semua nomor," ujar Fayad.</p>
+  <h3> MLBB Putri Jadi Tumpuan Utama</h3>
+  <p style="line-height:1.7;font-size:15px">Untuk edisi 2026, tim pelatih menyebut nomor MLBB Putri kembali jadi tumpuan utama dengan proyeksi peluang menang di atas 70%. Sementara MLBB Putra juga punya daya saing tinggi dengan peluang di atas 50%.<br><br>Proyeksi ini disusun lewat pemetaan data, pelatnas, dan evaluasi menyeluruh performa atlet.<br><br><b>Komposisi Roster:</b> Di eFootball, peraih emas WEC 2022 Elga Cahya Putra kembali dipanggil, dipadukan dengan Rizky Faidan dan Rommy Hadiwijaya. Di PUBG Mobile, tim pelatih memprioritaskan pemain yang pernah tembus grand final internasional. Di CS2, seleksi dilakukan lewat long list atlet binaan pelatnas.<br><br><b>Dukung Timnas sampai jadi juara umum! Sambil nonton, jangan lupa top up diamond murah & cepet di TOKOGACHA aja, proses otomatis 24 jam!</b></p>
+  <p style="color:#888;font-size:12px;margin-top:12px">Sumber: tirto.id</p>
+</div>
 <script>
 function bukaBerita(id){
   document.getElementById('list-berita').style.display='none';
@@ -362,6 +383,7 @@ function bukaBerita(id){
 }
 function tutupBerita(){
   document.getElementById('berita-1').style.display='none';
+  document.getElementById('berita-2').style.display='none';
   var el = document.getElementById('list-berita');
   el.style.display='block';
   el.scrollIntoView({behavior:'smooth', block:'start'});
