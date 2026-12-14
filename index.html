@@ -67,7 +67,7 @@ header{position:sticky;top:0;background:linear-gradient(135deg,#991B1B 0%,#DC262
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none;-ms-overflow-style:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{border:none;background:#FFFFFF;color:#334155;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(15,23,42,0.04);transition:all .15s ease}
-.tabs button.on{background:linear-gradient(135deg,#B91C1C 0%,#DC2626 60%,#EF4444 100%);color:#FFFFFF;font-weight:700;box-shadow:0 4px 10px rgba(220,38,38,0.24)}
+.tabs button.on{background:linear-gradient(135deg,#B91C1C 0%,#DC2626 60%,#EF4444 100%);color:#FDE047;font-weight:700;box-shadow:0 4px 10px rgba(220,38,38,0.24)}
 
 /* SEARCH BAR SELAMANYA TAMPIL DI BERANDA */
 .search-box{background:#FFFFFF;border-radius:14px;padding:4px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(15,23,42,0.04);margin-bottom:14px;border:1px solid transparent;transition:border-color .15s ease}
@@ -109,17 +109,6 @@ header{position:sticky;top:0;background:linear-gradient(135deg,#991B1B 0%,#DC262
 .news-body b{font-size:13px;color:#111827;display:block;line-height:1.35;margin-bottom:4px}
 .news-body p{font-size:11.5px;color:#475569;line-height:1.4;margin-bottom:6px}
 .news-meta{font-size:11px;color:#64748B;display:flex;align-items:center;justify-content:space-between}
-
-/* KARTU KEUNGGULAN 2x2 */
-.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.feature-box{background:#F8FAFC;border-radius:14px;padding:16px 12px;text-align:center}
-.feature-circle{width:42px;height:42px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:18px}
-.fc-green{background:#DCFCE7;color:#16A34A}
-.fc-purple{background:#FEE2E2;color:#DC2626}
-.fc-amber{background:#FEF3C7;color:#D97706}
-.fc-blue{background:#DBEAFE;color:#2563EB}
-.feature-box b{font-size:13.5px;color:#111827;display:block;margin-bottom:4px}
-.feature-box span{font-size:11.5px;color:#64748B;line-height:1.35;display:block}
 
 /* KARTU KEUNGGULAN 2x2 */
 .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1929,7 +1918,7 @@ function ensureSekatKapsulStyle() {
     .sekat-kapsul-bar{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin:0 0 8px;scrollbar-width:none;-ms-overflow-style:none}
     .sekat-kapsul-bar::-webkit-scrollbar{display:none}
     .sekat-kapsul-btn{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s ease}
-    .sekat-kapsul-btn.on{background:linear-gradient(135deg,#B91C1C 0%,#DC2626 60%,#EF4444 100%);border-color:#DC2626;color:#FFFFFF}
+    .sekat-kapsul-btn.on{background:linear-gradient(135deg,#B91C1C 0%,#DC2626 60%,#EF4444 100%);border-color:#DC2626;color:#FDE047}
   `;
   document.head.appendChild(st);
 }
