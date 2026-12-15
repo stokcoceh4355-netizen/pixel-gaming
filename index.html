@@ -192,6 +192,42 @@ label{font-size:13px;font-weight:700;color:#1E293B;display:block;margin-top:12px
 .detail-footer .f-item{background:#F8F9FB;border:1px solid #E5E7EB;border-radius:12px;padding:10px 4px;font-size:11px;color:#334155;line-height:1.4}
 .detail-footer .f-item b{display:block;font-size:15px;margin-bottom:2px}
 
+/* KHUSUS MOBILE SAAT MODE QRIS AKTIF (TIDAK MENGUBAH TAMPILAN DESKTOP 2 KOLOM) */
+@media (max-width:767px){
+  body.qr-mobile-open{overflow:hidden !important}
+  body.qr-mobile-open #detail{
+    overflow:hidden !important;
+    padding-bottom:0 !important;
+  }
+  body.qr-mobile-open #detail .box{
+    height:100dvh;
+    min-height:100dvh;
+    overflow:hidden !important;
+    padding:0 !important;
+    background:#FFFFFF;
+  }
+  body.qr-mobile-open #detail .box > *:not(#checkoutBox){
+    display:none !important;
+  }
+  body.qr-mobile-open #checkoutBox{
+    position:fixed !important;
+    inset:0 !important;
+    width:100% !important;
+    height:100dvh !important;
+    max-height:100dvh !important;
+    overflow-y:auto !important;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+    background:#FFFFFF;
+    padding:14px 16px 32px !important;
+    border-top:none !important;
+    z-index:500;
+  }
+  body.qr-mobile-open #qrArea{
+    margin-top:0 !important;
+  }
+}
+
 /* RESPONSIVE DESKTOP */
 @media (min-width:768px){
   .slider{width:100%;margin:0 0 12px;height:auto;aspect-ratio:16/9;max-width:100%;border-radius:16px}
@@ -1869,6 +1905,12 @@ function buka(idx) {
     hero.style.display = 'none';
   }
 
+  document.body.classList.remove('qr-mobile-open');
+  const boxEl = document.querySelector('#detail .box');
+  const chkEl = document.getElementById('checkoutBox');
+  if (boxEl && chkEl && chkEl.parentElement === boxEl) {
+    boxEl.appendChild(chkEl);
+  }
   document.getElementById('qrArea').style.display = 'none';
   document.getElementById('bottomBar').style.display = 'block';
   tampilProduk(curItem.p);
@@ -2090,6 +2132,7 @@ function hapusCart(i){
 }
 
 function tutup(){
+  document.body.classList.remove('qr-mobile-open');
   document.getElementById('detail').style.display = 'none';
   document.getElementById('bottomBar').style.display = 'none';
 }
@@ -2199,9 +2242,8 @@ function tampilQR() {
     if (qrArea && checkoutBox) checkoutBox.appendChild(qrArea);
     if (qrArea) qrArea.style.display = 'block';
 
-    // LANGSUNG MUNCUL DI ATAS, TANPA NGEROL
-    var box = detail ? detail.querySelector('.box') : null;
-    if (box && checkoutBox) box.prepend(checkoutBox);
+    document.body.classList.add('qr-mobile-open');
+    if (checkoutBox) checkoutBox.scrollTop = 0;
     if (detail) detail.scrollTop = 0;
   }
 }
