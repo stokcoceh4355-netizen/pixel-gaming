@@ -56,11 +56,12 @@ header{position:sticky;top:0;background:linear-gradient(135deg,#1A1740 0%,#26205
 .dots span.on{background:#312E81;width:18px;border-radius:999px}
 
 /* TOP SPENDER / LIVE NOTIF BAR */
-.spender-card{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border:1px solid #282459;border-radius:14px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 8px rgba(15,23,42,0.04);margin-bottom:14px;cursor:pointer}
+.spender-card{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border:1px solid #2E2E2E;border-radius:14px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 8px rgba(15,23,42,0.04);margin-bottom:14px;cursor:pointer;transition:border-color .15s ease}
+.spender-card:active{border-color:#282459}
 .spender-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
 .spender-badge{font-size:11px;font-weight:800;color:#FDE047;letter-spacing:.4px;white-space:nowrap;display:flex;align-items:center;gap:4px}
 .spender-text{font-size:12px;font-weight:600;color:#E2E8F0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.spender-link{font-size:12px;font-weight:700;color:#A5B4FC;white-space:nowrap;flex-shrink:0}
+.spender-link{font-size:12px;font-weight:700;color:#FDE047;white-space:nowrap;flex-shrink:0}
 
 /* SEKSI GAME POPULER */
 .populer-wrap{margin-bottom:14px;padding:12px 2px 14px;border-radius:0;background:transparent}
@@ -90,7 +91,8 @@ header{position:sticky;top:0;background:linear-gradient(135deg,#1A1740 0%,#26205
 .tabs button.on{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border-color:#6366F1;color:#FDE047;font-weight:700;box-shadow:0 4px 14px rgba(67,56,202,0.45)}
 
 /* SEARCH BAR SELAMANYA TAMPIL DI BERANDA */
-.search-box{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border-radius:14px;padding:4px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,0.3);margin-bottom:14px;border:1px solid #282459;transition:border-color .15s ease}
+.search-box{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border-radius:14px;padding:4px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,0.3);margin-bottom:14px;border:1px solid #2E2E2E;transition:border-color .15s ease}
+.search-box:active{border-color:#282459}
 .search-box:focus-within{border-color:#6366F1}
 .search-box svg{width:18px;height:18px;stroke:#9CA3AF;fill:none;stroke-width:2;flex-shrink:0}
 .search-box input{width:100%;border:none;outline:none;background:transparent;padding:10px 0;font-size:13.5px;color:#F8FAFC;margin:0}
@@ -107,12 +109,12 @@ header{position:sticky;top:0;background:linear-gradient(135deg,#1A1740 0%,#26205
 
 /* TOMBOL LIHAT SEMUA & CARI */
 .lainnya-wrap{display:flex;justify-content:center;margin:6px 0 18px}
-.btn-lainnya{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border-radius:14px;border:1px solid #282459;background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;color:#CBD5E1;font-weight:700;font-size:13.5px;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,0.04);transition:all .15s ease}
-.btn-lainnya:active{background:#3730A3;border-color:#6366F1;color:#FFFFFF}
+.btn-lainnya{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border-radius:14px;border:1px solid #2E2E2E;background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;color:#CBD5E1;font-weight:700;font-size:13.5px;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,0.04);transition:all .15s ease}
+.btn-lainnya:active{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border-color:#6366F1;box-shadow:0 0 12px rgba(99, 102, 241, 0.45);color:#FDE047}
 .btn-lainnya svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2}
 
 /* SEKSI PROMO & NEWS (ULASAN TRANSAKSI) */
-.section-card{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border:1px solid #262254;border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,0.35);margin-bottom:14px}
+.section-card{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border:1px solid #2E2E2E;border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,0.35);margin-bottom:14px}
 .section-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .section-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#F8FAFC}
 .section-icon{width:32px;height:32px;border-radius:9px;background:#231F54;color:#A5B4FC;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -149,12 +151,12 @@ header{position:sticky;top:0;background:linear-gradient(135deg,#1A1740 0%,#26205
 .pay-more{text-align:center;font-size:12px;color:#94A3B8;margin-top:12px;font-weight:500}
 
 /* FOOTER PUTIH */
-.footer-navy{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border-radius:18px;padding:24px 18px;text-align:center;color:#F8FAFC;margin-bottom:14px;box-shadow:0 4px 18px rgba(0,0,0,0.4);border:1px solid #282459}
+.footer-navy{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border-radius:18px;padding:24px 18px;text-align:center;color:#F8FAFC;margin-bottom:14px;box-shadow:0 4px 18px rgba(0,0,0,0.4);border:1px solid #2E2E2E}
 .footer-navy img{height:42px;width:auto;margin:0 auto 10px;display:block;object-fit:contain}
 .footer-navy p{font-size:12.5px;color:#94A3B8;line-height:1.5;max-width:520px;margin:0 auto 14px}
 .footer-nav-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
 .footer-nav-links a{color:#E0E7FF;background:#1E1B4B;border:1px solid #312E81;padding:10px 0;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
-.footer-copy{font-size:11px;color:#64748B;border-top:1px solid #262254;padding-top:12px}
+.footer-copy{font-size:11px;color:#64748B;border-top:1px solid #2E2E2E;padding-top:12px}
 
 /* FLOATING BANTUAN PILL */
 .fab-bantuan{position:fixed;right:14px;bottom:78px;z-index:95;background:linear-gradient(135deg,#1E1B4B 0%,#4338CA 100%);color:#FFFFFF;border:none;border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(30,27,75,0.36);cursor:pointer;text-decoration:none}
@@ -188,29 +190,29 @@ label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px
 .game-hero-title{font-size:22px;font-weight:800;color:#F8FAFC;line-height:1.1;margin:0}
 .game-hero-sub{font-size:13px;color:#94A3B8;margin-top:2px}
 
-#listProduk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;background:radial-gradient(ellipse 85% 65% at 50% 0%,rgba(212,168,23,0.16) 0%,rgba(20,20,20,0) 70%),#141414;padding:10px;border-radius:16px;border:1px solid #2A2624}
-.sekat-nominal{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:12px;margin-bottom:4px;padding-bottom:6px;border-bottom:1px solid #262254;color:#A5B4FC;font-size:12.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+#listProduk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;background:radial-gradient(ellipse 85% 65% at 50% 0%,rgba(212,168,23,0.16) 0%,rgba(20,20,20,0) 70%),#141414;padding:10px;border-radius:16px;border:1px solid #2E2E2E}
+.sekat-nominal{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:12px;margin-bottom:4px;padding-bottom:6px;border-bottom:1px solid rgba(212,168,23,0.22);color:#FDE047;font-size:12.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
 .sekat-nominal:first-child{margin-top:0}
-.produk{position:relative;background:#1B163E;border:1.5px solid #31296E;border-radius:16px;padding:13px 12px;display:flex;flex-direction:column;justify-content:space-between;min-height:138px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.35);transition:all .14s ease;overflow:visible}
-.produk:active,.produk.active,.produk.selected{transform:translateY(1px);border-color:#6366F1;background:#261F57;box-shadow:0 4px 16px rgba(99,102,241,0.35)}
-.p-badge{position:absolute;top:-8px;right:10px;background:linear-gradient(135deg,#1E1B4B,#4338CA);color:#FFFFFF;font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:.4px}
+.produk{position:relative;background:linear-gradient(135deg,#1E1633 0%,#2D1E4F 55%,#3E2766 100%);border:1.5px solid #2E2E2E;border-radius:16px;padding:13px 12px;display:flex;flex-direction:column;justify-content:space-between;min-height:138px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.35);transition:all .14s ease;overflow:visible}
+.produk:active,.produk.active,.produk.selected{transform:translateY(1px);border-color:#FDE047;background:linear-gradient(135deg,#2D1E4F 0%,#3E2766 55%,#5B21B6 100%);box-shadow:0 4px 16px rgba(212,168,23,0.25)}
+.p-badge{position:absolute;top:-8px;right:10px;background:linear-gradient(135deg,#1E1633,#3E2766);color:#FDE047;border:1px solid rgba(212,168,23,0.35);font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:.4px}
 .produk .p-nama{font-size:13.5px;font-weight:700;color:#F8FAFC;line-height:1.3}
 .produk .p-harga{display:flex;gap:6px;align-items:center;margin-top:8px}
 .produk .p-harga b{color:#FDE047;font-size:16px;font-weight:800}
-.p-coret{font-size:11.5px;color:#64748B;text-decoration:line-through;display:block;margin-top:4px}
+.p-coret{font-size:11.5px;color:#CBD5E1;text-decoration:line-through;display:block;margin-top:4px}
 .p-hemat{background:linear-gradient(90deg, #1E3A8A 0%, #2563EB 65%, #3B82F6 100%) !important;color:#FFFFFF !important;border:none !important;font-size:11px;font-weight:800;text-align:center;padding:6px 14px 6px 8px;margin-top:8px;margin-left:-12px;margin-right:-12px;margin-bottom:-13px;border-radius:0 0 0 14px;clip-path:polygon(0 0, 100% 0, 88% 100%, 0 100%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:calc(100% + 24px);max-width:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:4px}
 
-#bottomBar{position:fixed;left:0;right:0;bottom:0;background:#13112B;border-top-left-radius:20px;border-top-right-radius:20px;padding:14px 16px 18px;z-index:300;display:none;max-height:55vh;overflow:auto;box-shadow:0 -6px 28px rgba(0,0,0,0.6);border-top:1px solid #2D2863}
-.cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #2D2863;font-size:13px;color:#F8FAFC}
-.cart-qty button{width:28px;height:28px;border:none;border-radius:8px;background:#312E81;color:#FFFFFF;font-weight:800;cursor:pointer}
+#bottomBar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(135deg,#1E1633 0%,#2D1E4F 55%,#3E2766 100%);border-top-left-radius:20px;border-top-right-radius:20px;padding:14px 16px 18px;z-index:300;display:none;max-height:55vh;overflow:auto;box-shadow:0 -6px 28px rgba(0,0,0,0.6);border-top:1px solid rgba(212,168,23,0.28)}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(212,168,23,0.22);font-size:13px;color:#F8FAFC}
+.cart-qty button{width:28px;height:28px;border:1px solid rgba(212,168,23,0.35);border-radius:8px;background:#1E1633;color:#FDE047;font-weight:800;cursor:pointer}
 #qrArea{margin-top:14px}
-.qrbox{background:#13112B;border:1px solid #2D2863;border-radius:18px;padding:5px 16px;text-align:center;box-shadow:0 4px 16px rgba(15,23,42,0.08)}
-.detail-footer{margin-top:18px;background:#13112B;border:1px solid #262254;border-radius:16px;padding:16px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,0.35)}
-.detail-footer .f-star{color:#EAB308;font-size:12.5px;font-weight:700;margin:6px 0 3px}
+.qrbox{background:radial-gradient(ellipse at 50% 0%,rgba(212,168,23,0.22) 0%,rgba(20,20,20,0) 68%),#141414;border:1px solid #2E2E2E;border-radius:18px;padding:5px 16px;text-align:center;box-shadow:0 4px 16px rgba(15,23,42,0.08)}
+.detail-footer{margin-top:18px;background:radial-gradient(ellipse at 50% 0%,rgba(212,168,23,0.22) 0%,rgba(20,20,20,0) 68%),#141414;border:1px solid #2E2E2E;border-radius:16px;padding:16px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,0.35)}
+.detail-footer .f-star{color:#FDE047;font-size:12.5px;font-weight:700;margin:6px 0 3px}
 .detail-footer .f-tag{font-size:12px;color:#94A3B8}
 .detail-footer .f-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
-.detail-footer .f-item{background:#1B183C;border:1px solid #2A265E;border-radius:12px;padding:10px 4px;font-size:11px;color:#CBD5E1;line-height:1.4}
-.detail-footer .f-item b{display:block;font-size:15px;margin-bottom:2px}
+.detail-footer .f-item{background:linear-gradient(135deg,#1E1633 0%,#2D1E4F 55%,#3E2766 100%);border:1px solid #2E2E2E;border-radius:12px;padding:10px 4px;font-size:11px;color:#CBD5E1;line-height:1.4}
+.detail-footer .f-item b{display:block;font-size:15px;margin-bottom:2px;color:#FDE047}
 
 /* KHUSUS MOBILE SAAT MODE QRIS AKTIF (TIDAK MENGUBAH TAMPILAN DESKTOP 2 KOLOM) */
 @media (max-width:767px){
