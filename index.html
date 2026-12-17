@@ -100,8 +100,8 @@ header{position:sticky;top:0;background:linear-gradient(135deg,#1A1740 0%,#26205
 
 /* GRID 3 KOLOM KARTU MENU / GAME PUTIH */
 .grid-all{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.card-big{background:radial-gradient(ellipse at 50% 0%,rgba(212,168,23,0.28) 0%,rgba(20,20,20,0) 68%),#141414;border:1px solid #2E2E2E;border-radius:16px;padding:8px 8px 11px;cursor:pointer;text-align:center;box-shadow:0 2px 8px rgba(15,23,42,0.04);transition:transform .15s ease,box-shadow .15s ease;display:flex;flex-direction:column;align-items:center}
-.card-big:active{transform:scale(0.97)}
+.card-big{background:radial-gradient(ellipse at 50% 0%,rgba(212,168,23,0.28) 0%,rgba(20,20,20,0) 68%),#141414;border:1px solid #2E2E2E;border-radius:16px;padding:8px 8px 11px;cursor:pointer;text-align:center;box-shadow:0 2px 8px rgba(15,23,42,0.04);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;display:flex;flex-direction:column;align-items:center}
+.card-big:hover,.card-big:active{border-color:#EAB308;transform:translateY(-2px);box-shadow:0 6px 18px rgba(234,179,8,0.25)}
 .card-big .img-big{width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#1B183C}
 .card-big .img-big img{width:100%;height:100%;object-fit:cover;display:block}
 .card-big b{font-size:12px;font-weight:600;color:#F1F5F9;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;padding:0 2px}
