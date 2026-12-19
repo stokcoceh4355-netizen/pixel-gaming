@@ -70,15 +70,18 @@ header{position:sticky;top:0;background:linear-gradient(135deg,#1A1740 0%,#26205
 .populer-title-badge{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#1E3A8A 0%,#2563EB 65%,#3B82F6 100%);color:#FFFFFF;font-size:10px;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;padding:4px 12px 4px 9px;border-radius:6px 2px 2px 6px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);line-height:1.2}
 .populer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 /* penting agar ujung ribbon "Terjual" tidak terpotong border-radius card */
-.pop-card{position:relative;background:#1C1C1E;border:1px solid #2E2E32;border-radius:16px;padding:0;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.35);transition:transform 0.15s ease,border-color 0.15s ease,box-shadow 0.15s ease;min-width:0;overflow:visible}
-.pop-card:hover,.pop-card:active{border-color:#EAB308;transform:translateY(-2px);box-shadow:0 6px 18px rgba(234,179,8,0.25)}
-.pop-thumb{position:relative;width:calc(100% - 16px);margin:8px 8px 0;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#27272A;border:1px solid #323236}
+.pop-card{position:relative;background:transparent;border:none;border-radius:16px;padding:0;display:flex;flex-direction:column;align-items:stretch;text-align:left;cursor:pointer;transition:transform 0.15s ease,box-shadow 0.15s ease;min-width:0;overflow:visible}
+.pop-card:hover,.pop-card:active{transform:translateY(-2px);box-shadow:0 6px 18px rgba(234,179,8,0.25)}
+.pop-thumb{position:relative;width:100%;margin:0;aspect-ratio:3/4;border-radius:14px 14px 0 0;overflow:hidden;background:#27272A;border:none}
+.pop-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.42) 40%,rgba(0,0,0,0) 70%);pointer-events:none;z-index:1}
+.pop-thumb::before{content:'';position:absolute;inset:0;border:2px solid transparent;border-radius:14px 14px 0 0;pointer-events:none;z-index:4;transition:border-color 0.15s ease;box-sizing:border-box}
+.pop-card:active .pop-thumb::before{border-color:#FACC15}
 .pop-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.pop-rating{position:absolute;top:6px;left:6px;display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:800;color:#FACC15;background:rgba(20,20,20,0.78);backdrop-filter:blur(4px);padding:2px 6px;border-radius:7px;line-height:1.15;z-index:2}
-.pop-info{width:100%;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
-.pop-name{width:100%;padding:8px;font-size:12px;font-weight:700;color:#F8FAFC;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pop-rating{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:800;color:#FFFFFF;background:rgba(20,20,20,0.68);backdrop-filter:blur(4px);padding:2px 6px;border-radius:7px;line-height:1.15;z-index:3}
+.pop-info{width:100%;min-width:0;display:flex;flex-direction:column;align-items:stretch}
+.pop-name{position:absolute;left:8px;right:8px;bottom:34px;width:auto;padding:0;font-size:12.5px;font-weight:700;color:#FFFFFF;line-height:1.25;text-align:left;text-shadow:0 1px 4px rgba(0,0,0,0.85);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;z-index:3;pointer-events:none}
 .pop-pub{display:none}
-.pop-meta{display:flex;width:100%;margin-top:auto}
+.pop-meta{display:flex;width:100%;margin-top:0}
 /* Bentuk pita/banner "Terjual" miring/lancip di kanan & rata di kiri */
 .pop-sold,.pop-tag{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin-left:0;font-size:10px;font-weight:800;color:#FFFFFF;background:linear-gradient(90deg,#1E3A8A 0%,#2563EB 65%,#3B82F6 100%);padding:6px 14px 6px 8px;border-radius:0 0 0 14px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:768px){.populer-grid{grid-template-columns:repeat(4,1fr);gap:12px}.pop-name{font-size:13px}.pop-sold,.pop-tag{font-size:11px;padding:7px 18px 7px 10px}}
@@ -98,11 +101,13 @@ header{position:sticky;top:0;background:linear-gradient(135deg,#1A1740 0%,#26205
 .search-box input{width:100%;border:none;outline:none;background:transparent;padding:10px 0;font-size:13.5px;color:#F8FAFC;margin:0}
 .search-box input::placeholder{color:#9CA3AF}
 
-/* GRID 3 KOLOM KARTU MENU / GAME PUTIH */
+/* GRID 3 KOLOM KARTU MENU / GAME */
 .grid-all{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.card-big{background:radial-gradient(ellipse at 50% 0%,rgba(212,168,23,0.28) 0%,rgba(20,20,20,0) 68%),#141414;border:1px solid #2E2E2E;border-radius:16px;padding:8px 8px 11px;cursor:pointer;text-align:center;box-shadow:0 2px 8px rgba(15,23,42,0.04);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;display:flex;flex-direction:column;align-items:center}
+.card-big{position:relative;background:radial-gradient(ellipse at 50% 0%,rgba(212,168,23,0.28) 0%,rgba(20,20,20,0) 68%),#141414;border:1px solid #2E2E2E;border-radius:16px;padding:8px 8px 11px;cursor:pointer;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.04);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;display:flex;flex-direction:column;align-items:center;overflow:visible}
 .card-big:hover,.card-big:active{border-color:#EAB308;transform:translateY(-2px);box-shadow:0 6px 18px rgba(234,179,8,0.25)}
-.card-big .img-big{width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#1B183C}
+.card-big .img-big{position:relative;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#1B183C}
+.card-big .img-big::before{content:'';position:absolute;inset:0;border:2px solid transparent;border-radius:12px;pointer-events:none;z-index:4;transition:border-color .15s ease;box-sizing:border-box}
+.card-big:active .img-big::before{border-color:#FACC15}
 .card-big .img-big img{width:100%;height:100%;object-fit:cover;display:block}
 .card-big b{font-size:12px;font-weight:600;color:#F1F5F9;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;padding:0 2px}
 .img-big-emoji{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,#7F1D1D,#DC2626);color:#FFFFFF}
