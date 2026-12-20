@@ -549,10 +549,21 @@ function tutupBerita(){
           <span>Total Bayar:</span>
  <span id="cartTotal" style="color:#FDE047;font-size:15px">Rp 0</span>
         </div>
-<button class="btn-pesan" onclick="tampilQR()" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#1E1B4B 0%,#4338CA 100%);color:#FFFFFF;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(30,27,75,0.32)">
+<button class="btn-pesan" onclick="tampilDetail()" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#1E1B4B 0%,#4338CA 100%);color:#FFFFFF;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(30,27,75,0.32)">
   <span style="display:flex;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
   <span>Pesan Sekarang</span>
 </button>
+      </div>
+
+<div id="detail-pesanan" style="display:none;background:#1B183C;border:1px solid #2D2863;padding:14px;border-radius:12px;margin-top:12px;font-size:13px;color:#F8FAFC;line-height:1.7;text-align:left">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;color:#FDE047;margin-bottom:6px">
+          <span>✅ Detail Pesanan</span>
+          <button onclick="document.body.classList.remove('qr-mobile-open');document.getElementById('detail-pesanan').style.display='none';document.getElementById('btnKonfirmasiBayar').style.display='none';document.getElementById('bottomBar').style.display='block'" style="background:#262254;color:#F8FAFC;border:none;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer">✕ Tutup</button>
+        </div>
+        <div id="isi-detail-pesanan"></div>
+      </div>
+
+      <button id="btnKonfirmasiBayar" onclick="kirimEmail(); tampilQR();" style="display:none;width:100%;padding:13px;background:#16A34A;color:#fff;border:none;border-radius:12px;font-weight:800;font-size:14px;margin-top:10px;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,0.28)">Lanjutkan Transaksi</button>
 
 <div id="qrArea" style="display:none">
   <div class="qrbox">
@@ -579,15 +590,7 @@ function tutupBerita(){
         </p>
       </div>
       
-      <button id="btnKonfirmasiBayar" onclick="kirimEmail(); tampilDetail();" style="width:100%;padding:13px;background:#16A34A;color:#fff;border:none;border-radius:12px;font-weight:800;font-size:14px;margin-top:10px;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,0.28)">KONFIRMASI SUDAH BAYAR</button>
 
-      <div id="detail-pesanan" style="display:none;background:#1B183C;border:1px solid #2D2863;padding:14px;border-radius:12px;margin-top:12px;font-size:13px;color:#F8FAFC;line-height:1.7;text-align:left">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;color:#FDE047;margin-bottom:6px">
-          <span>✅ Detail Pesanan</span>
-          <button onclick="document.getElementById('detail-pesanan').style.display='none'" style="background:#262254;color:#F8FAFC;border:none;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer">✕ Tutup</button>
-        </div>
-        <div id="isi-detail-pesanan"></div>
-      </div>
 
       <div style="width:100%;padding:15px 0 5px 0;text-align:center">
         <span onclick="resetKeBeranda(this)" style="color:#A5B4FC;font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline">Menu Utama ↩</span>
@@ -1965,6 +1968,8 @@ function buka(idx) {
     boxEl.appendChild(chkEl);
   }
   document.getElementById('qrArea').style.display = 'none';
+  if (document.getElementById('detail-pesanan')) document.getElementById('detail-pesanan').style.display = 'none';
+  if (document.getElementById('btnKonfirmasiBayar')) document.getElementById('btnKonfirmasiBayar').style.display = 'none';
   document.getElementById('bottomBar').style.display = 'block';
   tampilProduk(curItem.p);
   document.getElementById('detail').style.display = 'block';
@@ -2188,6 +2193,8 @@ function tutup(){
   document.body.classList.remove('qr-mobile-open');
   document.getElementById('detail').style.display = 'none';
   document.getElementById('bottomBar').style.display = 'none';
+  if (document.getElementById('detail-pesanan')) document.getElementById('detail-pesanan').style.display = 'none';
+  if (document.getElementById('btnKonfirmasiBayar')) document.getElementById('btnKonfirmasiBayar').style.display = 'none';
 }
 
 function resetKeBeranda(el) {
@@ -2276,6 +2283,8 @@ function tampilQR() {
   document.getElementById('qrNominal').innerText = itemList;
   document.getElementById('qrTotal').innerText = fmt(total);
   document.getElementById('bottomBar').style.display = 'none';
+  if (document.getElementById('detail-pesanan')) document.getElementById('detail-pesanan').style.display = 'none';
+  if (document.getElementById('btnKonfirmasiBayar')) document.getElementById('btnKonfirmasiBayar').style.display = 'none';
 
   const qrArea = document.getElementById('qrArea');
   const detail = document.getElementById('detail');
@@ -2668,6 +2677,16 @@ if (document.readyState === 'loading') {
 }
 
 function tampilDetail() {
+  if (!cart.length) {
+    alert('Keranjang masih kosong! Klik card produk dulu');
+    return;
+  }
+  const elID = document.getElementById('inID');
+  if (!elID || !elID.value.trim()) {
+    alert(curItem.c === 'voucher' ? 'Isi No WA dulu!' : curItem.c === 'pulsa' ? 'Isi Nomor Tujuan dulu!' : 'Isi ID Game dulu!');
+    return;
+  }
+  document.getElementById('bottomBar').style.display = 'none';
   let nama=document.getElementById('inNama').value;
   let hp=document.getElementById('inHP') ? document.getElementById('inHP').value : '';
   let id=document.getElementById('inID') ? document.getElementById('inID').value : '';
@@ -2683,9 +2702,15 @@ function tampilDetail() {
   let idShow=document.getElementById('inID');
   let idHidden=idShow && (idShow.style.display==='none' || idShow.offsetParent===null);
   if(!idHidden && id!==''){ html+='<b>'+lblID+':</b> '+id+'<br>'; }
-  html+='<b>Pesanan:</b><br>'+isiHtml+'<br><b>Total:</b> '+fmt(total)+'<br><b>Status:</b> Menunggu Antrian';
+  html+='<b>Pesanan:</b><br>'+isiHtml+'<br><b>Total:</b> '+fmt(total)+'<br><b>Status:</b> Menunggu Pembayaran';
   document.getElementById('isi-detail-pesanan').innerHTML=html;
   document.getElementById('detail-pesanan').style.display='block';
+  if (document.getElementById('btnKonfirmasiBayar')) document.getElementById('btnKonfirmasiBayar').style.display='block';
+  if (window.innerWidth < 768) {
+    document.body.classList.add('qr-mobile-open');
+    const chkBox = document.getElementById('checkoutBox');
+    if (chkBox) chkBox.scrollTop = 0;
+  }
 }
 
 (function(){
