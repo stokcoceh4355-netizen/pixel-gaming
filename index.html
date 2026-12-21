@@ -188,7 +188,7 @@ label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px
 /* GAME HERO - DETAIL GAME */
 .game-hero{margin:-18px -18px 10px -18px;overflow:hidden;background:linear-gradient(135deg,#1E1B4B 0%,#312E81 55%,#4338CA 100%);width:calc(100% + 36px)}
 .game-hero-banner-wrap{position:relative;width:100%;background:#1E1B4B;overflow:hidden}
-.game-hero-banner{content:url('https://files.catbox.moe/v0uz4d.jpg');width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.game-hero-banner{content:url('https://wsrv.nl/?url=files.catbox.moe/v0uz4d.jpg&w=1000&output=webp&q=80');width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
 .game-hero-info{display:flex;align-items:flex-end;gap:12px;padding:0 16px;margin-top:-44px;margin-bottom:8px;position:relative;z-index:2}
 .game-hero-thumb{width:68px;height:68px;border-radius:16px;object-fit:cover;background:#FFFFFF;border:3px solid #FFFFFF;box-shadow:0 4px 12px rgba(0,0,0,0.22);flex-shrink:0}
 .game-hero-text{padding-bottom:4px}
@@ -305,11 +305,11 @@ label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px
 <!-- 1. BANNER SLIDER FULL -->
 <div class="slider">
 <div class="slides" id="slides">
-<div class="slide"><img src="https://files.catbox.moe/h0gflv.jpg" alt="Banner 1"></div>
-<div class="slide"><img src="https://files.catbox.moe/igndq2.jpg" alt="Banner 2"></div>
-<div class="slide"><img src="https://files.catbox.moe/73ofjg.jpg" alt="Banner 3"></div>
-<div class="slide"><img src="https://files.catbox.moe/akfgfl.jpg" alt="Banner 4"></div>
-<div class="slide"><img src="https://files.catbox.moe/4nlxf2.jpg" alt="Banner 5"></div>
+<div class="slide"><img src="https://wsrv.nl/?url=files.catbox.moe/h0gflv.jpg&w=1000&output=webp&q=80" alt="Banner 1" loading="eager" fetchpriority="high" decoding="async"></div>
+<div class="slide"><img src="https://wsrv.nl/?url=files.catbox.moe/igndq2.jpg&w=1000&output=webp&q=80" alt="Banner 2" loading="lazy" decoding="async"></div>
+<div class="slide"><img src="https://wsrv.nl/?url=files.catbox.moe/73ofjg.jpg&w=1000&output=webp&q=80" alt="Banner 3" loading="lazy" decoding="async"></div>
+<div class="slide"><img src="https://wsrv.nl/?url=files.catbox.moe/akfgfl.jpg&w=1000&output=webp&q=80" alt="Banner 4" loading="lazy" decoding="async"></div>
+<div class="slide"><img src="https://wsrv.nl/?url=files.catbox.moe/4nlxf2.jpg&w=1000&output=webp&q=80" alt="Banner 5" loading="lazy" decoding="async"></div>
 </div>
 <div class="dots" id="dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
 </div>
@@ -365,7 +365,7 @@ label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px
 
   <!-- ====== PENANDA BERITA 1 - GANTI DI SINI KALO ADA BERITA BARU ====== -->
   <div onclick="event.preventDefault(); event.stopPropagation(); bukaBerita('berita-1'); return false;" style="border-radius:14px;overflow:hidden;background:#1B183C;border:1px solid #2D2863;margin-bottom:12px;cursor:pointer">
-<img src="https://files.catbox.moe/2zy8qi.webp" style="width:100%;height:160px;object-fit:cover;display:block">
+<img src="https://wsrv.nl/?url=files.catbox.moe/2zy8qi.webp&w=800&h=320&fit=cover&output=webp&q=80" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:160px;object-fit:cover;display:block">
     <div style="padding:12px">
 <b style="font-size:14.5px;line-height:1.4;display:block">Timnas Esports Indonesia Juara Umum IESF WEC 2026, Sabet 3 Emas</b>
       <p style="font-size:12.5px;color:#A5B4FC;margin-top:6px">🕒 Baca selengkapnya</p>
@@ -375,7 +375,7 @@ label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px
 
   <!-- ====== PENANDA BERITA 2 - WEC 2026 ====== -->
   <div onclick="event.preventDefault(); event.stopPropagation(); bukaBerita('berita-2'); return false;" style="border-radius:14px;overflow:hidden;background:#1B183C;border:1px solid #2D2863;margin-bottom:12px;cursor:pointer">
-<img src="https://files.catbox.moe/g514gg.webp" style="width:100%;height:160px;object-fit:cover;display:block">
+<img src="https://wsrv.nl/?url=files.catbox.moe/g514gg.webp&w=800&h=320&fit=cover&output=webp&q=80" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:160px;object-fit:cover;display:block">
     <div style="padding:12px">
 <b style="font-size:14.5px;line-height:1.4;display:block">Perjalanan Timnas eFootball di IESF 2026 Terhenti, Kalah Lawan Yordania</b>
       <p style="font-size:12.5px;color:#A5B4FC;margin-top:6px">🕒 Baca selengkapnya</p>
@@ -387,7 +387,7 @@ label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px
 <!-- === ISI DALEM BERITA 1 === -->
 <div id="berita-1" class="section-card" style="display:none">
   <div onclick="event.preventDefault(); event.stopPropagation(); tutupBerita(); return false;" style="cursor:pointer;font-size:14px;color:#A5B4FC;font-weight:600">< Kembali</div>
-<img src="https://files.catbox.moe/2zy8qi.webp" style="width:100%;height:160px;object-fit:cover;display:block">
+<img src="https://wsrv.nl/?url=files.catbox.moe/2zy8qi.webp&w=800&h=320&fit=cover&output=webp&q=80" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:160px;object-fit:cover;display:block">
 <h2 style="font-size:20px;line-height:1.3">Timnas Esports Indonesia Juara Umum IESF WEC 2026, Sabet 3 Emas</h2>
   <p style="color:#888;font-size:13px">📅 21 Des 2026</p>
   <p style="line-height:1.7;font-size:15px">TOKOGACHA - Halo Sobat Gamers! Kabar membanggakan datang dari panggung esports dunia. Timnas Esports Indonesia resmi jadi juara umum IESF World Esports Championship (WEC) 2026!<br><br>Bermain di kandang sendiri, ICE BSD Tangerang pada 15-20 Desember 2026, skuad Merah Putih pulang bawa 3 medali emas dan 1 perunggu dari 7 nomor yang dipertandingkan.</p>
@@ -399,7 +399,7 @@ label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px
 <!-- === ISI DALEM BERITA 2 === -->
 <div id="berita-2" class="section-card" style="display:none">
   <div onclick="event.preventDefault(); event.stopPropagation(); tutupBerita(); return false;" style="cursor:pointer;font-size:14px;color:#A5B4FC;font-weight:600">< Kembali</div>
-<img src="https://files.catbox.moe/g514gg.webp" style="width:100%;height:160px;object-fit:cover;display:block">
+<img src="https://wsrv.nl/?url=files.catbox.moe/g514gg.webp&w=800&h=320&fit=cover&output=webp&q=80" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:160px;object-fit:cover;display:block">
 <h2 style="font-size:20px;line-height:1.3">Perjalanan Timnas eFootball di IESF 2026 Terhenti, Kalah Lawan Yordania</h2>
   <p style="color:#888;font-size:13px">📅 18 Des 2026</p>
   <p style="line-height:1.7;font-size:15px">TOKOGACHA - Halo Sobat Gamers! Perjalanan Timnas eFootball Indonesia di IESF World Esports Championship (WEC) 2026 harus terhenti di perempat final.<br><br>Bermain di ICE BSD, Tangerang, Elga Cahya Putra kalah 0-2 dari wakil Yordania, Sief Addeen Jaser Fahed Dababneh alias Alhacker55, dalam format best of 3 (Bo3).</p>
@@ -1538,11 +1538,11 @@ let D=[
 {c:"game",i:"https://wsrv.nl/?url=i.ibb.co/fV5b2fZk/league-of-legends-wild-rift-vmq4-a9e30065b0be8ece71e19c02f619ce05.jpg&w=400&q=75&output=webp",n:"League of Legends Wild Rift",b:"League of Legends Wild Rift",p:[]},
 {c:"game",i:"https://wsrv.nl/?url=i.ibb.co/hRnPz1Fm/pure-sniper-7bc3773a6c309294ac8d2c4af5dff48c.png&w=400&q=75&output=webp",n:"Pure Sniper",b:"Pure Sniper",p:[]},
 
-{c:"voucher",i:"https://i.ibb.co/Tx9BQyQX/images.png",n:"UniPin",b:"Voucher UniPin",p:[["UniPin 20.000","Rp 23.000"],["UniPin 50.000","Rp 53.000"],["UniPin 100.000","Rp 105.000"],["UniPin 150.000","Rp 155.000"],["UniPin 300.000","Rp 305.000"]]},
-{c:"voucher",i:"https://i.ibb.co/cKTkr8Mp/images-1.png",n:"Google Play",b:"Voucher Google Play",p:[["Google Play 20.000","Rp 23.000"],["Google Play 50.000","Rp 53.000"],["Google Play 100.000","Rp 105.000"],["Google Play 150.000","Rp 155.000"],["Google Play 300.000","Rp 305.000"]]},
-{c:"voucher",i:"https://files.catbox.moe/imkg8h.png",n:"Garena Shells",b:"Voucher Garena Shell",p:[["33 Shell","Rp 13.000"],["66 Shell","Rp 23.000"],["165 Shell","Rp 51.000"],["330 Shell","Rp 101.000"]]},
-{c:"voucher",i:"https://files.catbox.moe/xw00xm.png",n:"Steam Wallet IDR",b:"Voucher Steam Wallet IDR",p:[["Steam Wallet IDR 6.000","Rp 10.000"],["Steam Wallet IDR 8.000","Rp 12.000"],["Steam Wallet IDR 12.000","Rp 17.000"],["Steam Wallet IDR 45.000","Rp 54.000"],["Steam Wallet IDR 60.000","Rp 70.000"],["Steam Wallet IDR 90.000","Rp 104.000"],["Steam Wallet IDR 120.000","Rp 137.000"],["Steam Wallet IDR 250.000","Rp 282.000"],["Steam Wallet IDR 400.000","Rp 450.000"],["Steam Wallet IDR 600.000","Rp 672.000"]]},
-{c:"voucher",i:"https://files.catbox.moe/o0ws4x.png",n:"Voucher Wifi ID",b:"Voucher Wifi ID",p:[["Akses wifi.id 1 hari","Rp 8.000"],["Akses wifi.id 7 hari","Rp 19.000"],["Akses wifi.id 30 hari","Rp 51.000"]]},
+{c:"voucher",i:"https://wsrv.nl/?url=i.ibb.co/Tx9BQyQX/images.png&w=400&output=webp&q=80",n:"UniPin",b:"Voucher UniPin",p:[["UniPin 20.000","Rp 23.000"],["UniPin 50.000","Rp 53.000"],["UniPin 100.000","Rp 105.000"],["UniPin 150.000","Rp 155.000"],["UniPin 300.000","Rp 305.000"]]},
+{c:"voucher",i:"https://wsrv.nl/?url=i.ibb.co/cKTkr8Mp/images-1.png&w=400&output=webp&q=80",n:"Google Play",b:"Voucher Google Play",p:[["Google Play 20.000","Rp 23.000"],["Google Play 50.000","Rp 53.000"],["Google Play 100.000","Rp 105.000"],["Google Play 150.000","Rp 155.000"],["Google Play 300.000","Rp 305.000"]]},
+{c:"voucher",i:"https://wsrv.nl/?url=files.catbox.moe/imkg8h.png&w=400&output=webp&q=80",n:"Garena Shells",b:"Voucher Garena Shell",p:[["33 Shell","Rp 13.000"],["66 Shell","Rp 23.000"],["165 Shell","Rp 51.000"],["330 Shell","Rp 101.000"]]},
+{c:"voucher",i:"https://wsrv.nl/?url=files.catbox.moe/xw00xm.png&w=400&output=webp&q=80",n:"Steam Wallet IDR",b:"Voucher Steam Wallet IDR",p:[["Steam Wallet IDR 6.000","Rp 10.000"],["Steam Wallet IDR 8.000","Rp 12.000"],["Steam Wallet IDR 12.000","Rp 17.000"],["Steam Wallet IDR 45.000","Rp 54.000"],["Steam Wallet IDR 60.000","Rp 70.000"],["Steam Wallet IDR 90.000","Rp 104.000"],["Steam Wallet IDR 120.000","Rp 137.000"],["Steam Wallet IDR 250.000","Rp 282.000"],["Steam Wallet IDR 400.000","Rp 450.000"],["Steam Wallet IDR 600.000","Rp 672.000"]]},
+{c:"voucher",i:"https://wsrv.nl/?url=files.catbox.moe/o0ws4x.png&w=400&output=webp&q=80",n:"Voucher Wifi ID",b:"Voucher Wifi ID",p:[["Akses wifi.id 1 hari","Rp 8.000"],["Akses wifi.id 7 hari","Rp 19.000"],["Akses wifi.id 30 hari","Rp 51.000"]]},
 {c:"pulsa",i:"https://wsrv.nl/?url=i.ibb.co/nN3VQNVv/images-8.jpg&w=400&q=75&output=webp",n:"Pulsa Nasional All Operator",b:"Telkomsel • Indosat • XL • Axis • Tri • Smartfren",p:[["Pulsa 5.000","Rp 8.000"],["Pulsa 10.000","Rp 13.000"],["Pulsa 15.000","Rp 18.000"],["Pulsa 20.000","Rp 23.000"],["Pulsa 25.000","Rp 28.000"],["Pulsa 50.000","Rp 53.000"],["Pulsa 100.000","Rp 103.000"],["Pulsa 150.000","Rp 155.000"],["Pulsa 200.000","Rp 205.000"]]},
 
 {c:"pulsa",i:"https://wsrv.nl/?url=i.ibb.co/ZzQXhPzq/Header-Logo-My-Tsel.jpg&w=400&q=75&output=webp",n:"Data Telkomsel",b:"Paket Data Telkomsel • Flash, OMG, Combo Sakti & GameMAX",p:[
