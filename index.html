@@ -181,8 +181,8 @@ header{position:sticky;top:0;background:linear-gradient(135deg,#1A1740 0%,#26205
 .close{float:right;cursor:pointer;font-size:18px;width:32px;height:32px;border-radius:50%;background:#1B183C;border:1px solid #312E81;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.35);color:#FDE047;font-weight:700}
 #dJudul{font-size:20px;font-weight:800;color:#F8FAFC;margin-top:6px}
 #dSub{font-size:12.5px;color:#94A3B8;margin-top:2px}
-input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2D2863;background:#13112B;color:#F8FAFC;margin:6px 0 8px;font-size:14px;outline:none}
-input:focus{border-color:#6366F1}
+input{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #6366F1;background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;color:#F8FAFC;margin:6px 0 8px;font-size:14px;outline:none}
+input:focus,input:not(:placeholder-shown){background:#1B183C;color:#F8FAFC;border-color:#6366F1}
 label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px}
 
 /* GAME HERO - DETAIL GAME */
@@ -521,7 +521,7 @@ function tutupBerita(){
     <h2 id="dJudul"></h2>
     <p id="dSub"></p>
 
-    <label id="lblNama">Nama</label><input id="inNama" placeholder="Nama">
+<label id="lblNama">Nama</label><input id="inNama" placeholder="Nama">
     <label id="lblHP">No HP</label><input id="inHP" placeholder="0812xxxx">
     <label id="lblID">ID Game</label><input id="inID" placeholder="12345678">
     <div id="ketVoucher" style="display:none;font-size:12px;line-height:1.5;color:#C7D2FE;background:#1B183C;border:1px dashed #4F46E5;border-radius:10px;padding:9px 11px;margin-top:6px">Kode voucher akan dikirim ke WA tersebut, harap masukkan nomor yang terhubung ke WhatsApp</div>
