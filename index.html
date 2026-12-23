@@ -6,11 +6,11 @@
 <title>TOKOGACHA</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
-body{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;color:#F8FAFC;padding-bottom:84px;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at 50% 100%, rgba(37, 99, 235, 0.55) 0%, rgba(20, 20, 20, 0) 68%), #141414;background-attachment:fixed;color:#F8FAFC;padding-bottom:84px;-webkit-tap-highlight-color:transparent}
 
 /* HEADER DARK INDIGO GRADASI */
-header{position:sticky;top:0;background:linear-gradient(135deg,#1A1740 0%,#26205E 55%,#332A75 100%);border-bottom:1px solid rgba(255,255,255,0.08);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:99;box-shadow:0 4px 14px rgba(0,0,0,0.25)}
-.hdr-btn{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.16);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s ease}
+header{position:sticky;top:0;background:#0D1620;border-bottom:1px solid #2E3D4D;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:99;box-shadow:0 4px 14px rgba(0,0,0,0.25)}
+.hdr-btn{width:40px;height:40px;border-radius:12px;background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(255, 255, 255, 0) 68%), rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.16);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s ease}
 .hdr-btn:active{background:rgba(255,255,255,0.24)}
 .hdr-btn svg{width:19px;height:19px;stroke:#FFFFFF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -35,13 +35,13 @@ header{position:sticky;top:0;background:linear-gradient(135deg,#1A1740 0%,#26205
 }
 
 /* DRAWER MENU */
-.drawer-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.55);backdrop-filter:blur(2px);display:none;z-index:400}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:78%;max-width:300px;background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;color:#F8FAFC;z-index:401;transform:translateX(-100%);transition:transform .28s ease;box-shadow:4px 0 24px rgba(0,0,0,0.18)}
+.drawer-overlay{position:fixed;inset:0;background:rgba(10,17,24,0.65);backdrop-filter:blur(2px);display:none;z-index:400}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:78%;max-width:300px;background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(13, 22, 32, 0) 68%), #0D1620;color:#F2F5F7;z-index:401;transform:translateX(-100%);transition:transform .28s ease;box-shadow:4px 0 24px rgba(0,0,0,0.18)}
 .drawer.open{transform:translateX(0)}
-.drawer-top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:linear-gradient(135deg,#1E1B4B 0%,#312E81 55%,#4338CA 100%);color:#FFFFFF}
-.drawer a{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-bottom:1px solid #231F4E;color:#F8FAFC;text-decoration:none;font-size:14px;font-weight:600;cursor:pointer}
-.drawer a:active{background:#1D1942}
-.drawer a span{color:#9CA3AF;font-size:18px}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(13, 22, 32, 0) 68%), #0D1620;color:#FFFFFF}
+.drawer a{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-bottom:1px solid #2E3D4D;color:#F2F5F7;text-decoration:none;font-size:14px;font-weight:600;cursor:pointer}
+.drawer a:active{background:#1E2A36}
+.drawer a span{color:#9AA8B5;font-size:18px}
 
 /* CONTAINER UTAMA */
 .main-wrap{max-width:1100px;margin:0 auto;padding:14px 14px 10px}
@@ -53,172 +53,172 @@ header{position:sticky;top:0;background:linear-gradient(135deg,#1A1740 0%,#26205
 .slide img{width:100%;height:100%;object-fit:cover;display:block}
 .dots{position:absolute;bottom:10px;left:0;right:0;text-align:center;line-height:1;z-index:2}
 .dots span{display:inline-block;width:6px;height:6px;background:rgba(255,255,255,.65);border-radius:50%;margin:0 3px;transition:all .25s ease;cursor:pointer}
-.dots span.on{background:#312E81;width:18px;border-radius:999px}
+.dots span.on{background:#2E3D4D;width:18px;border-radius:999px}
 
 /* TOP SPENDER / LIVE NOTIF BAR */
-.spender-card{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border:1px solid #2E2E2E;border-radius:14px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 8px rgba(15,23,42,0.04);margin-bottom:14px;cursor:pointer;transition:border-color .15s ease}
-.spender-card:active{border-color:#282459}
+.spender-card{background:#141E28;border:1px solid #2E3D4D;border-radius:14px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 8px rgba(15,23,42,0.04);margin-bottom:14px;cursor:pointer;transition:border-color .15s ease}
+.spender-card:active{border-color:#2E3D4D}
 .spender-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
-.spender-badge{font-size:11px;font-weight:800;color:#FDE047;letter-spacing:.4px;white-space:nowrap;display:flex;align-items:center;gap:4px}
-.spender-text{font-size:12px;font-weight:600;color:#E2E8F0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.spender-link{font-size:12px;font-weight:700;color:#FDE047;white-space:nowrap;flex-shrink:0}
+.spender-badge{font-size:11px;font-weight:800;color:#F5C518;letter-spacing:.4px;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.spender-text{font-size:12px;font-weight:600;color:#F2F5F7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spender-link{font-size:12px;font-weight:700;color:#F5C518;white-space:nowrap;flex-shrink:0}
 
 /* SEKSI GAME POPULER */
 .populer-wrap{margin-bottom:14px;padding:12px 2px 14px;border-radius:0;background:transparent}
 .populer-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:0 2px}
 .populer-title{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;color:#FFFFFF}
-.populer-title-badge{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#1E3A8A 0%,#2563EB 65%,#3B82F6 100%);color:#FFFFFF;font-size:10px;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;padding:4px 12px 4px 9px;border-radius:6px 2px 2px 6px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);line-height:1.2}
+.populer-title-badge{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#D9A90F 0%,#F5C518 100%);color:#0A1118;font-size:10px;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;padding:4px 12px 4px 9px;border-radius:6px 2px 2px 6px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);line-height:1.2}
 .populer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 /* penting agar ujung ribbon "Terjual" tidak terpotong border-radius card */
 .pop-card{position:relative;background:transparent;border:none;border-radius:16px;padding:0;display:flex;flex-direction:column;align-items:stretch;text-align:left;cursor:pointer;transition:transform 0.15s ease,box-shadow 0.15s ease;min-width:0;overflow:visible}
-.pop-card:hover,.pop-card:active{transform:translateY(-2px);box-shadow:0 6px 18px rgba(234,179,8,0.25)}
-.pop-thumb{position:relative;width:100%;margin:0;aspect-ratio:3/4;border-radius:14px 14px 0 0;overflow:hidden;background:#27272A;border:none}
+.pop-card:hover,.pop-card:active{transform:translateY(-2px);box-shadow:0 6px 18px rgba(245,197,24,0.28)}
+.pop-thumb{position:relative;width:100%;margin:0;aspect-ratio:3/4;border-radius:14px 14px 0 0;overflow:hidden;background:#1E2A36;border:none}
 .pop-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.42) 40%,rgba(0,0,0,0) 70%);pointer-events:none;z-index:1}
 .pop-thumb::before{content:'';position:absolute;inset:0;border:2px solid transparent;border-radius:14px 14px 0 0;pointer-events:none;z-index:4;transition:border-color 0.15s ease;box-sizing:border-box}
-.pop-card:active .pop-thumb::before{border-color:#FACC15}
+.pop-card:active .pop-thumb::before{border-color:#F5C518}
 .pop-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.pop-rating{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:800;color:#FFFFFF;background:rgba(20,20,20,0.68);backdrop-filter:blur(4px);padding:2px 6px;border-radius:7px;line-height:1.15;z-index:3}
+.pop-rating{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:800;color:#FFFFFF;background:rgba(10,17,24,0.75);backdrop-filter:blur(4px);padding:2px 6px;border-radius:7px;line-height:1.15;z-index:3}
 .pop-info{width:100%;min-width:0;display:flex;flex-direction:column;align-items:stretch}
 .pop-name{position:absolute;left:8px;right:8px;bottom:34px;width:auto;padding:0;font-size:12.5px;font-weight:700;color:#FFFFFF;line-height:1.25;text-align:left;text-shadow:0 1px 4px rgba(0,0,0,0.85);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;z-index:3;pointer-events:none}
 .pop-pub{display:none}
 .pop-meta{display:flex;width:100%;margin-top:0}
 /* Bentuk pita/banner "Terjual" miring/lancip di kanan & rata di kiri */
-.pop-sold,.pop-tag{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin-left:0;font-size:10px;font-weight:800;color:#FFFFFF;background:linear-gradient(90deg,#1E3A8A 0%,#2563EB 65%,#3B82F6 100%);padding:6px 14px 6px 8px;border-radius:0 0 0 14px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pop-sold,.pop-tag{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin-left:0;font-size:10px;font-weight:800;color:#0A1118;background:linear-gradient(90deg,#D9A90F 0%,#F5C518 100%);padding:6px 14px 6px 8px;border-radius:0 0 0 14px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:768px){.populer-grid{grid-template-columns:repeat(4,1fr);gap:12px}.pop-name{font-size:13px}.pop-sold,.pop-tag{font-size:11px;padding:7px 18px 7px 10px}}
 
 /* KATEGORI TABS PILL */
 .tabs-wrap{position:relative;margin-bottom:12px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none;-ms-overflow-style:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{border:1px solid #2E2E32;background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;color:#CBD5E1;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(15,23,42,0.04);transition:all .15s ease}
-.tabs button.on{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border-color:#6366F1;color:#FDE047;font-weight:700;box-shadow:0 4px 14px rgba(67,56,202,0.45)}
+.tabs button{border:1px solid #2E3D4D;background:#141E28;color:#9AA8B5;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(15,23,42,0.04);transition:all .15s ease}
+.tabs button.on{background:#1E2A36;border-color:#F5C518;color:#F5C518;font-weight:700;box-shadow:0 4px 14px rgba(245,197,24,0.35)}
 
 /* SEARCH BAR SELAMANYA TAMPIL DI BERANDA */
-.search-box{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border-radius:14px;padding:4px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,0.3);margin-bottom:14px;border:1px solid #2E2E2E;transition:border-color .15s ease}
-.search-box:active{border-color:#282459}
-.search-box:focus-within{border-color:#6366F1}
-.search-box svg{width:18px;height:18px;stroke:#9CA3AF;fill:none;stroke-width:2;flex-shrink:0}
-.search-box input{width:100%;border:none;outline:none;background:transparent;padding:10px 0;font-size:13.5px;color:#F8FAFC;margin:0}
-.search-box input::placeholder{color:#9CA3AF}
+.search-box{background:#141E28;border-radius:14px;padding:4px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,0.3);margin-bottom:14px;border:1px solid #2E3D4D;transition:border-color .15s ease}
+.search-box:active{border-color:#2E3D4D}
+.search-box:focus-within{border-color:#F5C518}
+.search-box svg{width:18px;height:18px;stroke:#9AA8B5;fill:none;stroke-width:2;flex-shrink:0}
+.search-box input{width:100%;border:none;outline:none;background:transparent;padding:10px 0;font-size:13.5px;color:#F2F5F7;margin:0}
+.search-box input::placeholder{color:#9AA8B5}
 
 /* GRID 3 KOLOM KARTU MENU / GAME */
 .grid-all{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.card-big{position:relative;background:radial-gradient(ellipse at 50% 0%,rgba(212,168,23,0.28) 0%,rgba(20,20,20,0) 68%),#141414;border:1px solid #2E2E2E;border-radius:16px;padding:8px 8px 11px;cursor:pointer;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.04);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;display:flex;flex-direction:column;align-items:center;overflow:visible}
-.card-big:hover,.card-big:active{border-color:#EAB308;transform:translateY(-2px);box-shadow:0 6px 18px rgba(234,179,8,0.25)}
-.card-big .img-big{position:relative;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#1B183C}
+.card-big{position:relative;background:#141E28;border:1px solid #2E3D4D;border-radius:16px;padding:8px 8px 11px;cursor:pointer;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.04);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;display:flex;flex-direction:column;align-items:center;overflow:visible}
+.card-big:hover,.card-big:active{border-color:#F5C518;transform:translateY(-2px);box-shadow:0 6px 18px rgba(245,197,24,0.28)}
+.card-big .img-big{position:relative;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#1E2A36}
 .card-big .img-big::before{content:'';position:absolute;inset:0;border:2px solid transparent;border-radius:12px;pointer-events:none;z-index:4;transition:border-color .15s ease;box-sizing:border-box}
-.card-big:active .img-big::before{border-color:#FACC15}
+.card-big:active .img-big::before{border-color:#F5C518}
 .card-big .img-big img{width:100%;height:100%;object-fit:cover;display:block}
-.card-big b{font-size:12px;font-weight:600;color:#F1F5F9;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;padding:0 2px}
+.card-big b{font-size:12px;font-weight:600;color:#F2F5F7;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;padding:0 2px}
 .img-big-emoji{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,#7F1D1D,#DC2626);color:#FFFFFF}
 
 /* TOMBOL LIHAT SEMUA & CARI */
 .lainnya-wrap{display:flex;justify-content:center;margin:6px 0 18px}
-.btn-lainnya{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border-radius:14px;border:1px solid #2E2E2E;background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;color:#CBD5E1;font-weight:700;font-size:13.5px;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,0.04);transition:all .15s ease}
-.btn-lainnya:active{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border-color:#6366F1;box-shadow:0 0 12px rgba(99, 102, 241, 0.45);color:#FDE047}
+.btn-lainnya{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border-radius:14px;border:1px solid #2E3D4D;background:#141E28;color:#9AA8B5;font-weight:700;font-size:13.5px;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,0.04);transition:all .15s ease}
+.btn-lainnya:active{background:#141E28;border-color:#F5C518;box-shadow:0 0 12px rgba(245,197,24,0.35);color:#F5C518}
 .btn-lainnya svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2}
 
 /* SEKSI PROMO & NEWS (ULASAN TRANSAKSI) */
-.section-card{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border:1px solid #2E2E2E;border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,0.35);margin-bottom:14px}
+.section-card{background:#141E28;border:1px solid #2E3D4D;border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,0.35);margin-bottom:14px}
 .section-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.section-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#F8FAFC}
-.section-icon{width:32px;height:32px;border-radius:9px;background:#231F54;color:#A5B4FC;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.section-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#F2F5F7}
+.section-icon{width:32px;height:32px;border-radius:9px;background:#1E2A36;color:#F5C518;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .section-icon.green{background:#143628;color:#4ADE80}
-.section-more{font-size:12.5px;font-weight:600;color:#94A3B8;cursor:pointer;display:flex;align-items:center;gap:3px}
+.section-more{font-size:12.5px;font-weight:600;color:#9AA8B5;cursor:pointer;display:flex;align-items:center;gap:3px}
 
 /* SLIDER KARTU PROMO / ULASAN */
 .news-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .news-scroll::-webkit-scrollbar{display:none}
-.news-item{min-width:250px;max-width:265px;background:#1B183C;border:1px solid #2D2863;border-radius:14px;overflow:hidden;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between}
-.news-banner{height:105px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1E1B4B,#4338CA)}
+.news-item{min-width:250px;max-width:265px;background:#1E2A36;border:1px solid #2E3D4D;border-radius:14px;overflow:hidden;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between}
+.news-banner{height:105px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0D1620,#1E2A36)}
 .news-banner img{width:100%;height:100%;object-fit:cover;display:block}
 .news-body{padding:11px 12px}
-.news-body b{font-size:13px;color:#F8FAFC;display:block;line-height:1.35;margin-bottom:4px}
-.news-body p{font-size:11.5px;color:#CBD5E1;line-height:1.4;margin-bottom:6px}
-.news-meta{font-size:11px;color:#94A3B8;display:flex;align-items:center;justify-content:space-between}
+.news-body b{font-size:13px;color:#F2F5F7;display:block;line-height:1.35;margin-bottom:4px}
+.news-body p{font-size:11.5px;color:#9AA8B5;line-height:1.4;margin-bottom:6px}
+.news-meta{font-size:11px;color:#9AA8B5;display:flex;align-items:center;justify-content:space-between}
 
 /* KARTU KEUNGGULAN 2x2 */
 .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.feature-box{background:#1B183C;border:1px solid #2A265E;border-radius:14px;padding:16px 12px;text-align:center}
+.feature-box{background:radial-gradient(ellipse at 50% 100%, rgba(37, 99, 235, 0.25) 0%, rgba(20, 20, 20, 0) 68%), #141414;border:1px solid #2E3D4D;border-radius:14px;padding:16px 12px;text-align:center}
 .feature-circle{width:42px;height:42px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:18px}
 .fc-green{background:#143628;color:#4ADE80}
-.fc-purple{background:#252159;color:#A5B4FC}
-.fc-amber{background:#3B2B14;color:#FBBF24}
+.fc-purple{background:#1E2A36;color:#F5C518}
+.fc-amber{background:#3B2B14;color:#F5C518}
 .fc-blue{background:#172B4D;color:#60A5FA}
-.feature-box b{font-size:13.5px;color:#F8FAFC;display:block;margin-bottom:4px}
-.feature-box span{font-size:11.5px;color:#94A3B8;line-height:1.35;display:block}
+.feature-box b{font-size:13.5px;color:#F2F5F7;display:block;margin-bottom:4px}
+.feature-box span{font-size:11.5px;color:#9AA8B5;line-height:1.35;display:block}
 
 /* METODE PEMBAYARAN GRID 4x2 */
 .pay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.pay-box{background:#1B183C;border:1px solid #2D2863;border-radius:12px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.pay-box{background:#1E2A36;border:1px solid #2E3D4D;border-radius:12px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .pay-logo{height:24px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;letter-spacing:-0.3px}
-.pay-box span{font-size:11px;color:#475569;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.pay-more{text-align:center;font-size:12px;color:#94A3B8;margin-top:12px;font-weight:500}
+.pay-box span{font-size:11px;color:#9AA8B5;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pay-more{text-align:center;font-size:12px;color:#9AA8B5;margin-top:12px;font-weight:500}
 
 /* FOOTER PUTIH */
-.footer-navy{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border-radius:18px;padding:24px 18px;text-align:center;color:#F8FAFC;margin-bottom:14px;box-shadow:0 4px 18px rgba(0,0,0,0.4);border:1px solid #2E2E2E}
+.footer-navy{background:#141E28;border-radius:18px;padding:24px 18px;text-align:center;color:#F2F5F7;margin-bottom:14px;box-shadow:0 4px 18px rgba(0,0,0,0.4);border:1px solid #2E3D4D}
 .footer-navy img{height:42px;width:auto;margin:0 auto 10px;display:block;object-fit:contain}
-.footer-navy p{font-size:12.5px;color:#94A3B8;line-height:1.5;max-width:520px;margin:0 auto 14px}
+.footer-navy p{font-size:12.5px;color:#9AA8B5;line-height:1.5;max-width:520px;margin:0 auto 14px}
 .footer-nav-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.footer-nav-links a{color:#E0E7FF;background:#1E1B4B;border:1px solid #312E81;padding:10px 0;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
-.footer-copy{font-size:11px;color:#64748B;border-top:1px solid #2E2E2E;padding-top:12px}
+.footer-nav-links a{color:#F2F5F7;background:#141E28;border:1px solid #2E3D4D;padding:10px 0;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.footer-copy{font-size:11px;color:#9AA8B5;border-top:1px solid #2E3D4D;padding-top:12px}
 
 /* FLOATING BANTUAN PILL */
-.fab-bantuan{position:fixed;right:14px;bottom:90px;z-index:95;background:linear-gradient(135deg,#1E1B4B 0%,#4338CA 100%);color:#FFFFFF;border:none;border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(30,27,75,0.36);cursor:pointer;text-decoration:none}
-.fab-bantuan svg{width:18px;height:18px;stroke:#FFFFFF;fill:none;stroke-width:2}
+.fab-bantuan{position:fixed;right:14px;bottom:90px;z-index:95;background:#14202D;color:#F5C518;border:1px solid #33475E;border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,0.45);cursor:pointer;text-decoration:none}
+.fab-bantuan svg{width:18px;height:18px;stroke:#F5C518;fill:none;stroke-width:2}
 
 /* BOTTOM NAVIGATION BAR */
-.bottom-nav{position:fixed;left:10px;right:10px;bottom:10px;height:68px;background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border:1px solid #282459;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:space-around;z-index:98;padding:0 8px}
-.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#94A3B8;font-size:11px;font-weight:600;cursor:pointer;border:none;background:transparent;padding:6px 0}
+.bottom-nav{position:fixed;left:10px;right:10px;bottom:10px;height:68px;background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(13, 22, 32, 0) 68%), #0D1620;border:1px solid #2E3D4D;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:space-around;z-index:98;padding:0 8px}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#9AA8B5;font-size:11px;font-weight:600;cursor:pointer;border:none;background:transparent;padding:6px 0}
 .bnav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.bnav-item.on{color:#FDE047;font-weight:700}
+.bnav-item.on{color:#F5C518;font-weight:700}
 
 /* =========================================================
    HALAMAN DETAIL ORDER (BACKGROUND PRODUK ABU MUDA & CARD ABU PUTIH)
    ========================================================= */
-#detail{position:fixed;inset:0;background:rgba(6,5,18,0.88);display:none;overflow:auto;z-index:200;padding-bottom:170px}
-.box{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;margin:0;border-radius:0;padding:18px;padding-bottom:180px;min-height:100vh}
-.close{float:right;cursor:pointer;font-size:18px;width:32px;height:32px;border-radius:50%;background:#1B183C;border:1px solid #312E81;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.35);color:#FDE047;font-weight:700}
-#dJudul{font-size:20px;font-weight:800;color:#F8FAFC;margin-top:6px}
-#dSub{font-size:12.5px;color:#94A3B8;margin-top:2px}
-input{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #6366F1;background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;color:#F8FAFC;margin:6px 0 8px;font-size:14px;outline:none}
-input:focus,input:not(:placeholder-shown){background:#1B183C;color:#F8FAFC;border-color:#6366F1}
-label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px}
+#detail{position:fixed;inset:0;background:rgba(10,17,24,0.92);display:none;overflow:auto;z-index:200;padding-bottom:170px}
+.box{background:radial-gradient(ellipse at 50% 100%, rgba(37, 99, 235, 0.55) 0%, rgba(20, 20, 20, 0) 68%), #141414;background-attachment:fixed;margin:0;border-radius:0;padding:18px;padding-bottom:180px;min-height:100vh}
+.close{float:right;cursor:pointer;font-size:18px;width:32px;height:32px;border-radius:50%;background:#1E2A36;border:1px solid #2E3D4D;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.35);color:#F5C518;font-weight:700}
+#dJudul{font-size:20px;font-weight:800;color:#F2F5F7;margin-top:6px}
+#dSub{font-size:12.5px;color:#9AA8B5;margin-top:2px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2E3D4D;background:#0D1620;color:#F2F5F7;margin:6px 0 8px;font-size:14px;outline:none}
+input:focus{border-color:#F5C518}
+label{font-size:13px;font-weight:700;color:#F2F5F7;display:block;margin-top:12px}
 
 /* GAME HERO - DETAIL GAME */
-.game-hero{margin:-18px -18px 10px -18px;overflow:hidden;background:linear-gradient(135deg,#1E1B4B 0%,#312E81 55%,#4338CA 100%);width:calc(100% + 36px)}
-.game-hero-banner-wrap{position:relative;width:100%;background:#1E1B4B;overflow:hidden}
-.game-hero-banner{content:url('https://wsrv.nl/?url=i.ibb.co/FLZQcJtg/hero.jpg&w=1000&output=webp&q=80');width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;display:block}
+.game-hero{margin:-18px -18px 10px -18px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(13, 22, 32, 0) 68%), #0D1620;width:calc(100% + 36px)}
+.game-hero-banner-wrap{position:relative;width:100%;background:#141E28;overflow:hidden}
+.game-hero-banner{content:url('https://files.catbox.moe/knorlu.jpg');width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;display:block}
 .game-hero-info{display:flex;align-items:flex-end;gap:12px;padding:0 16px;margin-top:-44px;margin-bottom:8px;position:relative;z-index:2}
 .game-hero-thumb{width:68px;height:68px;border-radius:16px;object-fit:cover;background:#FFFFFF;border:3px solid #FFFFFF;box-shadow:0 4px 12px rgba(0,0,0,0.22);flex-shrink:0}
 .game-hero-text{padding-bottom:4px}
-.game-hero-title{font-size:22px;font-weight:800;color:#F8FAFC;line-height:1.1;margin:0}
-.game-hero-sub{font-size:13px;color:#94A3B8;margin-top:2px}
+.game-hero-title{font-size:22px;font-weight:800;color:#F2F5F7;line-height:1.1;margin:0}
+.game-hero-sub{font-size:13px;color:#9AA8B5;margin-top:2px}
 
-#listProduk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;background:radial-gradient(ellipse 85% 65% at 50% 0%,rgba(212,168,23,0.16) 0%,rgba(20,20,20,0) 70%),#141414;padding:10px;border-radius:16px;border:1px solid #2E2E2E}
-.sekat-nominal{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:12px;margin-bottom:4px;padding-bottom:6px;border-bottom:1px solid rgba(212,168,23,0.22);color:#FDE047;font-size:12.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+#listProduk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;background:#141414;padding:10px;border-radius:16px;border:1px solid #2E3D4D}
+.sekat-nominal{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:12px;margin-bottom:4px;padding-bottom:6px;border-bottom:1px solid rgba(46,61,77,0.6);color:#F5C518;font-size:12.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
 .sekat-nominal:first-child{margin-top:0}
-.produk{position:relative;background:linear-gradient(135deg,#1E1633 0%,#2D1E4F 55%,#3E2766 100%);border:1.5px solid #2E2E2E;border-radius:16px;padding:13px 12px;display:flex;flex-direction:column;justify-content:space-between;min-height:138px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.35);transition:all .14s ease;overflow:visible}
-.produk:active,.produk.active,.produk.selected{transform:translateY(1px);border-color:#FDE047;background:linear-gradient(135deg,#2D1E4F 0%,#3E2766 55%,#5B21B6 100%);box-shadow:0 4px 16px rgba(212,168,23,0.25)}
-.p-badge{position:absolute;top:-8px;right:10px;background:linear-gradient(135deg,#1E1633,#3E2766);color:#FDE047;border:1px solid rgba(212,168,23,0.35);font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:.4px}
-.produk .p-nama{font-size:13.5px;font-weight:700;color:#F8FAFC;line-height:1.3}
+.produk{position:relative;background:radial-gradient(ellipse at 50% 100%, rgba(37, 99, 235, 0.55) 0%, rgba(20, 20, 20, 0) 68%), #141414;border:1.5px solid #2E3D4D;border-radius:16px;padding:13px 12px;display:flex;flex-direction:column;justify-content:space-between;min-height:138px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.35);transition:all .14s ease;overflow:visible}
+.produk:active,.produk.active,.produk.selected{transform:translateY(1px);border-color:#F5C518;background:#1E2A36;box-shadow:0 4px 16px rgba(245,197,24,0.28)}
+.p-badge{position:absolute;top:-8px;right:10px;background:#1E2A36;color:#F5C518;border:1px solid rgba(245,197,24,0.4);font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:.4px}
+.produk .p-nama{font-size:13.5px;font-weight:700;color:#F2F5F7;line-height:1.3}
 .produk .p-harga{display:flex;gap:6px;align-items:center;margin-top:8px}
-.produk .p-harga b{color:#FDE047;font-size:16px;font-weight:800}
-.p-coret{font-size:11.5px;color:#CBD5E1;text-decoration:line-through;display:block;margin-top:4px}
-.p-hemat{background:linear-gradient(90deg, #1E3A8A 0%, #2563EB 65%, #3B82F6 100%) !important;color:#FFFFFF !important;border:none !important;font-size:11px;font-weight:800;text-align:center;padding:6px 14px 6px 8px;margin-top:8px;margin-left:-12px;margin-right:-12px;margin-bottom:-13px;border-radius:0 0 0 14px;clip-path:polygon(0 0, 100% 0, 88% 100%, 0 100%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:calc(100% + 24px);max-width:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:4px}
+.produk .p-harga b{color:#F5C518;font-size:16px;font-weight:800}
+.p-coret{font-size:11.5px;color:#9AA8B5;text-decoration:line-through;display:block;margin-top:4px}
+.p-hemat{background:linear-gradient(90deg, #1E3A8A 0%, #4169E1 100%) !important;color:#FFFFFF !important;border:none !important;font-size:11px;font-weight:800;text-align:center;padding:6px 14px 6px 8px;margin-top:8px;margin-left:-12px;margin-right:-12px;margin-bottom:-13px;border-radius:0 0 0 14px;clip-path:polygon(0 0, 100% 0, 88% 100%, 0 100%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:calc(100% + 24px);max-width:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:4px}
 
-#bottomBar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(135deg,#1E1633 0%,#2D1E4F 55%,#3E2766 100%);border-top-left-radius:16px;border-top-right-radius:16px;padding:6px 12px 8px;z-index:300;display:none;max-height:22vh;overflow:auto;box-shadow:0 -6px 28px rgba(0,0,0,0.6);border-top:1px solid rgba(212,168,23,0.28)}
-.cart-item{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px dashed rgba(212,168,23,0.22);font-size:12px;color:#F8FAFC}
-.cart-qty button{width:20px;height:20px;border:1px solid rgba(212,168,23,0.35);border-radius:6px;background:#1E1633;color:#FDE047;font-weight:800;font-size:11px;cursor:pointer}
+#bottomBar{position:fixed;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(20, 30, 40, 0) 68%), #141E28;border-top-left-radius:16px;border-top-right-radius:16px;padding:6px 12px 8px;z-index:300;display:none;max-height:22vh;overflow:auto;box-shadow:0 -6px 28px rgba(0,0,0,0.6);border-top:1px solid rgba(46,61,77,0.8)}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px dashed rgba(46,61,77,0.6);font-size:12px;color:#F2F5F7}
+.cart-qty button{width:20px;height:20px;border:1px solid rgba(245,197,24,0.4);border-radius:6px;background:#141E28;color:#F5C518;font-weight:800;font-size:11px;cursor:pointer}
 
 #qrArea{margin-top:14px}
-.qrbox{background:radial-gradient(ellipse at 50% 0%,rgba(212,168,23,0.22) 0%,rgba(20,20,20,0) 68%),#141414;border:1px solid #2E2E2E;border-radius:18px;padding:5px 16px;text-align:center;box-shadow:0 4px 16px rgba(15,23,42,0.08)}
-.detail-footer{margin-top:18px;background:radial-gradient(ellipse at 50% 0%,rgba(212,168,23,0.22) 0%,rgba(20,20,20,0) 68%),#141414;border:1px solid #2E2E2E;border-radius:16px;padding:16px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,0.35)}
-.detail-footer .f-star{color:#FDE047;font-size:12.5px;font-weight:700;margin:6px 0 3px}
-.detail-footer .f-tag{font-size:12px;color:#94A3B8}
+.qrbox{background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(20, 30, 40, 0) 68%), #141E28;border:1px solid #2E3D4D;border-radius:18px;padding:5px 16px;text-align:center;box-shadow:0 4px 16px rgba(15,23,42,0.08)}
+.detail-footer{margin-top:18px;background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(20, 30, 40, 0) 68%), #141E28;border:1px solid #2E3D4D;border-radius:16px;padding:16px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,0.35)}
+.detail-footer .f-star{color:#F5C518;font-size:12.5px;font-weight:700;margin:6px 0 3px}
+.detail-footer .f-tag{font-size:12px;color:#9AA8B5}
 .detail-footer .f-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
-.detail-footer .f-item{background:linear-gradient(135deg,#1E1633 0%,#2D1E4F 55%,#3E2766 100%);border:1px solid #2E2E2E;border-radius:12px;padding:10px 4px;font-size:11px;color:#CBD5E1;line-height:1.4}
-.detail-footer .f-item b{display:block;font-size:15px;margin-bottom:2px;color:#FDE047}
+.detail-footer .f-item{background:#141E28;border:1px solid #2E3D4D;border-radius:12px;padding:10px 4px;font-size:11px;color:#9AA8B5;line-height:1.4}
+.detail-footer .f-item b{display:block;font-size:15px;margin-bottom:2px;color:#F5C518}
 
 /* KHUSUS MOBILE SAAT MODE QRIS AKTIF (TIDAK MENGUBAH TAMPILAN DESKTOP 2 KOLOM) */
 @media (max-width:767px){
@@ -232,7 +232,7 @@ label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px
     min-height:100dvh;
     overflow:hidden !important;
     padding:0 !important;
-    background:#090818;
+    background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(10, 17, 24, 0) 68%), #0A1118;
   }
   body.qr-mobile-open #detail .box > *:not(#checkoutBox){
     display:none !important;
@@ -246,7 +246,7 @@ label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px
     overflow-y:auto !important;
     -webkit-overflow-scrolling:touch;
     overscroll-behavior:contain;
-    background:#090818;
+    background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(10, 17, 24, 0) 68%), #0A1118;
     padding:14px 16px 32px !important;
     border-top:none !important;
     z-index:500;
@@ -262,11 +262,11 @@ label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px
 .grid-all{grid-template-columns:repeat(5,1fr);gap:14px}
 .feature-grid{grid-template-columns:repeat(4,1fr)}
 .pay-grid{grid-template-columns:repeat(8,1fr)}
-.bottom-nav{max-width:600px;left:50%;transform:translateX(-50%);border-radius:18px;bottom:10px;border:1px solid #2D2863}
+.bottom-nav{max-width:600px;left:50%;transform:translateX(-50%);border-radius:18px;bottom:10px;border:1px solid #2E3D4D}
 .fab-bantuan{bottom:84px;right:24px}
 #detail{padding:24px calc((100vw - 1100px)/2)}
 #detail .box{width:63%;max-width:690px;margin:0;border-radius:18px;padding-bottom:30px}
-#checkoutBox{position:fixed;top:24px;right:max(16px,calc((100vw - 1100px)/2));width:34%;max-width:380px;max-height:calc(100vh - 48px);overflow-y:auto;border-radius:18px;background:#13112B;border:1px solid #2D2863;padding:18px;box-shadow:0 12px 32px rgba(15,23,42,0.22);z-index:999}
+#checkoutBox{position:fixed;top:24px;right:max(16px,calc((100vw - 1100px)/2));width:34%;max-width:380px;max-height:calc(100vh - 48px);overflow-y:auto;border-radius:18px;background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(13, 22, 32, 0) 68%), #0D1620;border:1px solid #2E3D4D;padding:18px;box-shadow:0 12px 32px rgba(15,23,42,0.22);z-index:999}
 #bottomBar{position:static;width:100%;padding:0;border:none;box-shadow:none}
 }
 .pay-logo-img{width:100%;height:38px;object-fit:contain;display:block;background:#fff}
@@ -305,11 +305,11 @@ label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px
 <!-- 1. BANNER SLIDER FULL -->
 <div class="slider">
 <div class="slides" id="slides">
-<div class="slide"><img src="https://wsrv.nl/?url=files.catbox.moe/pjkke8.jpg&w=1000&output=webp&q=80" alt="Banner 1" loading="eager" fetchpriority="high" decoding="async"></div>
-<div class="slide"><img src="https://wsrv.nl/?url=files.catbox.moe/6j1q83.jpg&w=1000&output=webp&q=80" alt="Banner 2" loading="lazy" decoding="async"></div>
-<div class="slide"><img src="https://wsrv.nl/?url=files.catbox.moe/xewket.jpg&w=1000&output=webp&q=80" alt="Banner 3" loading="lazy" decoding="async"></div>
-<div class="slide"><img src="https://wsrv.nl/?url=files.catbox.moe/k3atoe.jpg&w=1000&output=webp&q=80" alt="Banner 4" loading="lazy" decoding="async"></div>
-<div class="slide"><img src="https://wsrv.nl/?url=files.catbox.moe/fyqlyp.jpg&w=1000&output=webp&q=80" alt="Banner 5" loading="lazy" decoding="async"></div>
+<div class="slide"><img src="https://files.catbox.moe/u982n3.jpg" alt="Banner 1" loading="eager" fetchpriority="high" decoding="async"></div>
+<div class="slide"><img src="https://files.catbox.moe/25dnnk.jpg" alt="Banner 2" loading="lazy" decoding="async"></div>
+<div class="slide"><img src="https://files.catbox.moe/vbdhzu.jpg" alt="Banner 3" loading="lazy" decoding="async"></div>
+<div class="slide"><img src="https://files.catbox.moe/14tcim.jpg" alt="Banner 4" loading="lazy" decoding="async"></div>
+<div class="slide"><img src="https://files.catbox.moe/mrclcx.jpg" alt="Banner 5" loading="lazy" decoding="async"></div>
 </div>
 <div class="dots" id="dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
 </div>
@@ -364,21 +364,21 @@ label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px
   </div>
 
   <!-- ====== PENANDA BERITA 1 - GANTI DI SINI KALO ADA BERITA BARU ====== -->
-  <div onclick="event.preventDefault(); event.stopPropagation(); bukaBerita('berita-1'); return false;" style="border-radius:14px;overflow:hidden;background:transparent;border:1px solid #2E2E2E;margin-bottom:12px;cursor:pointer">
+  <div onclick="event.preventDefault(); event.stopPropagation(); bukaBerita('berita-1'); return false;" style="border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%, rgba(37, 99, 235, 0.25) 0%, rgba(20, 20, 20, 0) 68%), #141414;border:1px solid #2E3D4D;margin-bottom:12px;cursor:pointer">
 <img src="https://wsrv.nl/?url=files.catbox.moe/2zy8qi.webp&w=800&h=320&fit=cover&output=webp&q=80" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:160px;object-fit:cover;display:block">
     <div style="padding:12px">
 <b style="font-size:14.5px;line-height:1.4;display:block">Timnas Esports Indonesia Juara Umum IESF WEC 2026, Sabet 3 Emas</b>
-      <p style="font-size:12.5px;color:#A5B4FC;margin-top:6px">🕒 Baca selengkapnya</p>
+      <p style="font-size:12.5px;color:#F5C518;margin-top:6px">🕒 Baca selengkapnya</p>
     </div>
   </div>
   <!-- ====== AKHIR BERITA 1 ====== -->
 
   <!-- ====== PENANDA BERITA 2 - WEC 2026 ====== -->
-  <div onclick="event.preventDefault(); event.stopPropagation(); bukaBerita('berita-1'); return false;" style="border-radius:14px;overflow:hidden;background:transparent;border:1px solid #2E2E2E;margin-bottom:12px;cursor:pointer">
+  <div onclick="event.preventDefault(); event.stopPropagation(); bukaBerita('berita-1'); return false;" style="border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%, rgba(37, 99, 235, 0.25) 0%, rgba(20, 20, 20, 0) 68%), #141414;border:1px solid #2E3D4D;margin-bottom:12px;cursor:pointer">
 <img src="https://wsrv.nl/?url=files.catbox.moe/g514gg.webp&w=800&h=320&fit=cover&output=webp&q=80" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:160px;object-fit:cover;display:block">
     <div style="padding:12px">
 <b style="font-size:14.5px;line-height:1.4;display:block">Perjalanan Timnas eFootball di IESF 2026 Terhenti, Kalah Lawan Yordania</b>
-      <p style="font-size:12.5px;color:#A5B4FC;margin-top:6px">🕒 Baca selengkapnya</p>
+      <p style="font-size:12.5px;color:#F5C518;margin-top:6px">🕒 Baca selengkapnya</p>
     </div>
   </div>
   <!-- ====== AKHIR BERITA 2 ====== -->
@@ -386,10 +386,10 @@ label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px
 
 <!-- === ISI DALEM BERITA 1 === -->
 <div id="berita-1" class="section-card" style="display:none">
-  <div onclick="event.preventDefault(); event.stopPropagation(); tutupBerita(); return false;" style="cursor:pointer;font-size:14px;color:#A5B4FC;font-weight:600">< Kembali</div>
+  <div onclick="event.preventDefault(); event.stopPropagation(); tutupBerita(); return false;" style="cursor:pointer;font-size:14px;color:#F5C518;font-weight:600">< Kembali</div>
 <img src="https://wsrv.nl/?url=files.catbox.moe/2zy8qi.webp&w=800&h=320&fit=cover&output=webp&q=80" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:160px;object-fit:cover;display:block">
 <h2 style="font-size:20px;line-height:1.3">Timnas Esports Indonesia Juara Umum IESF WEC 2026, Sabet 3 Emas</h2>
-  <p style="color:#888;font-size:13px">📅 21 Des 2026</p>
+  <p style="color:#9AA8B5;font-size:13px">📅 21 Des 2026</p>
   <p style="line-height:1.7;font-size:15px">TOKOGACHA - Halo Sobat Gamers! Kabar membanggakan datang dari panggung esports dunia. Timnas Esports Indonesia resmi jadi juara umum IESF World Esports Championship (WEC) 2026!<br><br>Bermain di kandang sendiri, ICE BSD Tangerang pada 15-20 Desember 2026, skuad Merah Putih pulang bawa 3 medali emas dan 1 perunggu dari 7 nomor yang dipertandingkan.</p>
   <h3>3 Emas dari Mobile Legends dan Dota 2</h3>
   <p style="line-height:1.7;font-size:15px">Emas pertama datang dari Mobile Legends Women yang sukses ngalahin Mesir di Grand Final, dipimpin kapten Cindy Laurent Siswanto alias Cinnyyy yang juga jadi MVP.<br><br>Emas kedua disumbang Dota 2 usai bungkam Belarus di Grand Final. Sejak game pertama Indonesia udah dominan, dan Mustofa Dzikry "Jikroy" Pamungkas terpilih jadi MVP.<br><br>Penutupnya paling dramatis, Mobile Legends Men ngalahin Myanmar 3-1 di Grand Final. Aran dan kawan-kawan resmi ngunci gelar juara umum buat Indonesia, dengan Drichel jadi MVP.</p>
@@ -398,10 +398,10 @@ label{font-size:13px;font-weight:700;color:#E2E8F0;display:block;margin-top:12px
 </div>
 <!-- === ISI DALEM BERITA 2 === -->
 <div id="berita-2" class="section-card" style="display:none">
-  <div onclick="event.preventDefault(); event.stopPropagation(); tutupBerita(); return false;" style="cursor:pointer;font-size:14px;color:#A5B4FC;font-weight:600">< Kembali</div>
+  <div onclick="event.preventDefault(); event.stopPropagation(); tutupBerita(); return false;" style="cursor:pointer;font-size:14px;color:#F5C518;font-weight:600">< Kembali</div>
 <img src="https://wsrv.nl/?url=files.catbox.moe/g514gg.webp&w=800&h=320&fit=cover&output=webp&q=80" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:160px;object-fit:cover;display:block">
 <h2 style="font-size:20px;line-height:1.3">Perjalanan Timnas eFootball di IESF 2026 Terhenti, Kalah Lawan Yordania</h2>
-  <p style="color:#888;font-size:13px">📅 18 Des 2026</p>
+  <p style="color:#9AA8B5;font-size:13px">📅 18 Des 2026</p>
   <p style="line-height:1.7;font-size:15px">TOKOGACHA - Halo Sobat Gamers! Perjalanan Timnas eFootball Indonesia di IESF World Esports Championship (WEC) 2026 harus terhenti di perempat final.<br><br>Bermain di ICE BSD, Tangerang, Elga Cahya Putra kalah 0-2 dari wakil Yordania, Sief Addeen Jaser Fahed Dababneh alias Alhacker55, dalam format best of 3 (Bo3).</p>
   <h3>Defense Yordania Terlalu Rapih</h3>
   <p style="line-height:1.7;font-size:15px">Elga mengakui lawannya tampil lebih baik dan pantas menang. Alhacker55 dinilai lebih efektif, lebih pintar ambil momentum, dan defense-nya rapih banget selama dua game.<br><br>"Tadi itu mungkin si Jordan layak menang lah ya. Dia tampil lebih bagus cuman ya sengit lah permainan," ungkap Elga usai pertandingan.</p>
@@ -478,10 +478,10 @@ function tutupBerita(){
 <img src="https://wsrv.nl/?url=files.catbox.moe/hz4yx4.webp" alt="tokogacha" style="height:65px;width:auto;max-width:260px;object-fit:contain;display:block;margin:0 auto;mix-blend-mode:screen">
     <p>Topup Game Terlengkap &amp; Termurah di Indonesia. Legalitas 100%, keamanan terpercaya, dan layanan 24 jam.</p>
     <div class="footer-nav-links">
-      <a onclick="goTopup()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg> Beranda</a>
-      <a href="https://t.me/+6285211414527" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Telegram</a>
-      <a href="https://wa.me/6285211414527" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2 1c-.5 1.5-2 2-3 1.5-3-1-5.5-3.5-6.5-6.5-.5-1 0-2.5 1.5-3l1 2-1.5 1.5z"/></svg> WhatsApp</a>
-      <a onclick="bukaSemuaUlasan()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg> Ulasan</a>
+      <a onclick="goTopup()" style="background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(13, 22, 32, 0) 68%), #0D1620;color:#F5C518"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg> Beranda</a>
+      <a href="https://t.me/+6285211414527" target="_blank" style="background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(13, 22, 32, 0) 68%), #0D1620;color:#F5C518"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Telegram</a>
+      <a href="https://wa.me/6285211414527" target="_blank" style="background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(13, 22, 32, 0) 68%), #0D1620;color:#F5C518"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2 1c-.5 1.5-2 2-3 1.5-3-1-5.5-3.5-6.5-6.5-.5-1 0-2.5 1.5-3l1 2-1.5 1.5z"/></svg> WhatsApp</a>
+      <a onclick="bukaSemuaUlasan()" style="background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(13, 22, 32, 0) 68%), #0D1620;color:#F5C518"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg> Ulasan</a>
     </div>
     <div class="footer-copy">© 2026 TOKOGACHA. All rights reserved.</div>
   </div>
@@ -521,10 +521,10 @@ function tutupBerita(){
     <h2 id="dJudul"></h2>
     <p id="dSub"></p>
 
-<label id="lblNama">Nama</label><input id="inNama" placeholder="Nama">
+    <label id="lblNama">Nama</label><input id="inNama" placeholder="Nama">
     <label id="lblHP">No HP</label><input id="inHP" placeholder="0812xxxx">
     <label id="lblID">ID Game</label><input id="inID" placeholder="12345678">
-    <div id="ketVoucher" style="display:none;font-size:12px;line-height:1.5;color:#C7D2FE;background:#1B183C;border:1px dashed #4F46E5;border-radius:10px;padding:9px 11px;margin-top:6px">Kode voucher akan dikirim ke WA tersebut, harap masukkan nomor yang terhubung ke WhatsApp</div>
+    <div id="ketVoucher" style="display:none;font-size:12px;line-height:1.5;color:#9AA8B5;background:#1E2A36;border:1px dashed #F5C518;border-radius:10px;padding:9px 11px;margin-top:6px">Kode voucher akan dikirim ke WA tersebut, harap masukkan nomor yang terhubung ke WhatsApp</div>
 
     <label>Pilih Nominal / Item</label>
     <div id="listProduk"></div>
@@ -540,24 +540,24 @@ function tutupBerita(){
       </div>
     </div>
 
-    <div id="checkoutBox" style="background:#13112B;border-top:1px solid #2D2863">
+    <div id="checkoutBox" style="background:#0D1620;border-top:1px solid #2E3D4D">
       <div id="bottomBar">
         <div id="cartList" style="display:flex;flex-direction:column;gap:6px"></div>
-        <div id="cartEmpty" style="background:#1B183C;border:1px dashed #3730A3;border-radius:12px;padding:10px 12px;text-align:center;color:#CBD5E1;font-size:13px;font-weight:600">Pilih 1 produk (1 order = 1 item).</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:9px 12px;border-radius:12px;background:#1B183C;border:1px solid #2D2863;font-size:13.5px;font-weight:800;color:#F8FAFC">
+        <div id="cartEmpty" style="background:#1E2A36;border:1px dashed #F5C518;border-radius:12px;padding:10px 12px;text-align:center;color:#9AA8B5;font-size:13px;font-weight:600">Pilih 1 produk (1 order = 1 item).</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:9px 12px;border-radius:12px;background:#1E2A36;border:1px solid #2E3D4D;font-size:13.5px;font-weight:800;color:#F2F5F7">
           <span>Total Bayar:</span>
- <span id="cartTotal" style="color:#FDE047;font-size:15px">Rp 0</span>
+ <span id="cartTotal" style="color:#F5C518;font-size:15px">Rp 0</span>
         </div>
-<button class="btn-pesan" onclick="tampilDetail()" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#1E1B4B 0%,#4338CA 100%);color:#FFFFFF;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(30,27,75,0.32)">
-  <span style="display:flex;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
+<button class="btn-pesan" onclick="tampilDetail()" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:13px 16px;border:none;border-radius:14px;background:#F5C518;color:#0A1118;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(245,197,24,0.32)">
+  <span style="display:flex;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A1118" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
   <span>Pesan Sekarang</span>
 </button>
       </div>
 
-<div id="detail-pesanan" style="display:none;background:#1B183C;border:1px solid #2D2863;padding:14px;border-radius:12px;margin-top:12px;font-size:13px;color:#F8FAFC;line-height:1.7;text-align:left">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;color:#FDE047;margin-bottom:6px">
+<div id="detail-pesanan" style="display:none;background:#1E2A36;border:1px solid #2E3D4D;padding:14px;border-radius:12px;margin-top:12px;font-size:13px;color:#F2F5F7;line-height:1.7;text-align:left">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;color:#F5C518;margin-bottom:6px">
           <span>⚡ Detail Pesanan</span>
-          <button onclick="document.body.classList.remove('qr-mobile-open');document.getElementById('detail-pesanan').style.display='none';document.getElementById('btnKonfirmasiBayar').style.display='none';document.getElementById('bottomBar').style.display='block'" style="background:#262254;color:#F8FAFC;border:none;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer">✕ Tutup</button>
+          <button onclick="document.body.classList.remove('qr-mobile-open');document.getElementById('detail-pesanan').style.display='none';document.getElementById('btnKonfirmasiBayar').style.display='none';document.getElementById('bottomBar').style.display='block'" style="background:#1E2A36;color:#F2F5F7;border:none;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer">✕ Tutup</button>
         </div>
         <div id="isi-detail-pesanan"></div>
       </div>
@@ -566,22 +566,22 @@ function tutupBerita(){
 
 <div id="qrArea" style="display:none">
   <div class="qrbox">
-    <div style="display:none;font-size:11px;letter-spacing:2.5px;font-weight:800;color:#312E81">✦ TOKOGACHA ✦</div>
-    <b style="font-size:13.5px;color:#F8FAFC;display:block;margin:0 0 6px 0;letter-spacing:0.3px">SCAN QRIS UNTUK BAYAR</b>
-    <p id="qrNominal" style="display:none;font-size:13px;color:#CBD5E1;margin:8px 0"></p>
+    <div style="display:none;font-size:11px;letter-spacing:2.5px;font-weight:800;color:#2E3D4D">✦ TOKOGACHA ✦</div>
+    <b style="font-size:13.5px;color:#F2F5F7;display:block;margin:0 0 6px 0;letter-spacing:0.3px">SCAN QRIS UNTUK BAYAR</b>
+    <p id="qrNominal" style="display:none;font-size:13px;color:#9AA8B5;margin:8px 0"></p>
     
-<img src="https://images.weserv.nl/?url=i.ibb.co/nMgSChCY/gopayqris.png" alt="QRIS TokoGacha Store" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto;border-radius:12px;background:#fff;padding:8px;border:1px solid #E2E8F0">
+<img src="https://images.weserv.nl/?url=i.ibb.co/nMgSChCY/gopayqris.png" alt="QRIS TokoGacha Store" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto;border-radius:12px;background:#fff;padding:8px;border:1px solid #F2F5F7">
         
         <!-- Catatan Simpel -->
-        <div style="background:#1B183C;border:1px solid #3730A3;border-radius:8px;padding:7px 10px;margin:10px auto 0;max-width:300px;font-size:12px;color:#C7D2FE;text-align:center">
+        <div style="background:#1E2A36;border:1px solid #F5C518;border-radius:8px;padding:7px 10px;margin:10px auto 0;max-width:300px;font-size:12px;color:#9AA8B5;text-align:center">
           <b>PIXEL GAMING STORE</b> — Merchant resmi <b>TokoGacha</b>
         </div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 4px 4px;border-top:1px solid #2D2863;margin-top:12px">
-          <a href="#" onclick="downloadQR(event)" style="color:#A5B4FC;text-decoration:underline;font-size:14px;font-weight:700">⬇ Download QRIS</a>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 4px 4px;border-top:1px solid #2E3D4D;margin-top:12px">
+          <a href="#" onclick="downloadQR(event)" style="color:#F5C518;text-decoration:underline;font-size:14px;font-weight:700">⬇ Download QRIS</a>
           <div style="text-align:right">
-            <div style="color:#94A3B8;font-size:11px;letter-spacing:.8px">NOMINAL</div>
-            <p id="qrTotal" style="font-weight:800;font-size:16px;color:#FDE047;margin:0"></p>
+            <div style="color:#9AA8B5;font-size:11px;letter-spacing:.8px">NOMINAL</div>
+            <p id="qrTotal" style="font-weight:800;font-size:16px;color:#F5C518;margin:0"></p>
           </div>
         </div>
       </div>
@@ -589,7 +589,7 @@ function tutupBerita(){
 
 
       <div style="width:100%;padding:15px 0 5px 0;text-align:center">
-        <span onclick="resetKeBeranda(this)" style="color:#A5B4FC;font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline">Menu Utama ↩</span>
+        <span onclick="resetKeBeranda(this)" style="color:#F5C518;font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline">Menu Utama ↩</span>
       </div>
     </div>
   </div>
@@ -669,14 +669,14 @@ function renderTxReviews() {
     <div class="news-item">
       <div class="news-body">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-          <span style="font-size:10.5px;font-weight:800;color:#312E81;background:#E0E7FF;padding:2px 8px;border-radius:999px">#${item.kode}</span>
-          <span style="font-size:11px;color:#EAB308">⭐⭐⭐⭐⭐</span>
+          <span style="font-size:10.5px;font-weight:800;color:#2E3D4D;background:#F2F5F7;padding:2px 8px;border-radius:999px">#${item.kode}</span>
+          <span style="font-size:11px;color:#F5C518">⭐⭐⭐⭐⭐</span>
         </div>
         <b>${item.produk}</b>
         <p>"${item.ulasan}"</p>
         <div class="news-meta">
           <span>${item.tujuan}</span>
-          <b style="color:#312E81">${item.nominal}</b>
+          <b style="color:#2E3D4D">${item.nominal}</b>
         </div>
       </div>
     </div>
@@ -689,22 +689,22 @@ function bukaSemuaUlasan() {
   if (!p) {
     p = document.createElement('div');
     p.id = 'ulasanPopup';
-    p.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+    p.style.cssText = 'position:fixed;inset:0;background:rgba(10,17,24,0.82);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
     const cards = txReviews.map(item => `
-      <div style="background:#1B183C;border:1px solid #2D2863;border-radius:12px;padding:10px;margin-bottom:8px">
+      <div style="background:#1E2A36;border:1px solid #2E3D4D;border-radius:12px;padding:10px;margin-bottom:8px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
-          <strong style="font-size:12.5px;color:#F8FAFC">${item.produk}</strong>
-          <span style="font-size:11px;font-weight:800;color:#FDE047">#${item.kode}</span>
+          <strong style="font-size:12.5px;color:#F2F5F7">${item.produk}</strong>
+          <span style="font-size:11px;font-weight:800;color:#F5C518">#${item.kode}</span>
         </div>
-        <div style="font-size:11px;color:#94A3B8;margin-bottom:4px">${item.tujuan} • ${item.nominal} • ⭐⭐⭐⭐⭐</div>
-        <div style="font-size:12px;color:#CBD5E1">"${item.ulasan}"</div>
+        <div style="font-size:11px;color:#9AA8B5;margin-bottom:4px">${item.tujuan} • ${item.nominal} • ⭐⭐⭐⭐⭐</div>
+        <div style="font-size:12px;color:#9AA8B5">"${item.ulasan}"</div>
       </div>
     `).join('');
     p.innerHTML = `
-      <div style="background:#13112B;border:1px solid #2D2863;color:#F8FAFC;width:100%;max-width:380px;border-radius:18px;padding:18px;max-height:82vh;overflow-y:auto;box-shadow:0 16px 40px rgba(0,0,0,.65)">
+      <div style="background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(13, 22, 32, 0) 68%), #0D1620;border:1px solid #2E3D4D;color:#F2F5F7;width:100%;max-width:380px;border-radius:18px;padding:18px;max-height:82vh;overflow-y:auto;box-shadow:0 16px 40px rgba(0,0,0,.65)">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <b style="font-size:16px;color:#FDE047">⭐ Ulasan Transaksi Terverifikasi</b>
-          <span onclick="document.getElementById('ulasanPopup').style.display='none'" style="cursor:pointer;font-size:20px;color:#64748B">✕</span>
+          <b style="font-size:16px;color:#F5C518">⭐ Ulasan Transaksi Terverifikasi</b>
+          <span onclick="document.getElementById('ulasanPopup').style.display='none'" style="cursor:pointer;font-size:20px;color:#9AA8B5">✕</span>
         </div>
         ${cards}
       </div>`;
@@ -766,12 +766,12 @@ function goCek(){
   if(!p){
     p=document.createElement('div');
     p.id='cekPopup';
-    p.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
-    p.innerHTML='<div style="background:#13112B;border:1px solid #2D2863;color:#F8FAFC;width:100%;max-width:360px;border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.65)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:16px;color:#FDE047">Cek Transaksi</b><span onclick="document.getElementById(\'cekPopup\').style.display=\'none\'" style="cursor:pointer;font-size:20px;color:#64748B">✕</span></div><div id="hasilCekOrder" style="margin-bottom:10px;font-size:13px;color:#64748B">Silakan masukkan kode order anda</div><input id="inputKodeCek" type="text" placeholder="CONTOH: PS-7256" style="width:100%;box-sizing:border-box;padding:11px 12px;background:#1B183C;color:#F8FAFC;border:1px solid #2D2863;border-radius:12px;margin-bottom:10px;text-transform:uppercase"><button onclick="cariOrderCek()" style="width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#1E1B4B 0%,#4338CA 100%);color:#FFFFFF;font-weight:700;cursor:pointer">Cari Pesanan</button></div>';
+    p.style.cssText='position:fixed;inset:0;background:rgba(10,17,24,0.82);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+    p.innerHTML='<div style="background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(13, 22, 32, 0) 68%), #0D1620;border:1px solid #2E3D4D;color:#F2F5F7;width:100%;max-width:360px;border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.65)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:16px;color:#F5C518">Cek Transaksi</b><span onclick="document.getElementById(\'cekPopup\').style.display=\'none\'" style="cursor:pointer;font-size:20px;color:#9AA8B5">✕</span></div><div id="hasilCekOrder" style="margin-bottom:10px;font-size:13px;color:#9AA8B5">Silakan masukkan kode order anda</div><input id="inputKodeCek" type="text" placeholder="CONTOH: PS-7256" style="width:100%;box-sizing:border-box;padding:11px 12px;background:#1E2A36;color:#F2F5F7;border:1px solid #2E3D4D;border-radius:12px;margin-bottom:10px;text-transform:uppercase"><button onclick="cariOrderCek()" style="width:100%;padding:12px;border:none;border-radius:12px;background:#F5C518;color:#FFFFFF;font-weight:700;cursor:pointer">Cari Pesanan</button></div>';
     document.body.appendChild(p)
   }else{
     let o=document.getElementById('hasilCekOrder');
-    if(o){o.style.color='#64748B';o.innerHTML='Silakan masukkan kode order anda'}
+    if(o){o.style.color='#9AA8B5';o.innerHTML='Silakan masukkan kode order anda'}
     let i=document.getElementById('inputKodeCek');
     if(i)i.value=''
   }
@@ -786,7 +786,7 @@ function cariOrderCek() {
   if (!hasilEl) return;
 
   if (!kodeCari) {
-    hasilEl.style.color = '#64748B';
+    hasilEl.style.color = '#9AA8B5';
     hasilEl.innerHTML = 'Silakan masukkan kode order anda';
     return;
   }
@@ -797,11 +797,11 @@ function cariOrderCek() {
   );
 
   if (!data) {
-    hasilEl.style.color = '#F8FAFC';
+    hasilEl.style.color = '#F2F5F7';
     hasilEl.innerHTML =
-      '<div style="background:#1B183C;border:1px solid #3730A3;border-radius:10px;padding:10px;line-height:1.5;text-align:left">' +
-        '<div style="color:#FDE047;font-weight:700;margin-bottom:4px">Kode ' + escHtml(kodeCari) + ' tidak ditemukan di perangkat ini.</div>' +
-        '<div style="font-size:12px;color:#CBD5E1">' +
+      '<div style="background:#1E2A36;border:1px solid #F5C518;border-radius:10px;padding:10px;line-height:1.5;text-align:left">' +
+        '<div style="color:#F5C518;font-weight:700;margin-bottom:4px">Kode ' + escHtml(kodeCari) + ' tidak ditemukan di perangkat ini.</div>' +
+        '<div style="font-size:12px;color:#9AA8B5">' +
           'Riwayat pesanan hanya tersimpan di browser/perangkat yang digunakan saat melakukan order. Simpan kode order Anda dan konfirmasi ke admin.' +
         '</div>' +
       '</div>';
@@ -817,15 +817,15 @@ function cariOrderCek() {
     ? `${data.id || '-'} (${data.zone})`
     : (data.id || '-');
 
-  hasilEl.style.color = '#F8FAFC';
+  hasilEl.style.color = '#F2F5F7';
   hasilEl.innerHTML =
-    '<div style="background:#1B183C;border:1px solid #3730A3;border-radius:10px;padding:10px;line-height:1.55;text-align:left">' +
+    '<div style="background:#1E2A36;border:1px solid #F5C518;border-radius:10px;padding:10px;line-height:1.55;text-align:left">' +
       '<div><b>Kode:</b> ' + escHtml(data.order || kodeCari) + '</div>' +
       '<div><b>Item:</b> ' + escHtml(itemTampil) + '</div>' +
       '<div><b>Tujuan/ID:</b> ' + escHtml(tujuanTampil) + '</div>' +
       '<div><b>Total:</b> ' + escHtml(totalTampil) + '</div>' +
       (data.waktu
-        ? '<div style="font-size:11px;color:#64748B;margin-top:4px">' + escHtml(data.waktu) + '</div>'
+        ? '<div style="font-size:11px;color:#9AA8B5;margin-top:4px">' + escHtml(data.waktu) + '</div>'
         : '') +
     '</div>';
 }
@@ -850,13 +850,13 @@ function goLeader() {
       const rank = idx + 1;
       const isTop1 = rank === 1;
       const rowBg = isTop1
-        ? 'background:#26214D;border:1px solid #FACC15;border-radius:12px;margin:4px 8px;padding:10px;'
-        : 'background:#13112B;border-bottom:1px solid #231F4E;padding:10px 16px;';
+        ? 'background:#1E2A36;border:1px solid #F5C518;border-radius:12px;margin:4px 8px;padding:10px;'
+        : 'background:#0D1620;border-bottom:1px solid #2E3D4D;padding:10px 16px;';
       let badge = '';
       if (rank === 1) {
-        badge = `<div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#FACC15,#EAB308);color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center">1</div>`;
+        badge = `<div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#F5C518,#CA8A04);color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center">1</div>`;
       } else if (rank === 2) {
-        badge = `<div style="width:28px;height:28px;border-radius:8px;background:#94A3B8;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center">2</div>`;
+        badge = `<div style="width:28px;height:28px;border-radius:8px;background:#9AA8B5;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center">2</div>`;
       } else if (rank === 3) {
         badge = `<div style="width:28px;height:28px;border-radius:8px;background:#D97706;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center">3</div>`;
       } else {
@@ -866,20 +866,20 @@ function goLeader() {
         <div style="display:flex;align-items:center;justify-content:space-between;${rowBg}">
           <div style="display:flex;align-items:center;gap:10px;min-width:0">
             ${badge}
-            <div style="font-weight:700;font-size:13px;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.nama}</div>
+            <div style="font-weight:700;font-size:13px;color:#F2F5F7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.nama}</div>
           </div>
           <div style="text-align:right;flex-shrink:0;margin-left:8px">
-            <div style="font-weight:800;font-size:13.5px;color:#FDE047;line-height:1.1">${item.poin}</div>
-            <div style="font-size:9px;font-weight:700;color:#64748B;letter-spacing:.5px">POIN</div>
+            <div style="font-weight:800;font-size:13.5px;color:#F5C518;line-height:1.1">${item.poin}</div>
+            <div style="font-size:9px;font-weight:700;color:#9AA8B5;letter-spacing:.5px">POIN</div>
           </div>
         </div>`;
     }).join('');
     p = document.createElement('div');
     p.id = 'lbPopup';
-    p.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+    p.style.cssText = 'position:fixed;inset:0;background:rgba(10,17,24,0.82);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
     p.innerHTML = `
-      <div style="background:#13112B;border:1px solid #2D2863;width:100%;max-width:360px;border-radius:18px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.65)">
-        <div style="background:linear-gradient(135deg,#1E1B4B 0%,#312E81 55%,#4338CA 100%);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between">
+      <div style="background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(13, 22, 32, 0) 68%), #0D1620;border:1px solid #2E3D4D;width:100%;max-width:360px;border-radius:18px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.65)">
+        <div style="background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(13, 22, 32, 0) 68%), #0D1620;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between">
           <span style="width:20px"></span>
           <b style="font-size:15px;letter-spacing:.8px">🏆 TOP SPENDER</b>
           <span onclick="document.getElementById('lbPopup').style.display='none'" style="cursor:pointer;font-size:20px;line-height:1">✕</span>
@@ -899,32 +899,32 @@ function goMasuk() {
   if (!p) {
     p = document.createElement('div');
     p.id = 'masukPopup';
-    p.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+    p.style.cssText = 'position:fixed;inset:0;background:rgba(10,17,24,0.82);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
     p.innerHTML = `
-      <div style="background:#13112B;border:1px solid #2D2863;color:#F8FAFC;width:100%;max-width:360px;border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.65)">
+      <div style="background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(13, 22, 32, 0) 68%), #0D1620;border:1px solid #2E3D4D;color:#F2F5F7;width:100%;max-width:360px;border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.65)">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <b style="font-size:16px;color:#FDE047">Masuk / Daftar Akun</b>
-          <span onclick="document.getElementById('masukPopup').style.display='none'" style="cursor:pointer;font-size:20px;color:#64748B">✕</span>
+          <b style="font-size:16px;color:#F5C518">Masuk / Daftar Akun</b>
+          <span onclick="document.getElementById('masukPopup').style.display='none'" style="cursor:pointer;font-size:20px;color:#9AA8B5">✕</span>
         </div>
-        <div style="background:#1B183C;border-left:3px solid #6366F1;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.5;color:#CBD5E1;margin-bottom:14px">
+        <div style="background:#1E2A36;border-left:3px solid #F5C518;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.5;color:#9AA8B5;margin-bottom:14px">
           <b>Info Akun TokoGacha:</b><br>
           Form ini ditujukan agar Anda dapat <b>mengisi saldo di akun TokoGacha</b> Anda. Tanpa daftar atau masuk pun, Anda <b>tetap bisa berbelanja</b> dan melakukan top up seperti biasa.
         </div>
         <div id="formAreaMasuk">
           <div id="pesanMasuk" style="font-size:12px;margin-bottom:8px;display:none"></div>
-          <input id="inNamaMasuk" type="text" placeholder="Nama Lengkap / Nickname" style="width:100%;box-sizing:border-box;padding:11px;background:#1B183C;color:#F8FAFC;border:1px solid #2D2863;border-radius:12px;margin-bottom:10px;font-size:13px">
-          <input id="inEmailMasuk" type="email" placeholder="Alamat Email" style="width:100%;box-sizing:border-box;padding:11px;background:#1B183C;color:#F8FAFC;border:1px solid #2D2863;border-radius:12px;margin-bottom:10px;font-size:13px">
-          <input id="inPassMasuk" type="password" placeholder="Password" style="width:100%;box-sizing:border-box;padding:11px;background:#1B183C;color:#F8FAFC;border:1px solid #2D2863;border-radius:12px;margin-bottom:14px;font-size:13px">
-          <button onclick="simpanAkunGacha()" style="width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#1E1B4B 0%,#4338CA 100%);color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer">Masuk / Lanjutkan</button>
+          <input id="inNamaMasuk" type="text" placeholder="Nama Lengkap / Nickname" style="width:100%;box-sizing:border-box;padding:11px;background:#1E2A36;color:#F2F5F7;border:1px solid #2E3D4D;border-radius:12px;margin-bottom:10px;font-size:13px">
+          <input id="inEmailMasuk" type="email" placeholder="Alamat Email" style="width:100%;box-sizing:border-box;padding:11px;background:#1E2A36;color:#F2F5F7;border:1px solid #2E3D4D;border-radius:12px;margin-bottom:10px;font-size:13px">
+          <input id="inPassMasuk" type="password" placeholder="Password" style="width:100%;box-sizing:border-box;padding:11px;background:#1E2A36;color:#F2F5F7;border:1px solid #2E3D4D;border-radius:12px;margin-bottom:14px;font-size:13px">
+          <button onclick="simpanAkunGacha()" style="width:100%;padding:12px;border:none;border-radius:12px;background:#F5C518;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer">Masuk / Lanjutkan</button>
         </div>
         <div id="profilAreaMasuk" style="display:none;text-align:center;padding:8px 0">
-          <div style="font-size:14px;margin-bottom:4px">Halo, <b id="tampilNamaUser" style="color:#FDE047"></b>!</div>
-          <div id="tampilEmailUser" style="font-size:12px;color:#64748B;margin-bottom:12px"></div>
-          <div style="background:#1B183C;padding:12px;border-radius:12px;margin-bottom:14px;border:1px solid #2D2863">
-            <div style="font-size:11px;color:#64748B">Saldo Akun TokoGacha</div>
+          <div style="font-size:14px;margin-bottom:4px">Halo, <b id="tampilNamaUser" style="color:#F5C518"></b>!</div>
+          <div id="tampilEmailUser" style="font-size:12px;color:#9AA8B5;margin-bottom:12px"></div>
+          <div style="background:#1E2A36;padding:12px;border-radius:12px;margin-bottom:14px;border:1px solid #2E3D4D">
+            <div style="font-size:11px;color:#9AA8B5">Saldo Akun TokoGacha</div>
             <div style="font-size:18px;font-weight:800;color:#16A34A;margin-top:2px">Rp 0</div>
           </div>
-          <button onclick="keluarAkunGacha()" style="width:100%;padding:10px;border:1px solid #6366F1;border-radius:12px;background:transparent;color:#A5B4FC;font-weight:700;cursor:pointer">Keluar Akun</button>
+          <button onclick="keluarAkunGacha()" style="width:100%;padding:10px;border:1px solid #F5C518;border-radius:12px;background:transparent;color:#F5C518;font-weight:700;cursor:pointer">Keluar Akun</button>
         </div>
       </div>`;
     document.body.appendChild(p);
@@ -939,7 +939,7 @@ function simpanAkunGacha() {
   const msg = document.getElementById('pesanMasuk');
   if (!nama || !email || !pass) {
     msg.style.display = 'block';
-    msg.style.color = '#FDE047';
+    msg.style.color = '#F5C518';
     msg.textContent = 'Harap lengkapi Nama, Email, dan Password.';
     return;
   }
@@ -2016,8 +2016,8 @@ function ensureSekatKapsulStyle() {
   st.textContent = `
     .sekat-kapsul-bar{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 8px;scrollbar-width:none;-ms-overflow-style:none}
     .sekat-kapsul-bar::-webkit-scrollbar{display:none}
-    .sekat-kapsul-btn{flex:0 0 auto;border:1px solid #2E2E32;background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;color:#CBD5E1;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(15,23,42,0.04);transition:all .15s ease}
-    .sekat-kapsul-btn.on{background:radial-gradient(ellipse at 50% 0%, rgba(212, 168, 23, 0.28) 0%, rgba(20, 20, 20, 0) 68%), #141414;border-color:#6366F1;color:#FDE047;font-weight:700;box-shadow:0 4px 14px rgba(67,56,202,0.45)}
+    .sekat-kapsul-btn{flex:0 0 auto;border:1px solid #2E3D4D;background:#141E28;color:#9AA8B5;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(15,23,42,0.04);transition:all .15s ease}
+    .sekat-kapsul-btn.on{background:#1E2A36;border-color:#F5C518;color:#F5C518;font-weight:700;box-shadow:0 4px 14px rgba(245,197,24,0.35)}
   `;
   document.head.appendChild(st);
 }
@@ -2104,7 +2104,7 @@ function tampilProduk(list) {
 
     let htmlPopuler = isPopuler ? `<span class="p-badge">POPULER</span>` : '';
     let htmlCoret = hemat > 0 ? `<span class="p-coret">${teksCoret}</span>` : '';
-    let htmlHemat = hemat > 0 ? `<div class="p-hemat" style="background:#EAB308;color:#422006;border-color:#CA8A04">🔥 Hemat Rp ${hemat.toLocaleString('id-ID')}</div>` : '';
+    let htmlHemat = hemat > 0 ? `<div class="p-hemat" style="background:linear-gradient(90deg,#1E3A8A 0%,#4169E1 100%);color:#FFFFFF;border-color:#1E3A8A">🔥 Hemat Rp ${hemat.toLocaleString('id-ID')}</div>` : '';
 
     lp.innerHTML += `
       <div class="produk" data-pi="${pi}" onclick="tambahKeranjang(${pi})">
@@ -2169,7 +2169,7 @@ function renderCart(){
   cart.forEach((c, i) => {
     c.qty = 1;
     total += c.harga;
-    cl.innerHTML += `<div class="cart-item"><div><div style="font-weight:600">${c.nama}</div><b style="color:#FDE047">${fmt(c.harga)}</b></div><div class="cart-qty"><button onclick="hapusCart(${i})">✕</button></div></div>`;
+    cl.innerHTML += `<div class="cart-item"><div><div style="font-weight:600">${c.nama}</div><b style="color:#F5C518">${fmt(c.harga)}</b></div><div class="cart-qty"><button onclick="hapusCart(${i})">✕</button></div></div>`;
   });
   document.getElementById('cartEmpty').style.display = cart.length ? 'none' : 'block';
   document.getElementById('cartTotal').innerText = fmt(total);
