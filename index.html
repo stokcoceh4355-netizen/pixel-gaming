@@ -353,6 +353,86 @@ label{font-size:13px;font-weight:700;color:#F2F5F7;display:block;margin-top:12px
   <div id="loadMoreWrap" class="lainnya-wrap"></div>
 
 <!-- 6. PROMO & NEWS - TOKOGACHA -->
+<style>
+  .berita-img-wrap {
+    width: 100%;
+    background: #0d131a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .berita-img-list {
+    width: 100%;
+    height: auto;
+    max-height: 260px;
+    object-fit: contain;
+    display: block;
+  }
+  .berita-img-detail {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    display: block;
+    border-radius: 12px;
+  }
+  .berita-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    background: rgba(20, 20, 20, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #2E3D4D;
+    border-radius: 10px;
+  }
+  .berita-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1f2d3d;
+    color: #F5C518;
+    border: 1px solid #395069;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .berita-back-btn:hover {
+    background: #293c52;
+  }
+  .berita-footer-btn {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px 16px;
+    background: #1f2d3d;
+    color: #F5C518;
+    border: 1px solid #395069;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+  }
+  @media (min-width: 768px) {
+    .berita-img-list {
+      max-height: 320px;
+    }
+    .berita-img-detail {
+      max-height: 480px;
+    }
+  }
+</style>
+
 <div class="section-card" id="list-berita">
   <div class="section-hdr">
     <div class="section-title">
@@ -366,9 +446,11 @@ label{font-size:13px;font-weight:700;color:#F2F5F7;display:block;margin-top:12px
 
   <!-- ====== PENANDA BERITA 1 - GANTI DI SINI KALO ADA BERITA BARU ====== -->
   <div onclick="event.preventDefault(); event.stopPropagation(); bukaBerita('berita-1'); return false;" style="border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%, rgba(37, 99, 235, 0.25) 0%, rgba(20, 20, 20, 0) 68%), #141414;border:1px solid #2E3D4D;margin-bottom:12px;cursor:pointer">
-<img src="https://wsrv.nl/?url=files.catbox.moe/2zy8qi.webp&w=800&h=320&fit=cover&output=webp&q=80" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:160px;object-fit:cover;display:block">
+    <div class="berita-img-wrap">
+      <img src="https://wsrv.nl/?url=files.catbox.moe/2zy8qi.webp&w=1200&fit=contain&output=webp&q=85" alt="Timnas Esports Indonesia Juara Umum IESF WEC 2026" loading="eager" fetchpriority="high" decoding="async" class="berita-img-list">
+    </div>
     <div style="padding:12px">
-<b style="font-size:14.5px;line-height:1.4;display:block">Timnas Esports Indonesia Juara Umum IESF WEC 2026, Sabet 3 Emas</b>
+      <b style="font-size:14.5px;line-height:1.4;display:block">Timnas Esports Indonesia Juara Umum IESF WEC 2026, Sabet 3 Emas</b>
       <p style="font-size:12.5px;color:#F5C518;margin-top:6px">🕒 Baca selengkapnya</p>
     </div>
   </div>
@@ -376,9 +458,11 @@ label{font-size:13px;font-weight:700;color:#F2F5F7;display:block;margin-top:12px
 
   <!-- ====== PENANDA BERITA 2 - WEC 2026 ====== -->
   <div onclick="event.preventDefault(); event.stopPropagation(); bukaBerita('berita-2'); return false;" style="border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%, rgba(37, 99, 235, 0.25) 0%, rgba(20, 20, 20, 0) 68%), #141414;border:1px solid #2E3D4D;margin-bottom:12px;cursor:pointer">
-<img src="https://wsrv.nl/?url=files.catbox.moe/g514gg.webp&w=800&h=320&fit=cover&output=webp&q=80" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:160px;object-fit:cover;display:block">
+    <div class="berita-img-wrap">
+      <img src="https://wsrv.nl/?url=files.catbox.moe/g514gg.webp&w=1200&fit=contain&output=webp&q=85" alt="Perjalanan Timnas eFootball di IESF 2026 Terhenti" loading="eager" fetchpriority="high" decoding="async" class="berita-img-list">
+    </div>
     <div style="padding:12px">
-<b style="font-size:14.5px;line-height:1.4;display:block">Perjalanan Timnas eFootball di IESF 2026 Terhenti, Kalah Lawan Yordania</b>
+      <b style="font-size:14.5px;line-height:1.4;display:block">Perjalanan Timnas eFootball di IESF 2026 Terhenti, Kalah Lawan Yordania</b>
       <p style="font-size:12.5px;color:#F5C518;margin-top:6px">🕒 Baca selengkapnya</p>
     </div>
   </div>
@@ -387,41 +471,64 @@ label{font-size:13px;font-weight:700;color:#F2F5F7;display:block;margin-top:12px
 
 <!-- === ISI DALEM BERITA 1 === -->
 <div id="berita-1" class="section-card" style="display:none">
-  <div onclick="event.preventDefault(); event.stopPropagation(); tutupBerita(); return false;" style="cursor:pointer;font-size:14px;color:#F5C518;font-weight:600">< Kembali</div>
-<img src="https://wsrv.nl/?url=files.catbox.moe/2zy8qi.webp&w=800&h=320&fit=cover&output=webp&q=80" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:160px;object-fit:cover;display:block">
-<h2 style="font-size:20px;line-height:1.3">Timnas Esports Indonesia Juara Umum IESF WEC 2026, Sabet 3 Emas</h2>
+  <div class="berita-topbar">
+    <button type="button" class="berita-back-btn" onclick="event.preventDefault(); event.stopPropagation(); tutupBerita(); return false;">‹ Kembali ke Berita</button>
+    <span style="color:#9AA8B5;font-size:12px;">Promo & News</span>
+  </div>
+  <div class="berita-img-wrap" style="margin-bottom:14px;border-radius:12px;">
+    <img src="https://wsrv.nl/?url=files.catbox.moe/2zy8qi.webp&w=1200&fit=contain&output=webp&q=85" alt="Timnas Esports Indonesia Juara Umum IESF WEC 2026" loading="eager" fetchpriority="high" decoding="async" class="berita-img-detail">
+  </div>
+  <h2 style="font-size:20px;line-height:1.3">Timnas Esports Indonesia Juara Umum IESF WEC 2026, Sabet 3 Emas</h2>
   <p style="color:#9AA8B5;font-size:13px">📅 21 Des 2026</p>
   <p style="line-height:1.7;font-size:15px">TOKOGACHA - Halo Sobat Gamers! Kabar membanggakan datang dari panggung esports dunia. Timnas Esports Indonesia resmi jadi juara umum IESF World Esports Championship (WEC) 2026!<br><br>Bermain di kandang sendiri, ICE BSD Tangerang pada 15-20 Desember 2026, skuad Merah Putih pulang bawa 3 medali emas dan 1 perunggu dari 7 nomor yang dipertandingkan.</p>
   <h3>3 Emas dari Mobile Legends dan Dota 2</h3>
   <p style="line-height:1.7;font-size:15px">Emas pertama datang dari Mobile Legends Women yang sukses ngalahin Mesir di Grand Final, dipimpin kapten Cindy Laurent Siswanto alias Cinnyyy yang juga jadi MVP.<br><br>Emas kedua disumbang Dota 2 usai bungkam Belarus di Grand Final. Sejak game pertama Indonesia udah dominan, dan Mustofa Dzikry "Jikroy" Pamungkas terpilih jadi MVP.<br><br>Penutupnya paling dramatis, Mobile Legends Men ngalahin Myanmar 3-1 di Grand Final. Aran dan kawan-kawan resmi ngunci gelar juara umum buat Indonesia, dengan Drichel jadi MVP.</p>
   <h3>PUBG Mobile Bawa Perunggu</h3>
   <p style="line-height:1.7;font-size:15px">Satu medali perunggu diraih tim PUBG Mobile dengan total 149 poin, di bawah Turki sang juara dengan 203 poin dan Kirgistan di posisi kedua dengan 159 poin.<br><br>Sementara itu Counter-Strike 2 Men, Counter-Strike 2 Women, dan eFootball belum berhasil bawa pulang medali kali ini, tapi perjuangannya tetap patut diapresiasi.<br><br><b>Rekap Medali Indonesia:</b><br>🥇 Mobile Legends Men<br>🥇 Mobile Legends Women<br>🥇 Dota 2<br>🥉 PUBG Mobile<br><br><b>Mau main kayak pro player Timnas? Top up diamond murah & cepet di TOKOGACHA aja, proses otomatis 24 jam!</b></p>
+  <button type="button" class="berita-footer-btn" onclick="event.preventDefault(); event.stopPropagation(); tutupBerita(); return false;">‹ Kembali ke Daftar Promo & News</button>
 </div>
+
 <!-- === ISI DALEM BERITA 2 === -->
 <div id="berita-2" class="section-card" style="display:none">
-  <div onclick="event.preventDefault(); event.stopPropagation(); tutupBerita(); return false;" style="cursor:pointer;font-size:14px;color:#F5C518;font-weight:600">< Kembali</div>
-<img src="https://wsrv.nl/?url=files.catbox.moe/g514gg.webp&w=800&h=320&fit=cover&output=webp&q=80" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:160px;object-fit:cover;display:block">
-<h2 style="font-size:20px;line-height:1.3">Perjalanan Timnas eFootball di IESF 2026 Terhenti, Kalah Lawan Yordania</h2>
+  <div class="berita-topbar">
+    <button type="button" class="berita-back-btn" onclick="event.preventDefault(); event.stopPropagation(); tutupBerita(); return false;">‹ Kembali ke Berita</button>
+    <span style="color:#9AA8B5;font-size:12px;">Promo & News</span>
+  </div>
+  <div class="berita-img-wrap" style="margin-bottom:14px;border-radius:12px;">
+    <img src="https://wsrv.nl/?url=files.catbox.moe/g514gg.webp&w=1200&fit=contain&output=webp&q=85" alt="Perjalanan Timnas eFootball di IESF 2026 Terhenti" loading="eager" fetchpriority="high" decoding="async" class="berita-img-detail">
+  </div>
+  <h2 style="font-size:20px;line-height:1.3">Perjalanan Timnas eFootball di IESF 2026 Terhenti, Kalah Lawan Yordania</h2>
   <p style="color:#9AA8B5;font-size:13px">📅 18 Des 2026</p>
   <p style="line-height:1.7;font-size:15px">TOKOGACHA - Halo Sobat Gamers! Perjalanan Timnas eFootball Indonesia di IESF World Esports Championship (WEC) 2026 harus terhenti di perempat final.<br><br>Bermain di ICE BSD, Tangerang, Elga Cahya Putra kalah 0-2 dari wakil Yordania, Sief Addeen Jaser Fahed Dababneh alias Alhacker55, dalam format best of 3 (Bo3).</p>
   <h3>Defense Yordania Terlalu Rapih</h3>
   <p style="line-height:1.7;font-size:15px">Elga mengakui lawannya tampil lebih baik dan pantas menang. Alhacker55 dinilai lebih efektif, lebih pintar ambil momentum, dan defense-nya rapih banget selama dua game.<br><br>"Tadi itu mungkin si Jordan layak menang lah ya. Dia tampil lebih bagus cuman ya sengit lah permainan," ungkap Elga usai pertandingan.</p>
   <h3>Sempat Tampil Ciamik</h3>
   <p style="line-height:1.7;font-size:15px">Sebelum terhenti, Elga sebenarnya tampil meyakinkan. Dia ngalahin India 2-0 di 64 besar, Makedonia Utara 2-0 di 32 besar, lalu Turki 2-1 di 16 besar.<br><br>Kekalahan ini kata Elga bakal jadi bahan evaluasi buat turnamen selanjutnya. Dia juga makasih ke supporter dan minta maaf belum bisa bawa pulang piala buat Indonesia.<br><br><b>Tetap semangat Elga! Buat Sobat yang mau push rank eFootball, top up koin murah & cepet di TOKOGACHA aja, proses otomatis 24 jam!</b></p>
+  <button type="button" class="berita-footer-btn" onclick="event.preventDefault(); event.stopPropagation(); tutupBerita(); return false;">‹ Kembali ke Daftar Promo & News</button>
 </div>
+
 <script>
 function bukaBerita(id){
-  document.getElementById('list-berita').style.display='none';
+  var list = document.getElementById('list-berita');
+  if (list) list.style.display = 'none';
+  document.querySelectorAll('[id^="berita-"]').forEach(function(item){
+    item.style.display = 'none';
+  });
   var el = document.getElementById(id);
-  el.style.display='block';
-  el.scrollIntoView({behavior:'smooth', block:'start'});
+  if (el) {
+    el.style.display = 'block';
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 function tutupBerita(){
-  document.getElementById('berita-1').style.display='none';
-  document.getElementById('berita-2').style.display='none';
-  var el = document.getElementById('list-berita');
-  el.style.display='block';
-  el.scrollIntoView({behavior:'smooth', block:'start'});
+  document.querySelectorAll('[id^="berita-"]').forEach(function(item){
+    item.style.display = 'none';
+  });
+  var list = document.getElementById('list-berita');
+  if (list) {
+    list.style.display = 'block';
+    list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 </script>
 
