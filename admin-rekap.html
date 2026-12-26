@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Rekap Order — TOKOGACHA</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+  body{background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.25) 0%, rgba(13, 22, 32, 0) 65%), #0D1620;color:#F2F5F7;min-height:100vh;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:1080px;margin:0 auto;padding:18px 14px 40px}
+
+  /* LOGIN CARD */
+  .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+  .login-card{width:100%;max-width:380px;background:#141E28;border:1px solid #2E3D4D;border-radius:18px;padding:24px 20px;box-shadow:0 16px 40px rgba(0,0,0,0.45)}
+  .login-brand{text-align:center;margin-bottom:18px}
+  .login-brand h1{font-size:20px;font-weight:800;color:#F5C518;letter-spacing:0.6px}
+  .login-brand p{font-size:12.5px;color:#9AA8B5;margin-top:4px}
+  label{display:block;font-size:12.5px;font-weight:700;color:#F2F5F7;margin:12px 0 6px}
+  input,select{width:100%;padding:12px 13px;border-radius:12px;border:1px solid #2E3D4D;background:#0D1620;color:#F2F5F7;font-size:14px;outline:none}
+  input:focus,select:focus{border-color:#F5C518}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:12px;border:none;font-size:14px;font-weight:800;cursor:pointer;transition:opacity .15s ease, transform .1s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{width:100%;background:linear-gradient(180deg,#FACC15 0%,#EAB308 100%);color:#0A1118;margin-top:16px;box-shadow:0 4px 14px rgba(245,197,24,0.28)}
+  .btn-outline{background:#1E2A36;color:#F2F5F7;border:1px solid #2E3D4D;padding:9px 14px;font-size:13px;font-weight:700}
+  .btn-danger{background:rgba(220,38,38,0.16);color:#FCA5A5;border:1px solid rgba(220,38,38,0.45);padding:9px 14px;font-size:13px;font-weight:700}
+  .btn-del{background:rgba(220,38,38,0.18);color:#FCA5A5;border:1px solid rgba(220,38,38,0.48);padding:6px 11px;font-size:11.5px;border-radius:8px;font-weight:800;white-space:nowrap}
+  .btn-del:hover{background:rgba(220,38,38,0.3)}
+  .btn-del:disabled{opacity:.5;cursor:not-allowed}
+  .err-box{background:rgba(220,38,38,0.16);border:1px solid rgba(220,38,38,0.45);color:#FCA5A5;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-top:12px;display:none}
+
+  /* HEADER DASHBOARD */
+  .topbar{background:#141E28;border:1px solid #2E3D4D;border-radius:16px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .topbar h2{font-size:17px;font-weight:800;color:#F5C518}
+  .topbar span{font-size:12px;color:#9AA8B5;display:block;margin-top:2px}
+  .topbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* SUMMARY CARDS */
+  .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+  .stat-card{background:#141E28;border:1px solid #2E3D4D;border-radius:14px;padding:16px}
+  .stat-label{font-size:12px;color:#9AA8B5;font-weight:600;margin-bottom:6px}
+  .stat-val{font-size:21px;font-weight:800;color:#F2F5F7;line-height:1.2}
+  .stat-val.gold{color:#F5C518}
+
+  /* FILTER BAR */
+  .filter-bar{background:#141E28;border:1px solid #2E3D4D;border-radius:14px;padding:12px;display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:14px}
+  @media(min-width:768px){.filter-bar{grid-template-columns:2fr 1fr 1fr}}
+  .filter-bar input,.filter-bar select{padding:10px 12px;font-size:13px}
+
+  /* TABLE */
+  .table-card{background:#141E28;border:1px solid #2E3D4D;border-radius:16px;overflow:hidden}
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:720px;font-size:12.5px}
+  thead{background:#1E2A36}
+  th{padding:11px 12px;text-align:left;color:#F5C518;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid #2E3D4D}
+  td{padding:11px 12px;border-bottom:1px solid rgba(46,61,77,0.55);vertical-align:top;color:#E2E8F0}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:rgba(30,42,54,0.45)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+  .empty{text-align:center;padding:30px 14px;color:#9AA8B5;font-size:13.5px}
+</style>
+</head>
+<body>
+
+<!-- HALAMAN LOGIN ADMIN -->
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand">
+      <h1>TOKOGACHA ADMIN</h1>
+      <p>Masuk untuk melihat rekap order &amp; total omzet</p>
+    </div>
+    <form id="loginForm">
+      <label for="adminEmail">Email Admin</label>
+      <input id="adminEmail" type="email" value="admin@tokogacha.com" placeholder="admin@tokogacha.com" required autocomplete="username">
+      <label for="adminPassword">Password</label>
+      <input id="adminPassword" type="password" placeholder="Masukkan password admin" required autocomplete="current-password">
+      <button type="submit" id="btnLogin" class="btn btn-primary">Masuk Dashboard</button>
+      <div id="loginError" class="err-box"></div>
+    </form>
+  </div>
+</div>
+
+<!-- HALAMAN DASHBOARD REKAP -->
+<div id="dashboardView" class="wrap" style="display:none">
+  <div class="topbar">
+    <div>
+      <h2>📊 Rekap Order — TOKOGACHA</h2>
+      <span id="adminInfo">Login sebagai: admin@tokogacha.com</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-outline" onclick="muatOrders()">↻ Refresh</button>
+      <button type="button" class="btn btn-outline" onclick="exportPDF()">⬇ Unduh PDF</button>
+      <button type="button" class="btn btn-danger" onclick="logoutAdmin()">Keluar</button>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Omzet</div>
+      <div class="stat-val gold" id="statOmzet">Rp 0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Order Masuk</div>
+      <div class="stat-val" id="statTotalOrder">0</div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <input id="searchBox" type="text" placeholder="Cari kode PS-xxxx, ID game, nomor tujuan, atau item..." oninput="renderTabel()">
+    <input id="filterTanggal" type="date" onchange="handleFilterTanggal()" title="Lompat ke tanggal tertentu">
+    <select id="filterPeriode" onchange="handleFilterPeriode()">
+      <option value="all">Semua Waktu</option>
+      <option value="today">Hari Ini</option>
+      <option value="7d">7 Hari Terakhir</option>
+      <option value="30d">30 Hari Terakhir</option>
+    </select>
+  </div>
+
+  <div class="table-card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Tanggal / Waktu</th>
+            <th>Produk / Rincian</th>
+            <th>ID / Tujuan</th>
+            <th>Total</th>
+            <th>Hapus</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody">
+          <tr><td colspan="6" class="empty">Memuat data order...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const ADMIN_EMAIL_ALLOWED = 'admin@tokogacha.com';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC6XpW8knk_RQU738dF2q0RkPViqZm3o3I",
+  authDomain: "data-qms.firebaseapp.com",
+  projectId: "data-qms",
+  storageBucket: "data-qms.firebasestorage.app",
+  messagingSenderId: "148658955290",
+  appId: "1:148658955290:web:1de28ebcd69f380d2a9da3"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let allOrders = [];
+let unsubscribeOrders = null;
+
+function fmtRp(n) {
+  return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+}
+
+function escHtml(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function escAttr(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function getOrderDate(item) {
+  if (item.createdAt && typeof item.createdAt.toDate === 'function') return item.createdAt.toDate();
+  if (item.updatedAt && typeof item.updatedAt.toDate === 'function') return item.updatedAt.toDate();
+  if (typeof item.createdAt === 'string' || typeof item.updatedAt === 'string') {
+    const d = new Date(item.createdAt || item.updatedAt);
+    if (!isNaN(d)) return d;
+  }
+  return null;
+}
+
+function toYmd(dateObj) {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const d = String(dateObj.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function handleFilterTanggal() {
+  const tgl = document.getElementById('filterTanggal').value;
+  if (tgl) {
+    document.getElementById('filterPeriode').value = 'all';
+  }
+  renderTabel();
+}
+
+function handleFilterPeriode() {
+  const per = document.getElementById('filterPeriode').value;
+  if (per !== 'all') {
+    document.getElementById('filterTanggal').value = '';
+  }
+  renderTabel();
+}
+
+function tampilErrorLogin(msg) {
+  const el = document.getElementById('loginError');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('adminEmail').value.trim();
+  const pass = document.getElementById('adminPassword').value;
+  const btn = document.getElementById('btnLogin');
+  const errBox = document.getElementById('loginError');
+  errBox.style.display = 'none';
+
+  if (email.toLowerCase() !== ADMIN_EMAIL_ALLOWED) {
+    tampilErrorLogin('Akses ditolak. Hanya email admin resmi yang diizinkan.');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Memproses...';
+  try {
+    await auth.signInWithEmailAndPassword(email, pass);
+  } catch (err) {
+    console.error(err);
+    tampilErrorLogin('Login gagal: ' + (err.message || 'Email atau password salah.'));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Masuk Dashboard';
+  }
+});
+
+auth.onAuthStateChanged((user) => {
+  if (user && String(user.email || '').toLowerCase() === ADMIN_EMAIL_ALLOWED) {
+    document.getElementById('loginView').style.display = 'none';
+    document.getElementById('dashboardView').style.display = 'block';
+    document.getElementById('adminInfo').textContent = 'Login sebagai: ' + user.email;
+    muatOrders();
+  } else {
+    if (user) auth.signOut();
+    if (unsubscribeOrders) { unsubscribeOrders(); unsubscribeOrders = null; }
+    document.getElementById('dashboardView').style.display = 'none';
+    document.getElementById('loginView').style.display = 'flex';
+  }
+});
+
+function logoutAdmin() {
+  if (unsubscribeOrders) { unsubscribeOrders(); unsubscribeOrders = null; }
+  auth.signOut();
+}
+
+function muatOrders() {
+  if (unsubscribeOrders) unsubscribeOrders();
+  const tbody = document.getElementById('ordersBody');
+  tbody.innerHTML = '<tr><td colspan="6" class="empty">Memuat data order dari Firestore...</td></tr>';
+
+  unsubscribeOrders = db.collection('orders').onSnapshot((snap) => {
+    allOrders = snap.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
+    allOrders.sort((a, b) => {
+      const da = getOrderDate(a);
+      const dbDate = getOrderDate(b);
+      return (dbDate ? dbDate.getTime() : 0) - (da ? da.getTime() : 0);
+    });
+    renderTabel();
+  }, (err) => {
+    console.error(err);
+    tbody.innerHTML = '<tr><td colspan="6" class="empty" style="color:#FCA5A5">Gagal memuat data: ' + escHtml(err.message) + '</td></tr>';
+  });
+}
+
+function getFilteredOrders() {
+  const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+  const tgl = (document.getElementById('filterTanggal').value || '').trim();
+  const per = document.getElementById('filterPeriode').value;
+  const now = new Date();
+
+  return allOrders.filter(item => {
+    const d = getOrderDate(item);
+
+    if (tgl) {
+      if (!d || toYmd(d) !== tgl) return false;
+    } else if (per !== 'all') {
+      if (!d) return false;
+      const diffMs = now.getTime() - d.getTime();
+      if (per === 'today') {
+        if (d.toDateString() !== now.toDateString()) return false;
+      } else if (per === '7d') {
+        if (diffMs > 7 * 24 * 60 * 60 * 1000) return false;
+      } else if (per === '30d') {
+        if (diffMs > 30 * 24 * 60 * 60 * 1000) return false;
+      }
+    }
+
+    if (q) {
+      const hay = [
+        item.order, item.docId, item.id, item.zone, item.game, item.items, item.rincian
+      ].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderTabel() {
+  const filtered = getFilteredOrders();
+  const tbody = document.getElementById('ordersBody');
+
+  let omzet = 0;
+  filtered.forEach(item => {
+    omzet += Number(item.total || 0);
+  });
+
+  document.getElementById('statOmzet').textContent = fmtRp(omzet);
+  document.getElementById('statTotalOrder').textContent = filtered.length.toLocaleString('id-ID');
+
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty">Belum ada order yang sesuai filter.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(item => {
+    const d = getOrderDate(item);
+    const waktuStr = d ? d.toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-';
+    const tujuan = item.zone ? `${item.id || '-'} (${item.zone})` : (item.id || '-');
+    const produk = item.rincian || item.items || '-';
+    const kodeLabel = item.order || item.docId;
+
+    return `
+      <tr>
+        <td class="mono"><b>${escHtml(kodeLabel)}</b></td>
+        <td style="white-space:nowrap;color:#9AA8B5">${escHtml(waktuStr)}</td>
+        <td style="white-space:pre-line;max-width:280px">${escHtml(produk)}</td>
+        <td class="mono">${escHtml(tujuan)}</td>
+        <td style="white-space:nowrap;font-weight:800;color:#F5C518">${fmtRp(item.total)}</td>
+        <td style="white-space:nowrap">
+          <button type="button" class="btn-del" data-doc-id="${escAttr(item.docId)}" data-kode="${escAttr(kodeLabel)}" onclick="hapusOrder(this)">🗑 Hapus</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function hapusOrder(btnEl) {
+  const docId = btnEl?.dataset?.docId;
+  const kode = btnEl?.dataset?.kode || docId;
+  if (!docId) return;
+
+  const yakin = confirm(`Hapus rekapan ${kode} secara permanen dari Firestore?`);
+  if (!yakin) return;
+
+  btnEl.disabled = true;
+  const teksAwal = btnEl.textContent;
+  btnEl.textContent = 'Menghapus...';
+
+  try {
+    await db.collection('orders').doc(docId).delete();
+    allOrders = allOrders.filter(o => o.docId !== docId);
+    renderTabel();
+  } catch (err) {
+    console.error(err);
+    alert('Gagal menghapus rekapan: ' + (err.message || 'Terjadi kesalahan.'));
+    btnEl.disabled = false;
+    btnEl.textContent = teksAwal;
+  }
+}
+
+function pdfEscape(str) {
+  return String(str ?? '')
+    .replace(/[^\x20-\x7E]/g, ' ')
+    .replace(/\\/g, '\\\\')
+    .replace(/\(/g, '\\(')
+    .replace(/\)/g, '\\)');
+}
+
+function buildOrderPdfBlob(filtered, omzet) {
+  const nowStr = new Date().toLocaleString('id-ID');
+  const lines = [];
+  lines.push('REKAP ORDER - TOKOGACHA');
+  lines.push('Dicetak: ' + nowStr);
+  lines.push('Total Order: ' + filtered.length + ' | Total Omzet: ' + fmtRp(omzet));
+  lines.push('--------------------------------------------------------------------------------');
+  lines.push('Kode         | Tanggal / Waktu      | ID / Tujuan          | Total');
+  lines.push('--------------------------------------------------------------------------------');
+
+  filtered.forEach((item, idx) => {
+    const d = getOrderDate(item);
+    const waktuStr = d ? d.toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-';
+    const kode = String(item.order || item.docId || '-').slice(0, 12).padEnd(12, ' ');
+    const wkt = String(waktuStr).slice(0, 20).padEnd(20, ' ');
+    const tujuanRaw = item.zone ? `${item.id || '-'} (${item.zone})` : (item.id || '-');
+    const tuj = String(tujuanRaw).slice(0, 20).padEnd(20, ' ');
+    const totalStr = fmtRp(item.total);
+    lines.push(`${kode} | ${wkt} | ${tuj} | ${totalStr}`);
+
+    const produkRaw = String(item.rincian || item.items || '-').replace(/\r?\n/g, ' | ');
+    const chunks = produkRaw.match(/.{1,74}/g) || ['-'];
+    chunks.forEach(ch => {
+      lines.push('   Produk: ' + ch);
+    });
+    if (idx < filtered.length - 1) lines.push('');
+  });
+
+  const perPage = 44;
+  const pages = [];
+  for (let i = 0; i < lines.length; i += perPage) {
+    pages.push(lines.slice(i, i + perPage));
+  }
+  if (!pages.length) pages.push(['Tidak ada data order.']);
+
+  const objects = [];
+  const addObj = (body) => {
+    objects.push(body);
+    return objects.length;
+  };
+
+  const catalogId = addObj('');
+  const pagesId = addObj('');
+  const fontId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>');
+  const pageIds = [];
+
+  pages.forEach(pageLines => {
+    let stream = 'BT\n/F1 9 Tf\n36 756 Td\n13 TL\n';
+    pageLines.forEach((ln, idx) => {
+      const esc = pdfEscape(ln);
+      stream += (idx === 0 ? `(${esc}) Tj\n` : `T* (${esc}) Tj\n`);
+    });
+    stream += 'ET\n';
+    const contentId = addObj(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);
+    const pageId = addObj(
+      `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontId} 0 R >> >> /Contents ${contentId} 0 R >>`
+    );
+    pageIds.push(`${pageId} 0 R`);
+  });
+
+  objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+  objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.join(' ')}] /Count ${pageIds.length} >>`;
+
+  let pdf = '%PDF-1.4\n';
+  const offsets = [0];
+  for (let i = 0; i < objects.length; i++) {
+    offsets.push(pdf.length);
+    pdf += `${i + 1} 0 obj\n${objects[i]}\nendobj\n`;
+  }
+  const xrefPos = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n`;
+  pdf += '0000000000 65535 f \n';
+  for (let i = 1; i <= objects.length; i++) {
+    pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+
+  return new Blob([pdf], { type: 'application/pdf' });
+}
+
+function exportPDF() {
+  const filtered = getFilteredOrders();
+  if (!filtered.length) {
+    alert('Tidak ada data untuk diunduh sebagai PDF.');
+    return;
+  }
+  const omzet = filtered.reduce((sum, item) => sum + Number(item.total || 0), 0);
+  const blob = buildOrderPdfBlob(filtered, omzet);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'rekap-order-tokogacha.pdf';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+</script>
+</body>
+</html>

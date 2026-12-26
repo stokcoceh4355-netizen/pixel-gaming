@@ -2683,6 +2683,18 @@ async function kirimEmail() {
       updatedAt: new Date().toISOString()
     });
 
+    await simpanOrderKeFirestore({
+      order: kode,
+      msg_id: msgId,
+      game: (typeof curItem !== 'undefined' && curItem && curItem.n) ? curItem.n : '-',
+      id: id,
+      zone: zone,
+      total: Number(total || 0),
+      items: ringkasItems,
+      rincian: rincianDiproses,
+      status: 'Belum Diproses'
+    });
+
     if (btnKonfirmasi) {
       btnKonfirmasi.disabled = true;
       btnKonfirmasi.textContent = 'SUDAH TERKIRIM ✓';
@@ -2737,6 +2749,15 @@ async function prosesOrderDariUrl() {
     rincian: rincianFinal,
     status: statusText,
     processedAt: new Date().toISOString()
+  });
+
+  await updateStatusOrderFirestore(orderKode, statusText, {
+    msg_id: msgIdFinal,
+    id: idFinal,
+    zone: zoneFinal,
+    total: Number(totalFinal || 0),
+    items: itemsFinal,
+    rincian: rincianFinal
   });
 
   let detailUpdate = idFinal ? `ID Game: <code>${escHtml(idFinal)}</code>` : '';
@@ -2897,5 +2918,58 @@ renderPopuler();
 renderGrid();
 renderCart();
 </script>
+
+<!-- FIREBASE FIRESTORE (PENCATATAN ORDER MASUK) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function() {
+  const firebaseConfig = {
+    apiKey: "AIzaSyC6XpW8knk_RQU738dF2q0RkPViqZm3o3I",
+    authDomain: "data-qms.firebaseapp.com",
+    projectId: "data-qms",
+    storageBucket: "data-qms.firebasestorage.app",
+    messagingSenderId: "148658955290",
+    appId: "1:148658955290:web:1de28ebcd69f380d2a9da3"
+  };
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+  window.tgDb = firebase.firestore();
+})();
+
+async function simpanOrderKeFirestore(orderData) {
+  try {
+    if (!window.tgDb) return;
+    const docId = String(orderData.order || ('PS-' + Date.now())).trim().toUpperCase();
+    await window.tgDb.collection('orders').doc(docId).set({
+      ...orderData,
+      order: docId,
+      total: Number(orderData.total || 0),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+  } catch (err) {
+    console.error('Gagal mencatat order ke Firestore:', err);
+  }
+}
+
+async function updateStatusOrderFirestore(orderKode, statusText, extraData = {}) {
+  try {
+    if (!window.tgDb || !orderKode) return;
+    const docId = String(orderKode).trim().toUpperCase();
+    await window.tgDb.collection('orders').doc(docId).set({
+      ...extraData,
+      order: docId,
+      status: statusText,
+      processedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+  } catch (err) {
+    console.error('Gagal update status Firestore:', err);
+  }
+}
+</script>
+
 </body>
 </html>
