@@ -2571,6 +2571,112 @@ function ringkasSatuItemDiproses(c) {
   return bagian.join(' - ');
 }
 
+const PENDING_FS_KEY = 'tokogacha_pending_firestore_v1';
+
+function _bacaPendingFs() {
+  try {
+    const raw = localStorage.getItem(PENDING_FS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+
+function _simpanPendingFs(arr) {
+  try { localStorage.setItem(PENDING_FS_KEY, JSON.stringify(arr.slice(-100))); } catch (e) {}
+}
+
+function _antrekanPendingFs(type, payload) {
+  const arr = _bacaPendingFs();
+  arr.push({ type, payload, at: new Date().toISOString() });
+  _simpanPendingFs(arr);
+}
+
+async function _flushPendingFs() {
+  if (!window.tgDb || typeof firebase === 'undefined') return;
+  const arr = _bacaPendingFs();
+  if (!arr.length) return;
+  const sisa = [];
+  for (const item of arr) {
+    try {
+      const docId = String(item.payload.docId || item.payload.order || ('PS-' + Date.now())).trim().toUpperCase();
+      if (item.type === 'set') {
+        await window.tgDb.collection('orders').doc(docId).set({
+          ...item.payload.data,
+          order: docId,
+          total: Number(item.payload.data.total || 0),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      } else if (item.type === 'status') {
+        await window.tgDb.collection('orders').doc(docId).set({
+          ...item.payload.extraData,
+          order: docId,
+          status: item.payload.statusText,
+          processedAt: firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      }
+    } catch (e) {
+      sisa.push(item);
+    }
+  }
+  _simpanPendingFs(sisa);
+}
+
+if (typeof window.simpanOrderKeFirestore !== 'function') {
+  window.simpanOrderKeFirestore = async function(orderData) {
+    const docId = String(orderData.order || ('PS-' + Date.now())).trim().toUpperCase();
+    const payload = {
+      ...orderData,
+      category: String(orderData.category || (typeof curItem !== 'undefined' && curItem && curItem.c) || 'game'),
+      order: docId,
+      total: Number(orderData.total || 0)
+    };
+    if (!window.tgDb || typeof firebase === 'undefined') {
+      _antrekanPendingFs('set', { docId, data: payload });
+      return;
+    }
+    try {
+      await window.tgDb.collection('orders').doc(docId).set({
+        ...payload,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+      await _flushPendingFs();
+    } catch (err) {
+      console.error('Gagal mencatat order ke Firestore:', err);
+      _antrekanPendingFs('set', { docId, data: payload });
+    }
+  };
+}
+
+if (typeof window.updateStatusOrderFirestore !== 'function') {
+  window.updateStatusOrderFirestore = async function(orderKode, statusText, extraData = {}) {
+    if (!orderKode) return;
+    const docId = String(orderKode).trim().toUpperCase();
+    const extra = {
+      ...extraData,
+      category: String(extraData.category || 'game')
+    };
+    if (!window.tgDb || typeof firebase === 'undefined') {
+      _antrekanPendingFs('status', { docId, statusText, extraData: extra });
+      return;
+    }
+    try {
+      await window.tgDb.collection('orders').doc(docId).set({
+        ...extra,
+        order: docId,
+        status: statusText,
+        processedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+      await _flushPendingFs();
+    } catch (err) {
+      console.error('Gagal update status Firestore:', err);
+      _antrekanPendingFs('status', { docId, statusText, extraData: extra });
+    }
+  };
+}
+
 async function kirimEmail() {
   if (sedangKirimOrder) return;
   if (!Array.isArray(cart) || cart.length === 0) {
@@ -2615,10 +2721,14 @@ async function kirimEmail() {
     const rincianDiproses = cart.map(ringkasSatuItemDiproses).join('\n');
 
     const baseUrl = 'https://stokcoceh4355-netizen.github.io/pixel-gaming/';
+    const kategoriUrl = (typeof curItem !== 'undefined' && curItem && curItem.c) ? String(curItem.c) : 'game';
+    const gameUrl = (typeof curItem !== 'undefined' && curItem && curItem.n) ? String(curItem.n) : '';
     const buatSimUrl = (msgId = '') =>
       `${baseUrl}?sim=1` +
       `&order=${encodeURIComponent(kode)}` +
       `&msg_id=${encodeURIComponent(msgId)}` +
+      `&category=${encodeURIComponent(kategoriUrl)}` +
+      `&game=${encodeURIComponent(gameUrl)}` +
       `&id=${encodeURIComponent(id)}` +
       `&zone=${encodeURIComponent(zone)}` +
       `&total=${encodeURIComponent(total)}` +
@@ -2671,9 +2781,14 @@ async function kirimEmail() {
       });
     }
 
+    const kategoriOrder = (typeof curItem !== 'undefined' && curItem && curItem.c) ? String(curItem.c) : 'game';
+    const namaProdukOrder = (typeof curItem !== 'undefined' && curItem && curItem.n) ? String(curItem.n) : '-';
+
     upsertOrderStorage({
       order: kode,
       msg_id: msgId,
+      category: kategoriOrder,
+      game: namaProdukOrder,
       id,
       zone,
       total,
@@ -2686,7 +2801,8 @@ async function kirimEmail() {
     await simpanOrderKeFirestore({
       order: kode,
       msg_id: msgId,
-      game: (typeof curItem !== 'undefined' && curItem && curItem.n) ? curItem.n : '-',
+      category: kategoriOrder,
+      game: namaProdukOrder,
       id: id,
       zone: zone,
       total: Number(total || 0),
@@ -2723,6 +2839,8 @@ async function prosesOrderDariUrl() {
 
   const orderKode = params.get('order') || '-';
   const msgId = params.get('msg_id') || '';
+  const catParam = params.get('category') || '';
+  const gameParam = params.get('game') || '';
   const idTujuan = params.get('id') || '';
   const zoneTujuan = params.get('zone') || '';
   const totalParam = params.get('total');
@@ -2730,6 +2848,8 @@ async function prosesOrderDariUrl() {
   const rincianParam = params.get('rincian');
 
   const tersimpan = bacaOrdersStorage().find((o) => o.order === orderKode) || {};
+  const catFinal = catParam || tersimpan.category || 'game';
+  const gameFinal = gameParam || tersimpan.game || '-';
   const idFinal = idTujuan || tersimpan.id || '';
   const zoneFinal = zoneTujuan || tersimpan.zone || '';
   const totalFinal = totalParam !== null ? Number(totalParam || 0) : Number(tersimpan.total || 0);
@@ -2742,6 +2862,8 @@ async function prosesOrderDariUrl() {
   upsertOrderStorage({
     order: orderKode,
     msg_id: msgIdFinal,
+    category: catFinal,
+    game: gameFinal,
     id: idFinal,
     zone: zoneFinal,
     total: totalFinal,
@@ -2753,6 +2875,8 @@ async function prosesOrderDariUrl() {
 
   await updateStatusOrderFirestore(orderKode, statusText, {
     msg_id: msgIdFinal,
+    category: catFinal,
+    game: gameFinal,
     id: idFinal,
     zone: zoneFinal,
     total: Number(totalFinal || 0),
@@ -2936,6 +3060,7 @@ renderCart();
     firebase.initializeApp(firebaseConfig);
   }
   window.tgDb = firebase.firestore();
+  if (typeof _flushPendingFs === 'function') { _flushPendingFs(); }
 })();
 
 async function simpanOrderKeFirestore(orderData) {
@@ -2944,6 +3069,7 @@ async function simpanOrderKeFirestore(orderData) {
     const docId = String(orderData.order || ('PS-' + Date.now())).trim().toUpperCase();
     await window.tgDb.collection('orders').doc(docId).set({
       ...orderData,
+      category: String(orderData.category || (typeof curItem !== 'undefined' && curItem && curItem.c) || 'game'),
       order: docId,
       total: Number(orderData.total || 0),
       createdAt: firebase.firestore.FieldValue.serverTimestamp(),
