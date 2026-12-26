@@ -2703,7 +2703,8 @@ async function kirimEmail() {
     let detail = `${escHtml(lblID)}: <code>${escHtml(id)}</code>`;
 
     let zoneEl = document.getElementById('inHP');
-    let zone = zoneEl && zoneEl.offsetParent !== null ? zoneEl.value.trim() : '';
+    let zoneVisible = !!(zoneEl && (zoneEl.style.display !== 'none' && (zoneEl.offsetParent !== null || document.body.classList.contains('qr-mobile-open'))));
+    let zone = zoneVisible ? zoneEl.value.trim() : '';
     let lblZone = document.getElementById('lblHP')?.innerText.trim() || 'Zone ID';
     if (zone) detail += `\n${escHtml(lblZone)}: <code>${escHtml(zone)}</code>`;
 
@@ -2944,7 +2945,7 @@ function tampilDetail() {
   let lblHP = document.getElementById('lblHP') ? document.getElementById('lblHP').innerText : 'No HP';
   let lblID = document.getElementById('lblID') ? document.getElementById('lblID').innerText : 'ID Game';
   let hpShow = document.getElementById('inHP');
-  let hpHidden = hpShow && (hpShow.style.display === 'none' || hpShow.offsetParent === null);
+  let hpHidden = !hpShow || (hpShow.style.display === 'none' && !hp.trim());
   let idShow = document.getElementById('inID');
   let idHidden = idShow && (idShow.style.display === 'none' || idShow.offsetParent === null);
 
@@ -3077,6 +3078,10 @@ async function simpanOrderKeFirestore(orderData) {
     }, { merge: true });
   } catch (err) {
     console.error('Gagal mencatat order ke Firestore:', err);
+    if (typeof _antrekanPendingFs === 'function') {
+      const docId = String(orderData.order || ('PS-' + Date.now())).trim().toUpperCase();
+      _antrekanPendingFs('set', { docId, data: { ...orderData, order: docId, total: Number(orderData.total || 0) } });
+    }
   }
 }
 
