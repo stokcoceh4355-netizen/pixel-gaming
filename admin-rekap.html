@@ -188,6 +188,7 @@ let allOrders = [];
 let unsubscribeTransactions = null;
 let unsubscribeOrdersCol = null;
 const ordersByCol = { transactions: [], orders: [] };
+let isSigningOut = false;
 
 function fmtRp(n) {
   return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
@@ -240,6 +241,16 @@ function tampilErrorLogin(msg) {
   el.style.display = 'block';
 }
 
+function resetDashboardState() {
+  ordersByCol.transactions = [];
+  ordersByCol.orders = [];
+  allOrders = [];
+  document.getElementById('statOmzet').textContent = 'Rp 0';
+  document.getElementById('statTotalOrder').textContent = '0';
+  document.getElementById('ordersBody').innerHTML =
+    '<tr><td colspan="6" class="empty">Belum ada data order.</td></tr>';
+}
+
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const email = document.getElementById('adminEmail').value.trim();
@@ -267,14 +278,20 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
 });
 
 auth.onAuthStateChanged((user) => {
+  if (isSigningOut) return;
   if (user && String(user.email || '').toLowerCase() === ADMIN_EMAIL_ALLOWED) {
     document.getElementById('loginView').style.display = 'none';
     document.getElementById('dashboardView').style.display = 'block';
     document.getElementById('adminInfo').textContent = 'Login sebagai: ' + user.email;
-    muatOrders();
+    if (!unsubscribeTransactions && !unsubscribeOrdersCol) {
+      muatOrders();
+    }
   } else {
-    if (user) auth.signOut();
+    if (user) {
+      auth.signOut().catch(() => {});
+    }
     stopListeners();
+    resetDashboardState();
     document.getElementById('dashboardView').style.display = 'none';
     document.getElementById('loginView').style.display = 'flex';
   }
@@ -285,10 +302,24 @@ function stopListeners() {
   if (unsubscribeOrdersCol) { unsubscribeOrdersCol(); unsubscribeOrdersCol = null; }
 }
 
-function logoutAdmin() {
+async function logoutAdmin() {
+  if (isSigningOut) return;
+  isSigningOut = true;
   stopListeners();
-  auth.signOut();
+  resetDashboardState();
+  document.getElementById('dashboardView').style.display = 'none';
+  document.getElementById('loginView').style.display = 'flex';
+  document.getElementById('loginForm').reset();
+  document.getElementById('loginError').style.display = 'none';
+  try {
+    await auth.signOut();
+  } catch (err) {
+    console.error('Logout error:', err);
+  } finally {
+    isSigningOut = false;
+  }
 }
+window.logoutAdmin = logoutAdmin;
 
 function syncMergedOrders() {
   const map = new Map();
