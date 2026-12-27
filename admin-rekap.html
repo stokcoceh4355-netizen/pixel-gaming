@@ -103,7 +103,7 @@
     <div class="topbar-actions">
       <button type="button" class="btn btn-outline" onclick="muatOrders()"><svg viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg> Refresh</button>
       <button type="button" class="btn btn-outline" onclick="exportPDF()"><svg viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Unduh PDF</button>
-      <button type="button" class="btn btn-danger" onclick="logoutAdmin()"><svg viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 21H5a2 2 2 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg> Keluar</button>
+      <button type="button" class="btn btn-danger" onclick="logoutAdmin()"><svg viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 21H5a2 2 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg> Keluar</button>
     </div>
   </div>
 
@@ -185,7 +185,9 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 
 let allOrders = [];
-let unsubscribeOrders = null;
+let unsubscribeTransactions = null;
+let unsubscribeOrdersCol = null;
+const ordersByCol = { transactions: [], orders: [] };
 
 function fmtRp(n) {
   return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
@@ -272,34 +274,62 @@ auth.onAuthStateChanged((user) => {
     muatOrders();
   } else {
     if (user) auth.signOut();
-    if (unsubscribeOrders) { unsubscribeOrders(); unsubscribeOrders = null; }
+    stopListeners();
     document.getElementById('dashboardView').style.display = 'none';
     document.getElementById('loginView').style.display = 'flex';
   }
 });
 
+function stopListeners() {
+  if (unsubscribeTransactions) { unsubscribeTransactions(); unsubscribeTransactions = null; }
+  if (unsubscribeOrdersCol) { unsubscribeOrdersCol(); unsubscribeOrdersCol = null; }
+}
+
 function logoutAdmin() {
-  if (unsubscribeOrders) { unsubscribeOrders(); unsubscribeOrders = null; }
+  stopListeners();
   auth.signOut();
 }
 
+function syncMergedOrders() {
+  const map = new Map();
+  // Prioritaskan orders (data terbaru) jika ada docId yang sama, lalu transactions
+  ordersByCol.transactions.forEach(item => {
+    map.set(item.docId, item);
+  });
+  ordersByCol.orders.forEach(item => {
+    map.set(item.docId, item);
+  });
+  allOrders = Array.from(map.values()).sort((a, b) => {
+    const da = getOrderDate(a);
+    const dbDate = getOrderDate(b);
+    return (dbDate ? dbDate.getTime() : 0) - (da ? da.getTime() : 0);
+  });
+  renderTabel();
+}
+
 function muatOrders() {
-  if (unsubscribeOrders) unsubscribeOrders();
+  stopListeners();
   const tbody = document.getElementById('ordersBody');
   tbody.innerHTML = '<tr><td colspan="6" class="empty">Memuat data order dari Firestore...</td></tr>';
 
-  unsubscribeOrders = db.collection('orders').onSnapshot((snap) => {
-    allOrders = snap.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-    allOrders.sort((a, b) => {
-      const da = getOrderDate(a);
-      const dbDate = getOrderDate(b);
-      return (dbDate ? dbDate.getTime() : 0) - (da ? da.getTime() : 0);
+  let lastErr = null;
+  const attach = (colName, onSetUnsub) => {
+    const unsub = db.collection(colName).onSnapshot((snap) => {
+      ordersByCol[colName] = snap.docs.map(doc => ({ docId: doc.id, _col: colName, ...doc.data() }));
+      lastErr = null;
+      syncMergedOrders();
+    }, (err) => {
+      console.error(colName, err);
+      lastErr = err;
+      if (!allOrders.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty" style="color:#FCA5A5">Gagal memuat data (' + escHtml(colName) + '): ' + escHtml(err.message) + '</td></tr>';
+      }
     });
-    renderTabel();
-  }, (err) => {
-    console.error(err);
-    tbody.innerHTML = '<tr><td colspan="6" class="empty" style="color:#FCA5A5">Gagal memuat data: ' + escHtml(err.message) + '</td></tr>';
-  });
+    onSetUnsub(unsub);
+  };
+
+  attach('transactions', u => { unsubscribeTransactions = u; });
+  attach('orders', u => { unsubscribeOrdersCol = u; });
 }
 
 function getFilteredOrders() {
@@ -358,6 +388,7 @@ function renderTabel() {
     const tujuan = item.zone ? `${item.id || '-'} (${item.zone})` : (item.id || '-');
     const produk = item.rincian || item.items || '-';
     const kodeLabel = item.order || item.docId;
+    const colName = item._col || 'transactions';
 
     return `
       <tr>
@@ -367,7 +398,7 @@ function renderTabel() {
         <td class="mono">${escHtml(tujuan)}</td>
         <td style="white-space:nowrap;font-weight:800;color:#F5C518">${fmtRp(item.total)}</td>
         <td style="white-space:nowrap">
-          <button type="button" class="btn-del" data-doc-id="${escAttr(item.docId)}" data-kode="${escAttr(kodeLabel)}" onclick="hapusOrder(this)">🗑 Hapus</button>
+          <button type="button" class="btn-del" data-doc-id="${escAttr(item.docId)}" data-col="${escAttr(colName)}" data-kode="${escAttr(kodeLabel)}" onclick="hapusOrder(this)">🗑 Hapus</button>
         </td>
       </tr>
     `;
@@ -376,10 +407,11 @@ function renderTabel() {
 
 async function hapusOrder(btnEl) {
   const docId = btnEl?.dataset?.docId;
+  const colName = btnEl?.dataset?.col || 'transactions';
   const kode = btnEl?.dataset?.kode || docId;
   if (!docId) return;
 
-  const yakin = confirm(`Hapus rekapan ${kode} secara permanen dari Firestore?`);
+  const yakin = confirm(`Hapus rekapan ${kode} secara permanen dari Firestore (${colName})?`);
   if (!yakin) return;
 
   btnEl.disabled = true;
@@ -387,9 +419,9 @@ async function hapusOrder(btnEl) {
   btnEl.textContent = 'Menghapus...';
 
   try {
-    await db.collection('orders').doc(docId).delete();
-    allOrders = allOrders.filter(o => o.docId !== docId);
-    renderTabel();
+    await db.collection(colName).doc(docId).delete();
+    ordersByCol[colName] = (ordersByCol[colName] || []).filter(o => o.docId !== docId);
+    syncMergedOrders();
   } catch (err) {
     console.error(err);
     alert('Gagal menghapus rekapan: ' + (err.message || 'Terjadi kesalahan.'));
