@@ -54,7 +54,9 @@
 
   /* FILTER BAR */
   .filter-bar{background:#141E28;border:1px solid #2E3D4D;border-radius:14px;padding:12px;display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:14px}
-  @media(min-width:768px){.filter-bar{grid-template-columns:2fr 1fr 1fr}}
+  @media(min-width:768px){.filter-bar{grid-template-columns:2fr 1fr auto 1fr}}
+  .btn-reset{background:#1E2A36;color:#F5C518;border:1px solid #2E3D4D;padding:10px 12px;border-radius:12px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .btn-reset:hover{border-color:#F5C518;background:#263544}
   .filter-bar input,.filter-bar select{padding:10px 12px;font-size:13px}
 
   /* TABLE */
@@ -68,6 +70,14 @@
   tbody tr:hover{background:rgba(30,42,54,0.45)}
   .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
   .empty{text-align:center;padding:30px 14px;color:#9AA8B5;font-size:13.5px}
+
+  /* PAGINATION */
+  .pagination-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 14px;background:#1E2A36;border-top:1px solid #2E3D4D}
+  .pagination-info{font-size:12px;color:#9AA8B5}
+  .pagination-actions{display:flex;align-items:center;gap:8px}
+  .btn-page{background:#141E28;color:#F2F5F7;border:1px solid #2E3D4D;padding:7px 13px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;transition:opacity .15s ease,border-color .15s ease}
+  .btn-page:hover:not(:disabled){border-color:#F5C518;color:#F5C518}
+  .btn-page:disabled{opacity:.4;cursor:not-allowed}
 </style>
 <!-- jsPDF & AutoTable (sama seperti admin-v19) -->
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -134,13 +144,14 @@
   </div>
 
   <div class="filter-bar">
-    <input id="searchBox" type="text" placeholder="Cari kode PS-xxxx, ID game, nomor tujuan, atau item..." oninput="renderTabel()">
+    <input id="searchBox" type="text" placeholder="Cari kode PS-xxxx, ID game, nomor tujuan, atau item..." oninput="currentPage=1;renderTabel()">
     <input id="filterTanggal" type="date" onchange="handleFilterTanggal()" title="Lompat ke tanggal tertentu">
+    <button type="button" id="btnResetTanggal" class="btn-reset" onclick="resetFilterTanggal()" title="Kembali ke diagram 7 hari terakhir">↺ Reset 7 Hari</button>
     <select id="filterPeriode" onchange="handleFilterPeriode()">
-      <option value="all">Semua Waktu</option>
+      <option value="7d" selected>7 Hari Terakhir</option>
       <option value="today">Hari Ini</option>
-      <option value="7d">7 Hari Terakhir</option>
       <option value="30d">30 Hari Terakhir</option>
+      <option value="all">Semua Waktu</option>
     </select>
   </div>
 
@@ -161,6 +172,13 @@
           <tr><td colspan="6" class="empty">Memuat data order...</td></tr>
         </tbody>
       </table>
+    </div>
+    <div id="paginationBar" class="pagination-bar" style="display:none">
+      <div id="paginationInfo" class="pagination-info">Halaman 1 dari 1</div>
+      <div class="pagination-actions">
+        <button type="button" id="btnPrevPage" class="btn-page" onclick="gantiHalaman(-1)">&larr; Sebelumnya</button>
+        <button type="button" id="btnNextPage" class="btn-page" onclick="gantiHalaman(1)">Selanjutnya &rarr;</button>
+      </div>
     </div>
   </div>
 </div>
@@ -192,6 +210,25 @@ let unsubscribeTransactions = null;
 let unsubscribeOrdersCol = null;
 const ordersByCol = { transactions: [], orders: [] };
 let isSigningOut = false;
+let authRequestSeq = 0;
+
+function resetFilterTanggal() {
+  const tglEl = document.getElementById('filterTanggal');
+  const perEl = document.getElementById('filterPeriode');
+  if (tglEl) tglEl.value = '';
+  if (perEl) perEl.value = '7d';
+  currentPage = 1;
+  renderTabel();
+}
+window.resetFilterTanggal = resetFilterTanggal;
+
+const ROWS_PER_PAGE = 10;
+let currentPage = 1;
+
+function gantiHalaman(delta) {
+  currentPage += delta;
+  renderTabel();
+}
 
 function fmtRp(n) {
   return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
@@ -227,6 +264,7 @@ function handleFilterTanggal() {
   if (tgl) {
     document.getElementById('filterPeriode').value = 'all';
   }
+  currentPage = 1;
   renderTabel();
 }
 
@@ -235,6 +273,7 @@ function handleFilterPeriode() {
   if (per !== 'all') {
     document.getElementById('filterTanggal').value = '';
   }
+  currentPage = 1;
   renderTabel();
 }
 
@@ -248,10 +287,13 @@ function resetDashboardState() {
   ordersByCol.transactions = [];
   ordersByCol.orders = [];
   allOrders = [];
+  currentPage = 1;
   document.getElementById('statOmzet').textContent = 'Rp 0';
   document.getElementById('statTotalOrder').textContent = '0';
   document.getElementById('ordersBody').innerHTML =
     '<tr><td colspan="6" class="empty">Belum ada data order.</td></tr>';
+  const pgBar = document.getElementById('paginationBar');
+  if (pgBar) pgBar.style.display = 'none';
 }
 
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -267,22 +309,40 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     return;
   }
 
+  const seq = ++authRequestSeq;
+  isSigningOut = false;
   btn.disabled = true;
   btn.textContent = 'Memproses...';
   try {
-    await auth.signInWithEmailAndPassword(email, pass);
+    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+    const cred = await auth.signInWithEmailAndPassword(email, pass);
+    if (seq !== authRequestSeq) return;
+    if (String(cred.user?.email || '').toLowerCase() !== ADMIN_EMAIL_ALLOWED) {
+      await auth.signOut();
+      tampilErrorLogin('Akses ditolak. Hanya email admin resmi yang diizinkan.');
+      return;
+    }
+    document.getElementById('loginView').style.display = 'none';
+    document.getElementById('dashboardView').style.display = 'block';
+    document.getElementById('adminInfo').textContent = 'Login sebagai: ' + cred.user.email;
+    muatOrders();
   } catch (err) {
     console.error(err);
-    tampilErrorLogin('Login gagal: ' + (err.message || 'Email atau password salah.'));
+    if (seq === authRequestSeq) {
+      tampilErrorLogin('Login gagal: ' + (err.message || 'Email atau password salah.'));
+    }
   } finally {
-    btn.disabled = false;
-    btn.textContent = 'Masuk Dashboard';
+    if (seq === authRequestSeq) {
+      btn.disabled = false;
+      btn.textContent = 'Masuk Dashboard';
+    }
   }
 });
 
 auth.onAuthStateChanged((user) => {
   if (isSigningOut) return;
-  if (user && String(user.email || '').toLowerCase() === ADMIN_EMAIL_ALLOWED) {
+  const isAllowed = !!(user && String(user.email || '').toLowerCase() === ADMIN_EMAIL_ALLOWED);
+  if (isAllowed) {
     document.getElementById('loginView').style.display = 'none';
     document.getElementById('dashboardView').style.display = 'block';
     document.getElementById('adminInfo').textContent = 'Login sebagai: ' + user.email;
@@ -308,8 +368,15 @@ function stopListeners() {
 async function logoutAdmin() {
   if (isSigningOut) return;
   isSigningOut = true;
+  authRequestSeq++;
   stopListeners();
   resetDashboardState();
+  const tglEl = document.getElementById('filterTanggal');
+  const perEl = document.getElementById('filterPeriode');
+  const searchEl = document.getElementById('searchBox');
+  if (tglEl) tglEl.value = '';
+  if (perEl) perEl.value = '7d';
+  if (searchEl) searchEl.value = '';
   document.getElementById('dashboardView').style.display = 'none';
   document.getElementById('loginView').style.display = 'flex';
   document.getElementById('loginForm').reset();
@@ -319,7 +386,7 @@ async function logoutAdmin() {
   } catch (err) {
     console.error('Logout error:', err);
   } finally {
-    isSigningOut = false;
+    setTimeout(() => { isSigningOut = false; }, 250);
   }
 }
 window.logoutAdmin = logoutAdmin;
@@ -342,19 +409,19 @@ function syncMergedOrders() {
 }
 
 function muatOrders() {
+  if (isSigningOut || !auth.currentUser) return;
   stopListeners();
   const tbody = document.getElementById('ordersBody');
   tbody.innerHTML = '<tr><td colspan="6" class="empty">Memuat data order dari Firestore...</td></tr>';
 
-  let lastErr = null;
   const attach = (colName, onSetUnsub) => {
     const unsub = db.collection(colName).onSnapshot((snap) => {
+      if (isSigningOut || !auth.currentUser) return;
       ordersByCol[colName] = snap.docs.map(doc => ({ docId: doc.id, _col: colName, ...doc.data() }));
-      lastErr = null;
       syncMergedOrders();
     }, (err) => {
+      if (isSigningOut || err?.code === 'permission-denied') return;
       console.error(colName, err);
-      lastErr = err;
       if (!allOrders.length) {
         tbody.innerHTML = '<tr><td colspan="6" class="empty" style="color:#FCA5A5">Gagal memuat data (' + escHtml(colName) + '): ' + escHtml(err.message) + '</td></tr>';
       }
@@ -402,6 +469,10 @@ function getFilteredOrders() {
 function renderTabel() {
   const filtered = getFilteredOrders();
   const tbody = document.getElementById('ordersBody');
+  const pgBar = document.getElementById('paginationBar');
+  const pgInfo = document.getElementById('paginationInfo');
+  const btnPrev = document.getElementById('btnPrevPage');
+  const btnNext = document.getElementById('btnNextPage');
 
   let omzet = 0;
   filtered.forEach(item => {
@@ -413,10 +484,19 @@ function renderTabel() {
 
   if (!filtered.length) {
     tbody.innerHTML = '<tr><td colspan="6" class="empty">Belum ada order yang sesuai filter.</td></tr>';
+    if (pgBar) pgBar.style.display = 'none';
     return;
   }
 
-  tbody.innerHTML = filtered.map(item => {
+  const totalPages = Math.max(1, Math.ceil(filtered.length / ROWS_PER_PAGE));
+  if (currentPage > totalPages) currentPage = totalPages;
+  if (currentPage < 1) currentPage = 1;
+
+  const startIdx = (currentPage - 1) * ROWS_PER_PAGE;
+  const endIdx = Math.min(startIdx + ROWS_PER_PAGE, filtered.length);
+  const pageItems = filtered.slice(startIdx, endIdx);
+
+  tbody.innerHTML = pageItems.map(item => {
     const d = getOrderDate(item);
     const waktuStr = d ? d.toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-';
     const tujuan = item.zone ? `${item.id || '-'} (${item.zone})` : (item.id || '-');
@@ -437,6 +517,13 @@ function renderTabel() {
       </tr>
     `;
   }).join('');
+
+  if (pgBar) {
+    pgBar.style.display = 'flex';
+    pgInfo.textContent = `Menampilkan ${startIdx + 1}–${endIdx} dari ${filtered.length.toLocaleString('id-ID')} order (Halaman ${currentPage}/${totalPages})`;
+    btnPrev.disabled = currentPage <= 1;
+    btnNext.disabled = currentPage >= totalPages;
+  }
 }
 
 async function hapusOrder(btnEl) {
