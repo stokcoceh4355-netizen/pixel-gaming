@@ -2801,19 +2801,6 @@ async function kirimEmail() {
       updatedAt: new Date().toISOString()
     });
 
-    const fsOk = await simpanOrderKeFirestore({
-      order: kode,
-      msg_id: msgId,
-      category: kategoriOrder,
-      game: namaProdukOrder,
-      id: id,
-      zone: zone,
-      total: Number(total || 0),
-      items: ringkasItems,
-      rincian: rincianDiproses,
-      status: 'Belum Diproses'
-    });
-
     if (btnKonfirmasi) {
       btnKonfirmasi.disabled = true;
       btnKonfirmasi.textContent = 'SUDAH TERKIRIM ✓';
@@ -2821,7 +2808,7 @@ async function kirimEmail() {
       btnKonfirmasi.style.cursor = 'not-allowed';
     }
 
-    alert(fsOk === false ? 'Order terkirim ke Telegram! Kode: ' + kode + ' (sedang diantrekan untuk sinkron Firestore)' : 'Order terkirim! Kode: ' + kode);
+    alert('Order berhasil! Kode: ' + kode);
   } catch (err) {
     console.error(err);
     if (btnKonfirmasi) {
@@ -2876,7 +2863,7 @@ async function prosesOrderDariUrl() {
     processedAt: new Date().toISOString()
   });
 
-  await updateStatusOrderFirestore(orderKode, statusText, {
+  const fsOk = await updateStatusOrderFirestore(orderKode, statusText, {
     msg_id: msgIdFinal,
     category: catFinal,
     game: gameFinal,
@@ -2884,7 +2871,8 @@ async function prosesOrderDariUrl() {
     zone: zoneFinal,
     total: Number(totalFinal || 0),
     items: itemsFinal,
-    rincian: rincianFinal
+    rincian: rincianFinal,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
   });
 
   let detailUpdate = idFinal ? `ID Game: <code>${escHtml(idFinal)}</code>` : '';
@@ -2901,7 +2889,8 @@ async function prosesOrderDariUrl() {
     `${blokItemDiproses}\n` +
     `Total: <b>${escHtml(typeof fmt === 'function' ? fmt(totalFinal) : totalFinal)}</b>\n` +
     `${detailUpdate ? detailUpdate + '\n' : ''}` +
-    `Status: ✅ ${statusText}`;
+    `Status: ✅ ${statusText}` +
+    (fsOk ? `\nRekap Firebase: ✅ Tercatat` : `\nRekap Firebase: ⏳ Diantrekan`);
 
   if (msgIdFinal && typeof BOT_TOKEN !== 'undefined' && BOT_TOKEN && typeof CHAT_ID !== 'undefined' && CHAT_ID) {
     try {
@@ -2921,7 +2910,9 @@ async function prosesOrderDariUrl() {
     }
   }
 
-  alert(`Order ${orderKode}: ${statusText}`);
+  alert(fsOk
+    ? `Order ${orderKode}: ${statusText} & BERHASIL terekap ke Firebase!`
+    : `Order ${orderKode}: ${statusText} (Firebase sedang offline/lambat, data diantrekan otomatis)`);
 }
 
 if (document.readyState === 'loading') {
