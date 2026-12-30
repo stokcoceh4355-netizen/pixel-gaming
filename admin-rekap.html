@@ -69,6 +69,9 @@
   .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
   .empty{text-align:center;padding:30px 14px;color:#9AA8B5;font-size:13.5px}
 </style>
+<!-- jsPDF & AutoTable (sama seperti admin-v19) -->
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 </head>
 <body>
 
@@ -461,108 +464,41 @@ async function hapusOrder(btnEl) {
   }
 }
 
-function pdfEscape(str) {
-  return String(str ?? '')
-    .replace(/[^\x20-\x7E]/g, ' ')
-    .replace(/\\/g, '\\\\')
-    .replace(/\(/g, '\\(')
-    .replace(/\)/g, '\\)');
-}
-
-function buildOrderPdfBlob(filtered, omzet) {
-  const nowStr = new Date().toLocaleString('id-ID');
-  const lines = [];
-  lines.push('REKAP ORDER - TOKOGACHA');
-  lines.push('Dicetak: ' + nowStr);
-  lines.push('Total Order: ' + filtered.length + ' | Total Omzet: ' + fmtRp(omzet));
-  lines.push('--------------------------------------------------------------------------------');
-  lines.push('Kode         | Tanggal / Waktu      | ID / Tujuan          | Total');
-  lines.push('--------------------------------------------------------------------------------');
-
-  filtered.forEach((item, idx) => {
-    const d = getOrderDate(item);
-    const waktuStr = d ? d.toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-';
-    const kode = String(item.order || item.docId || '-').slice(0, 12).padEnd(12, ' ');
-    const wkt = String(waktuStr).slice(0, 20).padEnd(20, ' ');
-    const tujuanRaw = item.zone ? `${item.id || '-'} (${item.zone})` : (item.id || '-');
-    const tuj = String(tujuanRaw).slice(0, 20).padEnd(20, ' ');
-    const totalStr = fmtRp(item.total);
-    lines.push(`${kode} | ${wkt} | ${tuj} | ${totalStr}`);
-
-    const produkRaw = String(item.rincian || item.items || '-').replace(/\r?\n/g, ' | ');
-    const chunks = produkRaw.match(/.{1,74}/g) || ['-'];
-    chunks.forEach(ch => {
-      lines.push('   Produk: ' + ch);
-    });
-    if (idx < filtered.length - 1) lines.push('');
-  });
-
-  const perPage = 44;
-  const pages = [];
-  for (let i = 0; i < lines.length; i += perPage) {
-    pages.push(lines.slice(i, i + perPage));
-  }
-  if (!pages.length) pages.push(['Tidak ada data order.']);
-
-  const objects = [];
-  const addObj = (body) => {
-    objects.push(body);
-    return objects.length;
-  };
-
-  const catalogId = addObj('');
-  const pagesId = addObj('');
-  const fontId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>');
-  const pageIds = [];
-
-  pages.forEach(pageLines => {
-    let stream = 'BT\n/F1 9 Tf\n36 756 Td\n13 TL\n';
-    pageLines.forEach((ln, idx) => {
-      const esc = pdfEscape(ln);
-      stream += (idx === 0 ? `(${esc}) Tj\n` : `T* (${esc}) Tj\n`);
-    });
-    stream += 'ET\n';
-    const contentId = addObj(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);
-    const pageId = addObj(
-      `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontId} 0 R >> >> /Contents ${contentId} 0 R >>`
-    );
-    pageIds.push(`${pageId} 0 R`);
-  });
-
-  objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
-  objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.join(' ')}] /Count ${pageIds.length} >>`;
-
-  let pdf = '%PDF-1.4\n';
-  const offsets = [0];
-  for (let i = 0; i < objects.length; i++) {
-    offsets.push(pdf.length);
-    pdf += `${i + 1} 0 obj\n${objects[i]}\nendobj\n`;
-  }
-  const xrefPos = pdf.length;
-  pdf += `xref\n0 ${objects.length + 1}\n`;
-  pdf += '0000000000 65535 f \n';
-  for (let i = 1; i <= objects.length; i++) {
-    pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
-  }
-  pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
-
-  return new Blob([pdf], { type: 'application/pdf' });
-}
-
 function exportPDF() {
   const filtered = getFilteredOrders();
   if (!filtered.length) {
-    alert('Tidak ada data untuk diunduh sebagai PDF.');
+    alert('Belum ada data order untuk diunduh.');
     return;
   }
-  const omzet = filtered.reduce((sum, item) => sum + Number(item.total || 0), 0);
-  const blob = buildOrderPdfBlob(filtered, omzet);
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'rekap-order-tokogacha.pdf';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  const totalOmzet = filtered.reduce((sum, item) => sum + Number(item.total || 0), 0);
+  doc.setFontSize(14);
+  doc.text('Rekap Order TOKOGACHA', 14, 15);
+  doc.setFontSize(10);
+  doc.text(`Tanggal cetak: ${new Date().toLocaleString('id-ID')}`, 14, 22);
+  doc.text(`Total Order: ${filtered.length} | Total Omzet: ${fmtRp(totalOmzet)}`, 14, 28);
+  doc.autoTable({
+    startY: 34,
+    head: [['No', 'ID', 'Item', 'Customer', 'Total', 'Waktu']],
+    body: filtered.map((item, i) => {
+      const d = getOrderDate(item);
+      const waktuStr = d ? d.toLocaleString('id-ID') : '-';
+      const tujuan = item.zone ? `${item.id || '-'} (${item.zone})` : (item.id || '-');
+      const produk = String(item.rincian || item.items || '-');
+      return [
+        i + 1,
+        item.order || item.docId || '-',
+        produk,
+        tujuan,
+        fmtRp(item.total),
+        waktuStr
+      ];
+    }),
+    styles: { fontSize: 8 },
+    headStyles: { fillColor: [20, 30, 40], textColor: [245, 197, 24] }
+  });
+  doc.save(`rekap-order-tokogacha-${new Date().toISOString().slice(0, 10)}.pdf`);
 }
 </script>
 
