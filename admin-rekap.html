@@ -222,7 +222,7 @@ function resetFilterTanggal() {
 }
 window.resetFilterTanggal = resetFilterTanggal;
 
-const ROWS_PER_PAGE = 10;
+const ROWS_PER_PAGE = 15;
 let currentPage = 1;
 
 function gantiHalaman(delta) {
@@ -558,15 +558,18 @@ function exportPDF() {
     return;
   }
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF();
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const totalOmzet = filtered.reduce((sum, item) => sum + Number(item.total || 0), 0);
+
   doc.setFontSize(14);
   doc.text('Rekap Order TOKOGACHA', 14, 15);
   doc.setFontSize(10);
   doc.text(`Tanggal cetak: ${new Date().toLocaleString('id-ID')}`, 14, 22);
   doc.text(`Total Order: ${filtered.length} | Total Omzet: ${fmtRp(totalOmzet)}`, 14, 28);
+
   doc.autoTable({
     startY: 34,
+    margin: { top: 16, right: 14, bottom: 20, left: 14 },
     head: [['No', 'ID', 'Item', 'Customer', 'Total', 'Waktu']],
     body: filtered.map((item, i) => {
       const d = getOrderDate(item);
@@ -582,9 +585,23 @@ function exportPDF() {
         waktuStr
       ];
     }),
-    styles: { fontSize: 8 },
-    headStyles: { fillColor: [20, 30, 40], textColor: [245, 197, 24] }
+    styles: { fontSize: 8, overflow: 'linebreak', cellPadding: 2.5 },
+    headStyles: { fillColor: [20, 30, 40], textColor: [245, 197, 24] },
+    rowPageBreak: 'avoid',
+    showHead: 'everyPage'
   });
+
+  // Tambahkan keterangan halaman di bagian bawah setiap halaman PDF (misal: 1/3, 2/3, 3/3)
+  const totalPages = doc.internal.getNumberOfPages();
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  doc.setFontSize(9);
+  doc.setTextColor(100);
+  for (let i = 1; i <= totalPages; i++) {
+    doc.setPage(i);
+    doc.text(`${i}/${totalPages}`, pageWidth / 2, pageHeight - 10, { align: 'center' });
+  }
+
   doc.save(`rekap-order-tokogacha-${new Date().toISOString().slice(0, 10)}.pdf`);
 }
 </script>
