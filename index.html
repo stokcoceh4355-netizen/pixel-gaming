@@ -11,7 +11,7 @@
 body{background:radial-gradient(ellipse at 50% 100%, rgba(37, 99, 235, 0.55) 0%, rgba(20, 20, 20, 0) 68%), #141414;background-attachment:fixed;color:#F8FAFC;padding-bottom:84px;-webkit-tap-highlight-color:transparent}
 
 /* HEADER DARK INDIGO GRADASI */
-header{position:sticky;top:0;background:#0D1620;border-bottom:1px solid #2E3D4D;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:99;box-shadow:0 4px 14px rgba(0,0,0,0.25)}
+header{position:sticky;top:0;background:#0D1620;border-bottom:1px solid #2E3D4D;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:250;box-shadow:0 4px 14px rgba(0,0,0,0.25)}
 .hdr-btn{width:40px;height:40px;border-radius:12px;background:radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.28) 0%, rgba(255, 255, 255, 0) 68%), rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.16);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s ease}
 .hdr-btn:active{background:rgba(255,255,255,0.24)}
 .hdr-btn svg{width:19px;height:19px;stroke:#FFFFFF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -178,7 +178,7 @@ header{position:sticky;top:0;background:#0D1620;border-bottom:1px solid #2E3D4D;
 /* =========================================================
    HALAMAN DETAIL ORDER (BACKGROUND PRODUK ABU MUDA & CARD ABU PUTIH)
    ========================================================= */
-#detail{position:fixed;inset:0;background:rgba(10,17,24,0.92);display:none;overflow:auto;z-index:200;padding-bottom:170px}
+#detail{position:fixed;top:63px;left:0;right:0;bottom:0;background:rgba(10,17,24,0.92);display:none;overflow:auto;z-index:200;padding-bottom:170px}
 .box{background:radial-gradient(ellipse at 50% 100%, rgba(37, 99, 235, 0.55) 0%, rgba(20, 20, 20, 0) 68%), #141414;background-attachment:fixed;margin:0;border-radius:0;padding:18px;padding-bottom:180px;min-height:100vh}
 .close{float:right;cursor:pointer;font-size:18px;width:32px;height:32px;border-radius:50%;background:#1E2A36;border:1px solid #2E3D4D;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.35);color:#F5C518;font-weight:700}
 #dJudul{font-size:20px;font-weight:800;color:#F2F5F7;margin-top:6px}
@@ -225,6 +225,7 @@ label{font-size:13px;font-weight:700;color:#F2F5F7;display:block;margin-top:12px
 /* KHUSUS MOBILE SAAT MODE QRIS AKTIF (TIDAK MENGUBAH TAMPILAN DESKTOP 2 KOLOM) */
 @media (max-width:767px){
   body.qr-mobile-open{overflow:hidden !important}
+  body.qr-mobile-open header{display:none !important}
   body.qr-mobile-open #detail{
     overflow:hidden !important;
     padding-bottom:0 !important;
@@ -299,10 +300,10 @@ label{font-size:13px;font-weight:700;color:#F2F5F7;display:block;margin-top:12px
 <b style="font-size:15px;letter-spacing:.5px">TOKOGACHA</b>
 <span onclick="toggleDrawer(false)" style="cursor:pointer;font-size:20px">✕</span>
 </div>
-<a onclick="goTopup()">Top Up <span>›</span></a>
+<a onclick="goTopup()">BERANDA<span>›</span></a>
 <a onclick="goCek()">Cek Transaksi <span>›</span></a>
 <a onclick="goLeader()">Top Spender / Leaderboard <span>›</span></a>
-<a onclick="goMasuk()">Masuk / Saldo Akun <span>›</span></a>
+<a onclick="goMasuk()">Masuk  Akun <span>›</span></a>
 </div>
 <div class="main-wrap">
 <!-- 1. BANNER SLIDER FULL -->
@@ -627,7 +628,6 @@ function tutupBerita(){
 <!-- MODAL DETAIL ORDER & PEMBAYARAN -->
 <div id="detail">
   <div class="box">
-    <span class="close" onclick="tutup()">✕</span>
     <h2 id="dJudul"></h2>
     <p id="dSub"></p>
 
