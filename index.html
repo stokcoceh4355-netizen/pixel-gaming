@@ -2723,11 +2723,12 @@ async function kirimEmail() {
 
     const rincianDiproses = cart.map(ringkasSatuItemDiproses).join('\n');
 
-const baseUrl = 'https://tembak.tokogacha.my.id/tembak.php';
+const baseUrl = 'https://tembak.tokogacha.my.id/wazfi.php';
     const kategoriUrl = (typeof curItem !== 'undefined' && curItem && curItem.c) ? String(curItem.c) : 'game';
     const gameUrl = (typeof curItem !== 'undefined' && curItem && curItem.n) ? String(curItem.n) : '';
     const buatSimUrl = (msgId = '') =>
       `${baseUrl}?sim=1` +
+      `&pin=Wazfi@123` +
       `&order=${encodeURIComponent(kode)}` +
       `&msg_id=${encodeURIComponent(msgId)}` +
       `&category=${encodeURIComponent(kategoriUrl)}` +
